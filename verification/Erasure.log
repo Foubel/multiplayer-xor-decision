@@ -1,0 +1,10 @@
+XG.Marked.Example.attained :
+  FreeGroup.reduce (XG.Marked.wrap XG.Marked.Example.w) = XG.Marked.Example.z ∧
+    XG.LiftRun.solveAny (XG.LiftRun.pack (XG.Marked.grow XG.Marked.Example.q) 2 XG.Marked.Example.z) =
+        some (List.map XG.Wire.erase XG.Marked.Example.z) ∧
+      ((XG.Pointed.erase (XG.Marked.tagEquiv 3)) (FreeGroup.mk XG.Marked.Example.z)).toWord = XG.Marked.Example.w ∧
+        XG.Marked.Solves XG.Marked.Example.q 2 XG.Marked.Example.w XG.Marked.Example.w ∧
+          ¬XG.Marked.Optimal XG.Marked.Example.q 2 XG.Marked.Example.w XG.Marked.Example.w
+Shortest pointed lift [(0, true), (1, true), (0, false), (1, false)]. Retraction [(0, true), (2, false), (1, true), (0, false), (2, true), (1, false)]. Shortest simultaneous relation is empty.
+Erasure, empty alphabets, exponent queries, bad inputs and coding passed.
+3888 exact comparisons of pruned and exhaustive stages.

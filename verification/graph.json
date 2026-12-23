@@ -1,0 +1,1873 @@
+{
+ "AugAbelian": [
+  "AugFoxSim",
+  "ChainDim"
+ ],
+ "AugActions": [
+  "AugFoxFil"
+ ],
+ "AugC1": [
+  "AugFoxSim",
+  "ConeDepth"
+ ],
+ "AugDetector": [
+  "Clock",
+  "FiniteLift",
+  "Search"
+ ],
+ "AugDim": [
+  "AugFoxFil",
+  "AugNatural"
+ ],
+ "AugEdges": [
+  "AugSimRep"
+ ],
+ "AugEvaluate": [
+  "AugLoops"
+ ],
+ "AugFil": [
+  "AugFun",
+  "DepthAPI",
+  "Differences"
+ ],
+ "AugFox": [
+  "AugFree"
+ ],
+ "AugFoxFil": [
+  "AugFox"
+ ],
+ "AugFoxSim": [
+  "AugEvaluate"
+ ],
+ "AugFree": [
+  "AugN2"
+ ],
+ "AugFun": [
+  "DepthDef"
+ ],
+ "AugGS": [
+  "AugIntegral",
+  "ChainGroup"
+ ],
+ "AugGenerators": [
+  "AugActions"
+ ],
+ "AugIntegral": [
+  "AugDim"
+ ],
+ "AugK": [
+  "AugSlice"
+ ],
+ "AugKCenter": [
+  "AugIntegral"
+ ],
+ "AugLabels": [
+  "AugTest"
+ ],
+ "AugLayer": [
+  "AugMonTest",
+  "ChainFree"
+ ],
+ "AugLoops": [
+  "AugMu"
+ ],
+ "AugMonTest": [
+  "AugMono"
+ ],
+ "AugMono": [
+  "AugK",
+  "AugLabels"
+ ],
+ "AugMu": [
+  "AugEdges"
+ ],
+ "AugN1": [
+  "AugPairInj"
+ ],
+ "AugN2": [
+  "AugN1",
+  "AugShort"
+ ],
+ "AugNatural": [
+  "AugN2"
+ ],
+ "AugPair": [
+  "AugLayer"
+ ],
+ "AugPairInj": [
+  "AugPair"
+ ],
+ "AugShiftCoin": [
+  "AugSplitFox"
+ ],
+ "AugShort": [
+  "AugPair"
+ ],
+ "AugSimRep": [
+  "AugGS",
+  "AugShiftCoin"
+ ],
+ "AugSlice": [
+  "AugFil"
+ ],
+ "AugSplit": [
+  "AugGenerators"
+ ],
+ "AugSplitFox": [
+  "AugSplit"
+ ],
+ "AugTest": [
+  "AugFun"
+ ],
+ "BWHCancel": [
+  "BWHCancelWire",
+  "SizeExtractNegative"
+ ],
+ "BWHCancelBasic": [
+  "CayWordUniversal"
+ ],
+ "BWHCancelWire": [
+  "BWHCancelBasic",
+  "WirePrimNegative"
+ ],
+ "BWHDecision": [
+  "BWHCancel",
+  "BWHSubgroup",
+  "BareFixed"
+ ],
+ "BWHGroup": [
+  "BWHCancelBasic"
+ ],
+ "BWHSubgroup": [
+  "BWHWord"
+ ],
+ "BWHWord": [
+  "BWHGroup"
+ ],
+ "BareBound": [
+  "BareRefine",
+  "CostCanonical",
+  "CostFast"
+ ],
+ "BareCode": [
+  "BareDef"
+ ],
+ "BareDef": [
+  "CostRAMTime"
+ ],
+ "BareErase": [
+  "BareDef"
+ ],
+ "BareFixed": [
+  "BareBound"
+ ],
+ "BareInput": [
+  "BareCode",
+  "BareErase",
+  "CostRAMPolynomial"
+ ],
+ "BareLoops": [
+  "BareErase"
+ ],
+ "BareRefine": [
+  "BareInput",
+  "BareLoops",
+  "BareStraight"
+ ],
+ "BareStraight": [
+  "BareCode",
+  "BareErase"
+ ],
+ "BareStress": [
+  "BareCode"
+ ],
+ "BinaryResults": [
+  "BWHDecision",
+  "Complete",
+  "Support"
+ ],
+ "Boites": [],
+ "Bound": [
+  "BoundBlocks",
+  "BoundCone"
+ ],
+ "BoundBlocks": [
+  "ConeCost"
+ ],
+ "BoundCone": [
+  "ConeDef"
+ ],
+ "CayAverage": [
+  "CayDef",
+  "Relative"
+ ],
+ "CayBlock": [
+  "CayAverage",
+  "CayReflect"
+ ],
+ "CayClassification": [
+  "CayNIntegral",
+  "CayTransfer",
+  "CayWord",
+  "MagnusWitt"
+ ],
+ "CayDef": [
+  "Lattices"
+ ],
+ "CayGame": [
+  "CayClassification",
+  "MainResults"
+ ],
+ "CayNAverage": [
+  "CayNTable"
+ ],
+ "CayNIntegral": [
+  "CayNIntegralSeed",
+  "CayNecessity"
+ ],
+ "CayNIntegralReverse": [
+  "CayNQuad"
+ ],
+ "CayNIntegralSeed": [
+  "CayNIntegralReverse",
+  "CayNTable"
+ ],
+ "CayNQuad": [
+  "DifferenceTest",
+  "Primitive",
+  "Words"
+ ],
+ "CayNTable": [
+  "CayDef",
+  "CayNQuad"
+ ],
+ "CayNecessity": [
+  "CayNAverage"
+ ],
+ "CayReflect": [
+  "CayDef"
+ ],
+ "CayTransfer": [
+  "CayBlock"
+ ],
+ "CayWord": [
+  "CayWordUniversal"
+ ],
+ "CayWordCancel": [
+  "CayDef"
+ ],
+ "CayWordUniversal": [
+  "CayWordCancel"
+ ],
+ "ChainA1": [
+  "ChainRankFinite",
+  "ChainTransfer"
+ ],
+ "ChainBar": [
+  "ChainGroup"
+ ],
+ "ChainBasic": [
+  "ChainFree"
+ ],
+ "ChainC1": [
+  "AugC1",
+  "ChainDim"
+ ],
+ "ChainC2": [
+  "ChainC1",
+  "Cone"
+ ],
+ "ChainCenter": [
+  "ChainLast",
+  "ChainNested"
+ ],
+ "ChainDim": [
+  "AugGS",
+  "ChainA1",
+  "ConeDepth"
+ ],
+ "ChainExact": [
+  "ChainBasic"
+ ],
+ "ChainExt": [
+  "AugNatural",
+  "ChainProduct",
+  "ChainResolution",
+  "ChainSection"
+ ],
+ "ChainFree": [],
+ "ChainGroup": [
+  "AugN2",
+  "ChainTensor",
+  "ConeDef"
+ ],
+ "ChainHomotopy": [
+  "ChainExact"
+ ],
+ "ChainJets": [
+  "ColorFirst"
+ ],
+ "ChainLast": [
+  "ChainExt"
+ ],
+ "ChainNerve": [
+  "ChainProduct",
+  "ChainResolution"
+ ],
+ "ChainNested": [
+  "ChainGroup"
+ ],
+ "ChainProduct": [
+  "ChainWord"
+ ],
+ "ChainRank": [
+  "ChainRankDiv"
+ ],
+ "ChainRankDiv": [
+  "ChainWord"
+ ],
+ "ChainRankFinite": [
+  "ChainCenter",
+  "ChainRank"
+ ],
+ "ChainResolution": [
+  "ChainGroup"
+ ],
+ "ChainReview": [
+  "ConeCube",
+  "GridCorrection"
+ ],
+ "ChainSection": [
+  "ChainTags"
+ ],
+ "ChainShift": [
+  "ChainHomotopy"
+ ],
+ "ChainTags": [
+  "AugFree",
+  "ChainWord"
+ ],
+ "ChainTensor": [
+  "ChainShift"
+ ],
+ "ChainTransfer": [
+  "ChainNerve"
+ ],
+ "ChainWord": [
+  "ChainBar"
+ ],
+ "Clock": [
+  "Witness"
+ ],
+ "ColorCorner": [
+  "ColorCube"
+ ],
+ "ColorCube": [
+  "ColorEval"
+ ],
+ "ColorEval": [
+  "ColorPlan",
+  "Relative"
+ ],
+ "ColorFirst": [
+  "ColorOperation"
+ ],
+ "ColorForm": [
+  "ColorK"
+ ],
+ "ColorFox": [
+  "AugFox",
+  "AugK"
+ ],
+ "ColorK": [
+  "ColorFox"
+ ],
+ "ColorOperation": [
+  "ColorCorner"
+ ],
+ "ColorPlan": [
+  "ColorForm"
+ ],
+ "ColorRaise": [
+  "ColorShift"
+ ],
+ "ColorShift": [
+  "ColorFirst"
+ ],
+ "Complete": [
+  "BareFixed",
+  "BareStress",
+  "Extended",
+  "SizeExtract"
+ ],
+ "Cone": [
+  "ConeDepth",
+  "ConeObstruction"
+ ],
+ "ConeAgree": [
+  "ConeEdge"
+ ],
+ "ConeBoxes": [
+  "Boites",
+  "ConeAgree"
+ ],
+ "ConeComplete": [
+  "ChainC1",
+  "ConeLift"
+ ],
+ "ConeCost": [
+  "ConeDef",
+  "ConeTableDef"
+ ],
+ "ConeCube": [
+  "ConeBoxes"
+ ],
+ "ConeCubePatch": [
+  "ConeCube"
+ ],
+ "ConeDef": [
+  "Defaut"
+ ],
+ "ConeDepth": [
+  "ConeDef",
+  "DepthAPI"
+ ],
+ "ConeEdge": [
+  "ConeJoin",
+  "ConeKernel"
+ ],
+ "ConeExtend": [
+  "ConeCubePatch"
+ ],
+ "ConeFill": [
+  "ConeBoxes",
+  "ConeDef",
+  "ConeFin"
+ ],
+ "ConeFin": [],
+ "ConeHorn": [
+  "ConeDef",
+  "Moore"
+ ],
+ "ConeInitial": [
+  "ConeSkeleton"
+ ],
+ "ConeJoin": [
+  "ConeTable"
+ ],
+ "ConeKernel": [
+  "ConeTable",
+  "Split"
+ ],
+ "ConeLift": [
+  "ConeInitial",
+  "ConeNumbered",
+  "ConePhases",
+  "ConeRead"
+ ],
+ "ConeMove": [
+  "ConePassage"
+ ],
+ "ConeNumbered": [
+  "Cone",
+  "ConeFill",
+  "ConeSimp"
+ ],
+ "ConeObstruction": [
+  "ConeHorn"
+ ],
+ "ConePassage": [
+  "ConeSkeleton"
+ ],
+ "ConePhases": [
+  "ConeStage",
+  "ConeTransport"
+ ],
+ "ConeRead": [
+  "ConeSkeleton"
+ ],
+ "ConeSemi": [
+  "ConeKernel",
+  "JetAction"
+ ],
+ "ConeSimp": [
+  "ConeDepth",
+  "ConeEdge",
+  "ConeFin"
+ ],
+ "ConeSkeleton": [
+  "ConeExtend"
+ ],
+ "ConeStage": [
+  "ConeCost",
+  "ConeMove"
+ ],
+ "ConeTable": [
+  "ConeTableDef"
+ ],
+ "ConeTableDef": [
+  "DepthAPI",
+  "Words"
+ ],
+ "ConeTransport": [
+  "ConeFill",
+  "ConePassage"
+ ],
+ "Consequences": [
+  "Clock",
+  "Lattices",
+  "Search",
+  "Tensor"
+ ],
+ "CostBounds": [
+  "CostBoundsList",
+  "CostGramDef",
+  "CostMod"
+ ],
+ "CostBoundsList": [
+  "CostMatrixDef"
+ ],
+ "CostBuild": [
+  "CostBuildVector",
+  "CostBuildWeight"
+ ],
+ "CostBuildBasic": [
+  "CostBuildDef"
+ ],
+ "CostBuildCommon": [
+  "CostBuildEq",
+  "CostBuildShort"
+ ],
+ "CostBuildDef": [
+  "CostBounds",
+  "CostRAMResidue"
+ ],
+ "CostBuildEq": [
+  "CostBuildFold"
+ ],
+ "CostBuildFold": [
+  "CostBuildBasic"
+ ],
+ "CostBuildShort": [
+  "CostBuildFold",
+  "CostBuildWords"
+ ],
+ "CostBuildVector": [
+  "CostBuildWords"
+ ],
+ "CostBuildWeight": [
+  "CostBuildCommon"
+ ],
+ "CostBuildWords": [
+  "CostBuildBasic"
+ ],
+ "CostCanonical": [
+  "CostFixed",
+  "CostRAMSerial",
+  "CostRAMTrace"
+ ],
+ "CostExpansion": [
+  "CostFeature",
+  "CostGramDef"
+ ],
+ "CostFast": [
+  "CostTest"
+ ],
+ "CostFeature": [
+  "CostPattern",
+  "DifferenceTest",
+  "Primitive"
+ ],
+ "CostFit": [
+  "CostExpansion",
+  "CostLift",
+  "CostPos"
+ ],
+ "CostFixed": [
+  "CostJoin",
+  "CostParse",
+  "CostRAMBinaryIO",
+  "CostRAMProbes",
+  "MainResults"
+ ],
+ "CostGram": [
+  "CostGramFactor"
+ ],
+ "CostGramDef": [
+  "CostPattern"
+ ],
+ "CostGramFactor": [
+  "CostGramDef"
+ ],
+ "CostJoin": [
+  "CostBuild",
+  "CostTest",
+  "CostWidth"
+ ],
+ "CostKernel": [
+  "CostKernelFinish",
+  "CostKernelPow",
+  "CostKernelTest"
+ ],
+ "CostKernelCost": [
+  "CostKernelRows",
+  "CostRAMResidue"
+ ],
+ "CostKernelFinish": [
+  "CostKernelCost"
+ ],
+ "CostKernelPow": [
+  "CostRAMResidue"
+ ],
+ "CostKernelReduction": [],
+ "CostKernelRows": [
+  "CostKernelReduction"
+ ],
+ "CostKernelTest": [
+  "CostKernelRows"
+ ],
+ "CostLift": [
+  "CostLiftStep"
+ ],
+ "CostLiftHeads": [
+  "AugFoxFil",
+  "ChainFree",
+  "FiniteLift"
+ ],
+ "CostLiftReduce": [
+  "CostLiftHeads"
+ ],
+ "CostLiftStep": [
+  "CostLiftReduce",
+  "CostShift"
+ ],
+ "CostMatrixDef": [
+  "Words"
+ ],
+ "CostMod": [
+  "CostModLift"
+ ],
+ "CostModBound": [
+  "CostModMinor"
+ ],
+ "CostModLift": [
+  "CostModBound"
+ ],
+ "CostModMinor": [],
+ "CostParse": [
+  "CostParseRead",
+  "CostParseValid"
+ ],
+ "CostParseCheck": [
+  "CostBuildBasic",
+  "CostParseShape"
+ ],
+ "CostParseDef": [
+  "CostBuildDef",
+  "CostRAMInput"
+ ],
+ "CostParseFields": [
+  "CostParseDef"
+ ],
+ "CostParseRead": [
+  "CostParseCheck"
+ ],
+ "CostParseShape": [
+  "CostParseFields"
+ ],
+ "CostParseValid": [
+  "CostParseShape"
+ ],
+ "CostPattern": [
+  "CostMatrixDef"
+ ],
+ "CostPos": [
+  "CostFeature",
+  "CostGram"
+ ],
+ "CostRAMArithmetic": [
+  "CostRAMOps"
+ ],
+ "CostRAMBinaryIO": [
+  "CostRAMFiniteWires",
+  "CostRAMUnary"
+ ],
+ "CostRAMComb": [
+  "CostRAMModel"
+ ],
+ "CostRAMFiniteWires": [
+  "CostRAMTime"
+ ],
+ "CostRAMInput": [
+  "CostRAMResidue"
+ ],
+ "CostRAMModel": [
+  "CostRAMOps"
+ ],
+ "CostRAMOps": [],
+ "CostRAMPhysical": [
+  "CostRAMPolynomial",
+  "CostRAMStorage"
+ ],
+ "CostRAMPolynomial": [
+  "CostRAMInput",
+  "CostRAMTime"
+ ],
+ "CostRAMProbes": [
+  "CostRAMBinaryIO"
+ ],
+ "CostRAMResidue": [
+  "CostRAMComb"
+ ],
+ "CostRAMSerial": [
+  "CostRAMProbes"
+ ],
+ "CostRAMStorage": [
+  "CostRAMTime"
+ ],
+ "CostRAMTime": [
+  "CostRAMArithmetic",
+  "CostRAMModel"
+ ],
+ "CostRAMTrace": [
+  "CostRAMTime"
+ ],
+ "CostRAMUnary": [
+  "CostRAMPhysical"
+ ],
+ "CostShift": [
+  "CostShiftNewton"
+ ],
+ "CostShiftBasic": [
+  "AugFil"
+ ],
+ "CostShiftNewton": [
+  "CostShiftBasic"
+ ],
+ "CostTest": [
+  "CostBounds",
+  "CostFit",
+  "CostKernel",
+  "XorMain"
+ ],
+ "CostWidth": [
+  "CostKernel",
+  "CostParseDef"
+ ],
+ "CycBinary": [
+  "BareBound",
+  "CycJoin",
+  "CycParse",
+  "CycProof"
+ ],
+ "CycBlock": [
+  "CycBlockSelect",
+  "CycBlockSwap"
+ ],
+ "CycBlockDiag": [
+  "CycDilationDef"
+ ],
+ "CycBlockSelect": [
+  "CycBlockDiag"
+ ],
+ "CycBlockSwap": [
+  "CycBlockDiag"
+ ],
+ "CycBound": [
+  "CycDecision",
+  "CycDetect",
+  "CycTensor"
+ ],
+ "CycClock": [
+  "CycDef"
+ ],
+ "CycClockValid": [
+  "CycClock"
+ ],
+ "CycDecision": [
+  "CycKernel",
+  "CycMod",
+  "CycVector"
+ ],
+ "CycDef": [
+  "CostMatrixDef",
+  "Lattices",
+  "Witness"
+ ],
+ "CycDetect": [
+  "CycMod",
+  "SizeCap",
+  "SizeCong",
+  "SizeDetect"
+ ],
+ "CycDilation": [
+  "CycBlock",
+  "CycPvmUniverse",
+  "CycRow",
+  "CycSquare"
+ ],
+ "CycDilationDef": [
+  "CycPvmBase"
+ ],
+ "CycEffect": [
+  "CycDilationDef",
+  "CycPvmBorn"
+ ],
+ "CycGns": [
+  "CycGnsStrategy",
+  "CycMain",
+  "CycTwo"
+ ],
+ "CycGnsStrategy": [
+  "CycEffect",
+  "CycGnsVector"
+ ],
+ "CycGnsVector": [
+  "CycSquare"
+ ],
+ "CycGram": [
+  "CostFit",
+  "CostTest",
+  "CycLift"
+ ],
+ "CycInflate": [
+  "CycEffect"
+ ],
+ "CycJoin": [
+  "CostWidth",
+  "CycDecision",
+  "CycParseDef",
+  "CycVector"
+ ],
+ "CycKernel": [
+  "CostKernelFinish",
+  "CycKernelPow",
+  "CycKernelTest"
+ ],
+ "CycKernelFast": [
+  "CostFast",
+  "CycKernelTest"
+ ],
+ "CycKernelPow": [
+  "CostRAMResidue"
+ ],
+ "CycKernelSquare": [
+  "CycKernel"
+ ],
+ "CycKernelTest": [
+  "CostKernelRows"
+ ],
+ "CycLift": [
+  "CostLiftStep",
+  "CostShift",
+  "CycDef"
+ ],
+ "CycMain": [
+  "CycBinary",
+  "CycDilation",
+  "CycPvm",
+  "CycSearchCode",
+  "Pointed"
+ ],
+ "CycMod": [
+  "CycGram"
+ ],
+ "CycParse": [
+  "CycParseCheck",
+  "CycParseSource",
+  "CycParseValid"
+ ],
+ "CycParseCheck": [
+  "CostKernelFinish",
+  "CycParseRead"
+ ],
+ "CycParseData": [
+  "CycParse"
+ ],
+ "CycParseDef": [
+  "CostBuildDef",
+  "CostRAMInput",
+  "CycDef"
+ ],
+ "CycParseFields": [
+  "CycParseDef"
+ ],
+ "CycParseRead": [
+  "CycParseTape"
+ ],
+ "CycParseShape": [
+  "CostParseShape",
+  "CycParseFields"
+ ],
+ "CycParseSource": [
+  "CycParseRead"
+ ],
+ "CycParseTape": [
+  "CostBuildBasic",
+  "CycParseShape"
+ ],
+ "CycParseValid": [
+  "CycParseShape"
+ ],
+ "CycPlay": [
+  "CycDef",
+  "Goals"
+ ],
+ "CycPoint": [
+  "CycPointAlphabet",
+  "CycPointTest"
+ ],
+ "CycPointAlphabet": [
+  "CycPointLattice"
+ ],
+ "CycPointLattice": [
+  "CycPointSum"
+ ],
+ "CycPointSum": [
+  "CycPointWord"
+ ],
+ "CycPointTest": [
+  "CycPointLattice",
+  "CycProof",
+  "Pointed"
+ ],
+ "CycPointWord": [
+  "Lattices",
+  "PointedOrigin"
+ ],
+ "CycProof": [
+  "CycBound",
+  "CycKernelFast",
+  "CycPvmPerfect"
+ ],
+ "CycPvm": [
+  "CycPvmPadding",
+  "CycPvmPerfect"
+ ],
+ "CycPvmBase": [
+  "CycPlay"
+ ],
+ "CycPvmBorn": [
+  "CycPvmWeighted"
+ ],
+ "CycPvmEquiv": [
+  "CycPvmBorn",
+  "CycPvmFourier"
+ ],
+ "CycPvmFactors": [
+  "CycPvmLocal",
+  "PvmKronecker"
+ ],
+ "CycPvmFourier": [
+  "CycPvmWeighted"
+ ],
+ "CycPvmLocal": [
+  "CycPvmEquiv",
+  "PvmCoord"
+ ],
+ "CycPvmNecessary": [
+  "CycPvmUniverse",
+  "Independence"
+ ],
+ "CycPvmPadding": [
+  "CycPvmFactors",
+  "PvmEmbed"
+ ],
+ "CycPvmPerfect": [
+  "CycPvmLocal",
+  "CycPvmNecessary"
+ ],
+ "CycPvmUniverse": [
+  "CycPvmBorn",
+  "PvmLargeCyclic"
+ ],
+ "CycPvmWeighted": [
+  "CycPvmBase"
+ ],
+ "CycRow": [
+  "CycInflate"
+ ],
+ "CycSearch": [
+  "CycDilation",
+  "CycPvmPerfect",
+  "CycSearchQuery",
+  "CycSearchReport"
+ ],
+ "CycSearchBorn": [
+  "CycSearchMatrix"
+ ],
+ "CycSearchBound": [
+  "CycBound",
+  "CycSearchScan"
+ ],
+ "CycSearchCode": [
+  "CycSearchCore"
+ ],
+ "CycSearchCore": [
+  "CycSearchBound",
+  "CycSearchPaint",
+  "CycSearchWord"
+ ],
+ "CycSearchEnum": [
+  "CycWirePrim",
+  "SizeSearchDimension"
+ ],
+ "CycSearchFormat": [
+  "CycSearchCore"
+ ],
+ "CycSearchMatrix": [
+  "CycSearchPhase",
+  "CycSearchState"
+ ],
+ "CycSearchNegative": [
+  "CycSearchCore"
+ ],
+ "CycSearchPaint": [
+  "CycSearchVisit"
+ ],
+ "CycSearchPhase": [
+  "CycPvmBase"
+ ],
+ "CycSearchQuery": [
+  "CycSearchBorn"
+ ],
+ "CycSearchReport": [
+  "CycSearchCode",
+  "CycSearchFormat",
+  "CycSearchNegative"
+ ],
+ "CycSearchScan": [
+  "CycSearchEnum"
+ ],
+ "CycSearchState": [
+  "CycPvmFactors",
+  "CycSearchFormat"
+ ],
+ "CycSearchVisit": [
+  "CycSearchEnum",
+  "SizeExtractVisit"
+ ],
+ "CycSearchWord": [
+  "CycWireNegative",
+  "SizeExtractVisit"
+ ],
+ "CycSquare": [
+  "CycDilationDef"
+ ],
+ "CycTensor": [
+  "CycClockValid",
+  "CycPlay",
+  "Tensor"
+ ],
+ "CycTwo": [
+  "CycTwoFactor",
+  "CycTwoFinite",
+  "CycTwoGap",
+  "CycTwoTables",
+  "CycTwoUnitary"
+ ],
+ "CycTwoBase": [
+  "CycEffect",
+  "PvmLargeModel"
+ ],
+ "CycTwoCompression": [
+  "CycDilation"
+ ],
+ "CycTwoDistributions": [
+  "CycDilation",
+  "CycTwoModel"
+ ],
+ "CycTwoFactor": [
+  "CycPvmFactors",
+  "CycTwoBase",
+  "PvmTensor"
+ ],
+ "CycTwoFinite": [
+  "CycTwoCompression",
+  "CycTwoDistributions"
+ ],
+ "CycTwoGap": [
+  "BWHDecision",
+  "CycTwoValue"
+ ],
+ "CycTwoModel": [
+  "CycTwoBase"
+ ],
+ "CycTwoSmall": [
+  "CycTwoValue"
+ ],
+ "CycTwoTables": [
+  "CycTwoDistributions"
+ ],
+ "CycTwoUnitary": [
+  "CycPvmLocal",
+  "CycTwoSmall"
+ ],
+ "CycTwoValue": [
+  "CycTwoDistributions",
+  "PvmLarge",
+  "PvmLargeEffect"
+ ],
+ "CycVector": [
+  "CostBuild",
+  "CycDef"
+ ],
+ "CycWireNegative": [
+  "CycWireTable",
+  "WirePrimNegative"
+ ],
+ "CycWirePositive": [
+  "CycWireTable"
+ ],
+ "CycWirePrim": [
+  "CycWirePositive",
+  "WirePrimPositive"
+ ],
+ "CycWireTable": [
+  "CycDef",
+  "WirePrimBase"
+ ],
+ "Defaut": [],
+ "Denominators": [],
+ "DepthAPI": [
+  "DepthDef"
+ ],
+ "DepthDef": [],
+ "DifferenceTest": [
+  "AugFil"
+ ],
+ "Differences": [],
+ "EffectBorn": [
+  "EffectBornSum"
+ ],
+ "EffectBornSum": [
+  "EffectDef"
+ ],
+ "EffectDef": [
+  "PvmMain"
+ ],
+ "EffectGap": [
+  "EffectWord"
+ ],
+ "EffectMain": [
+  "EffectGap",
+  "PvmLarge",
+  "PvmLargeEffect",
+  "WireMain"
+ ],
+ "EffectMirror": [
+  "EffectBorn",
+  "EffectOrder",
+  "EffectProduct"
+ ],
+ "EffectOrder": [
+  "EffectOrderBounds"
+ ],
+ "EffectOrderBounds": [
+  "EffectDef"
+ ],
+ "EffectProduct": [
+  "EffectReduce"
+ ],
+ "EffectReduce": [
+  "EffectDef"
+ ],
+ "EffectWord": [
+  "EffectMirror"
+ ],
+ "EraseBase": [
+  "LiftAny",
+  "Pointed"
+ ],
+ "EraseCertificate": [
+  "EraseResult"
+ ],
+ "EraseChoose": [
+  "EraseNetwork"
+ ],
+ "EraseDecision": [
+  "EraseChoose"
+ ],
+ "EraseExample": [
+  "EraseCertificate"
+ ],
+ "EraseFilter": [
+  "EraseBase"
+ ],
+ "EraseGroup": [
+  "EraseSpec"
+ ],
+ "EraseInput": [
+  "EraseSpec"
+ ],
+ "EraseNetwork": [
+  "EraseCertificate",
+  "LiftTwo"
+ ],
+ "EraseProgram": [
+  "EraseRecursive",
+  "EraseSearch"
+ ],
+ "EraseRecursive": [
+  "EraseSpec"
+ ],
+ "EraseResult": [
+  "EraseGroup",
+  "EraseInput",
+  "EraseProgram"
+ ],
+ "EraseSearch": [
+  "EraseSpec"
+ ],
+ "EraseSpec": [
+  "EraseWalk"
+ ],
+ "EraseTie": [
+  "EraseExample"
+ ],
+ "EraseWalk": [
+  "EraseFilter"
+ ],
+ "Extended": [
+  "CayGame",
+  "MagBadWords",
+  "MagnusWitt",
+  "MainResults"
+ ],
+ "FinalControl": [
+  "TapeAudit"
+ ],
+ "FinalResults": [
+  "CycKernelSquare",
+  "CycParseData",
+  "CycSearch",
+  "EraseDecision",
+  "EraseTie",
+  "FinalControl",
+  "NamedCost",
+  "ObsAnswer",
+  "RangUn",
+  "TapeXor"
+ ],
+ "FiniteLift": [
+  "Denominators",
+  "Lattices",
+  "TruncFinite",
+  "Witness"
+ ],
+ "Goals": [
+  "Words"
+ ],
+ "GridColors": [
+  "ColorRaise",
+  "ConeEdge"
+ ],
+ "GridCorrection": [
+  "ConeSemi",
+  "GridOp"
+ ],
+ "GridEmbed": [
+  "GridColors"
+ ],
+ "GridHub": [
+  "GridEmbed"
+ ],
+ "GridOp": [
+  "GridHub"
+ ],
+ "Independence": [
+  "Words"
+ ],
+ "Jet": [
+  "DifferenceTest",
+  "Primitive",
+  "Split"
+ ],
+ "JetAction": [
+  "Jet"
+ ],
+ "LatAffine": [
+  "LatBound"
+ ],
+ "LatBound": [
+  "LatBoundReduce"
+ ],
+ "LatBoundProj": [
+  "CostModBound"
+ ],
+ "LatBoundReduce": [
+  "LatBoundProj"
+ ],
+ "LatCharacter": [
+  "LatWord"
+ ],
+ "LatDecision": [
+  "LatInhomogeneous",
+  "LatRun"
+ ],
+ "LatDual": [],
+ "LatInhomogeneous": [
+  "LatAffine",
+  "LatResult"
+ ],
+ "LatProjection": [
+  "CycGram",
+  "LatDual"
+ ],
+ "LatRace": [
+  "LatCharacter"
+ ],
+ "LatRaceCode": [
+  "CycSearchReport",
+  "LatRacePR",
+  "TapeDecision"
+ ],
+ "LatRacePR": [
+  "LatRace"
+ ],
+ "LatRaceSpec": [
+  "LatRace"
+ ],
+ "LatResult": [
+  "CycPoint",
+  "LatBound",
+  "LatProjection"
+ ],
+ "LatRun": [
+  "LatRaceCode",
+  "LatRaceSpec",
+  "LatResult"
+ ],
+ "LatWord": [
+  "CycSearchCode",
+  "LatProjection"
+ ],
+ "Lattices": [
+  "AugFil",
+  "Words"
+ ],
+ "LiftAny": [
+  "LiftPermSearch",
+  "LiftRace"
+ ],
+ "LiftBook": [
+  "LiftBookExact",
+  "LiftBookGroup",
+  "LiftBookWords",
+  "LiftClosure"
+ ],
+ "LiftBookChain": [
+  "LiftBookData",
+  "MagGamma"
+ ],
+ "LiftBookData": [
+  "LiftBookDef",
+  "LiftRunTable"
+ ],
+ "LiftBookDef": [
+  "WirePrimBase"
+ ],
+ "LiftBookExact": [
+  "LiftBookChain"
+ ],
+ "LiftBookGroup": [
+  "LiftBookGroupPR"
+ ],
+ "LiftBookGroupPR": [
+  "LiftBookDef"
+ ],
+ "LiftBookPR": [
+  "LiftBookData",
+  "LiftBookGroupPR"
+ ],
+ "LiftBookWords": [
+  "LiftBookData",
+  "LiftNegative"
+ ],
+ "LiftClosure": [
+  "LiftDetect",
+  "LiftRun",
+  "MagnusWitt"
+ ],
+ "LiftDetect": [
+  "FiniteLift",
+  "LatDual"
+ ],
+ "LiftNegative": [
+  "LiftNegativePacked"
+ ],
+ "LiftNegativeClosure": [
+  "LiftRun",
+  "MagnusWitt"
+ ],
+ "LiftNegativePacked": [
+  "LiftNegativeSeries"
+ ],
+ "LiftNegativeSeries": [
+  "LiftNegativeClosure"
+ ],
+ "LiftOptimal": [
+  "LiftTwoRun"
+ ],
+ "LiftPermSearch": [
+  "LiftBook",
+  "LiftOptimal"
+ ],
+ "LiftRace": [
+  "LiftBook",
+  "LiftBookPR",
+  "LiftOptimal"
+ ],
+ "LiftRun": [
+  "LiftRunCode",
+  "LiftRunScope"
+ ],
+ "LiftRunCheck": [
+  "LiftRunCore",
+  "LiftRunCut"
+ ],
+ "LiftRunCode": [
+  "LiftRunSolve"
+ ],
+ "LiftRunCoefficient": [
+  "LiftRunFox"
+ ],
+ "LiftRunCore": [
+  "LiftRunSeek",
+  "XorMain"
+ ],
+ "LiftRunCut": [
+  "Bound"
+ ],
+ "LiftRunDepth": [
+  "LiftRunLength"
+ ],
+ "LiftRunFox": [
+  "AugFoxFil",
+  "WireNegative"
+ ],
+ "LiftRunGuide": [
+  "LiftRunTable",
+  "SizeExtractVisit"
+ ],
+ "LiftRunLength": [
+  "LiftRunCoefficient"
+ ],
+ "LiftRunPrimitive": [
+  "LiftRunDepth",
+  "WirePrimNegative"
+ ],
+ "LiftRunScope": [
+  "LiftRunSolve"
+ ],
+ "LiftRunSearch": [
+  "LiftRunGuide"
+ ],
+ "LiftRunSeek": [
+  "LiftRunSearch"
+ ],
+ "LiftRunSolve": [
+  "LiftRunCheck"
+ ],
+ "LiftRunTable": [
+  "LiftRunPrimitive",
+  "WirePoint"
+ ],
+ "LiftTwo": [
+  "LatDecision",
+  "LiftRun"
+ ],
+ "LiftTwoRun": [
+  "LiftTwo"
+ ],
+ "MagApply": [
+  "MagPass",
+  "Pointed"
+ ],
+ "MagBad": [
+  "MagBadCharacter"
+ ],
+ "MagBadCharacter": [
+  "MagBadQuaternion"
+ ],
+ "MagBadDeep": [
+  "MagBadSubgroup"
+ ],
+ "MagBadQuaternion": [
+  "MagBadDeep"
+ ],
+ "MagBadSubgroup": [
+  "MagGamma"
+ ],
+ "MagBadWords": [
+  "Lattices",
+  "MagBad"
+ ],
+ "MagDef": [
+  "AugFil"
+ ],
+ "MagEliminate": [
+  "MagDef",
+  "MagGamma"
+ ],
+ "MagGamma": [
+  "MagGammaDef",
+  "Relative"
+ ],
+ "MagGammaDef": [],
+ "MagPass": [
+  "MagEliminate"
+ ],
+ "MagRAction": [
+  "MagRQuotient"
+ ],
+ "MagRQuotient": [
+  "MagDef"
+ ],
+ "MagRRegular": [
+  "MagRShift"
+ ],
+ "MagRShift": [
+  "MagRQuotient"
+ ],
+ "MagReflect": [
+  "MagRAction",
+  "MagRRegular"
+ ],
+ "MagRewrite": [
+  "MagZOrbit"
+ ],
+ "MagZOrbit": [
+  "MagZWeight"
+ ],
+ "MagZWeight": [
+  "MagDef"
+ ],
+ "MagnusWitt": [
+  "MagApply",
+  "MagReflect",
+  "MagRewrite"
+ ],
+ "MainBridge": [
+  "Consequences",
+  "FiniteLift"
+ ],
+ "MainResults": [
+  "AugAbelian",
+  "AugKCenter",
+  "ChainC2",
+  "ChainJets",
+  "ChainReview",
+  "EffectMain",
+  "Pointed",
+  "PvmLargeWire",
+  "XorGeneral"
+ ],
+ "Moore": [],
+ "NamedCost": [
+  "CostCanonical",
+  "LiftRunScope"
+ ],
+ "ObsAnswer": [
+  "FinalControl",
+  "ObsBridge",
+  "ObsFinite"
+ ],
+ "ObsBorn": [
+  "Reference"
+ ],
+ "ObsBridge": [
+  "ObsBorn",
+  "ObsProj",
+  "ObsScore"
+ ],
+ "ObsFinite": [
+  "Reference"
+ ],
+ "ObsProj": [
+  "Reference"
+ ],
+ "ObsScore": [
+  "Reference"
+ ],
+ "Pointed": [
+  "PointedOrigin",
+  "XorMain"
+ ],
+ "PointedDef": [
+  "DepthAPI",
+  "Words"
+ ],
+ "PointedOrigin": [
+  "PointedTransfer"
+ ],
+ "PointedTransfer": [
+  "PointedTransport"
+ ],
+ "PointedTransport": [
+  "PointedDef"
+ ],
+ "Primitive": [],
+ "PvmBorn": [
+  "PvmMeasurements",
+  "Telescope"
+ ],
+ "PvmBridge": [
+  "PvmBorn"
+ ],
+ "PvmCoord": [
+  "PvmBridge"
+ ],
+ "PvmEmbed": [
+  "PvmPad"
+ ],
+ "PvmFactors": [
+  "PvmCoord"
+ ],
+ "PvmGap": [
+  "PvmBridge",
+  "Search"
+ ],
+ "PvmKronecker": [
+  "PvmFactors"
+ ],
+ "PvmLarge": [
+  "PvmLargeModel",
+  "PvmTensor"
+ ],
+ "PvmLargeCyclic": [
+  "Goals"
+ ],
+ "PvmLargeEffect": [
+  "EffectDef",
+  "PvmLargeModel"
+ ],
+ "PvmLargeModel": [
+  "PvmBorn",
+  "PvmLargeCyclic"
+ ],
+ "PvmLargeWire": [
+  "PvmLarge",
+  "WireMain"
+ ],
+ "PvmMain": [
+  "PvmGap",
+  "XorMain"
+ ],
+ "PvmMeasurements": [
+  "Goals"
+ ],
+ "PvmPad": [
+  "PvmFactors"
+ ],
+ "PvmTensor": [
+  "PvmEmbed",
+  "PvmKronecker",
+  "PvmMain"
+ ],
+ "RangUn": [],
+ "Reference": [
+  "PvmLarge"
+ ],
+ "Relative": [
+  "JetAction"
+ ],
+ "Search": [
+  "Witness"
+ ],
+ "SizeCap": [
+  "Bound",
+  "Clock",
+  "CostWidth",
+  "SizeDetect"
+ ],
+ "SizeCong": [
+  "CostBounds",
+  "CostPos",
+  "SizeCongCover"
+ ],
+ "SizeCongCover": [
+  "AugFox",
+  "TruncFinite"
+ ],
+ "SizeDetect": [
+  "CostTest",
+  "TruncFinite"
+ ],
+ "SizeExtract": [
+  "SizeExtractBorn",
+  "SizeExtractNegative"
+ ],
+ "SizeExtractBorn": [
+  "SizeExtractMatrix"
+ ],
+ "SizeExtractCore": [
+  "SizeExtractWord",
+  "SizeUniform"
+ ],
+ "SizeExtractMatrix": [
+  "SizeExtractState"
+ ],
+ "SizeExtractNegative": [
+  "SizeExtractCore"
+ ],
+ "SizeExtractPaint": [
+  "SizeExtractVisit"
+ ],
+ "SizeExtractState": [
+  "SizeExtractCore"
+ ],
+ "SizeExtractVisit": [
+  "SizeSearchFormat"
+ ],
+ "SizeExtractWord": [
+  "SizeExtractPaint",
+  "WirePrimNegative"
+ ],
+ "SizeSearch": [
+  "SizeSearchScan"
+ ],
+ "SizeSearchDimension": [
+  "SizeSearchLists"
+ ],
+ "SizeSearchFormat": [
+  "SizeSearch"
+ ],
+ "SizeSearchLists": [
+  "WirePrimPositive"
+ ],
+ "SizeSearchScan": [
+  "SizeSearchDimension"
+ ],
+ "SizeTensor": [
+  "PvmKronecker",
+  "SizeTensorShrink",
+  "Tensor"
+ ],
+ "SizeTensorShrink": [
+  "Witness"
+ ],
+ "SizeUniform": [
+  "SizeSearch",
+  "SizeWitness"
+ ],
+ "SizeWitness": [
+  "MainResults",
+  "SizeCap",
+  "SizeCong",
+  "SizeTensor"
+ ],
+ "Split": [],
+ "StreamBinary": [
+  "BareFixed",
+  "SizeUniform",
+  "StreamReaders"
+ ],
+ "StreamCyclic": [
+  "CycBinary",
+  "CycSearchCode",
+  "StreamReaders"
+ ],
+ "StreamReaders": [
+  "CostRAMInput",
+  "WirePrimBase"
+ ],
+ "Support": [
+  "SizeUniform",
+  "SupportFilter"
+ ],
+ "SupportFilter": [
+  "SupportModel"
+ ],
+ "SupportModel": [
+  "MainResults"
+ ],
+ "TapeAudit": [
+  "CycGns",
+  "TapeBitGames"
+ ],
+ "TapeBitGames": [
+  "StreamBinary",
+  "StreamCyclic",
+  "TapePlain"
+ ],
+ "TapeDecision": [
+  "TapeSimulation"
+ ],
+ "TapeFinite": [],
+ "TapeInput": [
+  "TapeDecision"
+ ],
+ "TapePlain": [
+  "TapeInput"
+ ],
+ "TapeSimulation": [
+  "TapeTranslation"
+ ],
+ "TapeTranslation": [
+  "TapeFinite"
+ ],
+ "TapeXor": [
+  "BinaryResults",
+  "CycMain",
+  "CycSearchReport",
+  "TapeDecision"
+ ],
+ "Telescope": [
+  "Goals",
+  "Independence"
+ ],
+ "Tensor": [
+  "Telescope",
+  "Witness"
+ ],
+ "TruncFinite": [
+  "AugFil"
+ ],
+ "WireComputation": [
+  "AugDetector",
+  "WirePrimNegative",
+  "WirePrimPositive"
+ ],
+ "WireMain": [
+  "PvmMain",
+  "WireComputation"
+ ],
+ "WireNegative": [
+  "WireTable"
+ ],
+ "WirePoint": [
+  "WireTable"
+ ],
+ "WirePositive": [
+  "WirePoint"
+ ],
+ "WirePrimBase": [
+  "WireNegative",
+  "WirePositive"
+ ],
+ "WirePrimNegative": [
+  "WirePrimBase"
+ ],
+ "WirePrimPositive": [
+  "WirePrimBase"
+ ],
+ "WireTable": [
+  "Search"
+ ],
+ "Witness": [
+  "Words"
+ ],
+ "Words": [
+  "DepthDef"
+ ],
+ "XorGeneral": [
+  "Bound",
+  "WireMain"
+ ],
+ "XorMain": [
+  "ConeComplete",
+  "GridCorrection",
+  "MainBridge"
+ ]
+}

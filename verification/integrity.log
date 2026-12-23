@@ -1,0 +1,5 @@
+PASS: changed sidecar changes manifest
+PASS: missing sidecar rejected by release manifest function (synthetic fixture)
+PASS: 5281 sidecars match separate audit. Ordered list SHA256 9bee4d874067a6acc2ae33ce9abb3394ae53feac19bc6f06749c9e5bd6153db2
+PASS: only CostRAMFiniteWires.olean changed among previously tracked components
+PASS: fresh export of FinalResults matches the archived uncompressed stream 980ddcfab59a859394971b7b78205544ed988e7632d500b3a964e05ffc9b3725

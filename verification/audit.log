@@ -1,0 +1,8 @@
+format {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': 'eb6cafb7290e8bd5f2937522d8d804f58f02bafc', 'version': '4.35.0'}}
+sha256 980ddcfab59a859394971b7b78205544ed988e7632d500b3a964e05ffc9b3725
+all exported axioms ['Classical.choice', 'Quot.sound', 'propext']
+declaration records {'inductive blocks': 1368, 'def': 17277, 'thm': 59544, 'axiom': 3, 'quot': 4, 'opaque': 46}
+total declaration records 78242
+XG theorem records 6345
+all named theorem roots present 5586
+no unsafe, partial or prohibited reduction declaration detected

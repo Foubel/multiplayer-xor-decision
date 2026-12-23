@@ -1,0 +1,10 @@
+Verified structure for 78242 declaration records
+SHA256 980ddcfab59a859394971b7b78205544ed988e7632d500b3a964e05ffc9b3725
+Named theorem roots 5586
+Running leanchecker
+leanchecker accepted in 222.6 s
+Running con-ron
+con-ron accepted in 35.0 s
+Running nanoda_bin
+nanoda_bin accepted in 145.1 s
+Agreement on the complete export.

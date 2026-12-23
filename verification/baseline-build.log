@@ -1,0 +1,88 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Pinned local sources: 9
+Building supplemental target: Batteries/Data/Nat/Bitwise/Lemmas
+Building supplemental target: Batteries/Data/Nat/Bitwise
+Missing Mathlib targets to compile: 57
+Checked 10 / 522 Differences
+Checked 20 / 522 CostModBound
+Checked 30 / 522 CostModLift
+Checked 40 / 522 Goals
+Checked 50 / 522 ConeObstruction
+Checked 60 / 522 Telescope
+Checked 70 / 522 CostKernelPow
+Checked 80 / 522 CostRAMStorage
+Checked 90 / 522 CayDef
+Checked 100 / 522 LatAffine
+Checked 110 / 522 WirePoint
+Checked 120 / 522 CayWordCancel
+Checked 130 / 522 AugDetector
+Checked 140 / 522 CostGram
+Checked 150 / 522 ConeSemi
+Checked 160 / 522 ConeAgree
+Checked 170 / 522 PvmFactors
+Checked 180 / 522 ConeBoxes
+Checked 190 / 522 StreamReaders
+Checked 200 / 522 MagEliminate
+Checked 210 / 522 CostBuildShort
+Checked 220 / 522 SizeTensor
+Checked 230 / 522 CycBlockSwap
+Checked 240 / 522 CostParseValid
+Checked 250 / 522 CycInflate
+Checked 260 / 522 ConeSkeleton
+Checked 270 / 522 CycSearchScan
+Checked 280 / 522 CycVector
+Checked 290 / 522 ChainResolution
+Checked 300 / 522 SizeCongCover
+Checked 310 / 522 AugDim
+Checked 320 / 522 AugGenerators
+Checked 330 / 522 ChainSection
+Checked 340 / 522 ColorEval
+Checked 350 / 522 ColorCorner
+Checked 360 / 522 ColorFirst
+Checked 370 / 522 AugEvaluate
+Checked 380 / 522 ChainC2
+Checked 390 / 522 CycGram
+Checked 400 / 522 MagnusWitt
+Checked 410 / 522 CycTwoFactor
+Checked 420 / 522 Reference
+Checked 430 / 522 ObsProj
+Checked 440 / 522 EffectGap
+Checked 450 / 522 CycSearchReport
+Checked 460 / 522 LatInhomogeneous
+Checked 470 / 522 CycSearchQuery
+Checked 480 / 522 StreamBinary
+Checked 490 / 522 BWHDecision
+Checked 500 / 522 LiftOptimal
+Checked 510 / 522 EraseInput
+Checked 520 / 522 EraseChoose
+Checked 522 / 522 FinalResults
+Fresh build succeeded, 522 modules, 1133.5 s
+All local modules imported: 522 named public theorems: 5586
+Standard axiom audit passed: 5586 roots
+Elaborated dependency graph and focus paths recorded
+Imported modules with binary object hashes: 5803
+Independent integer expansion check passed
+OK Correspondence.lean
+OK CyclicDecision.lean
+OK CyclicWitness.lean
+OK Decision.lean
+OK Erasure.lean
+OK Executable.lean
+OK Extract.lean
+OK Lat.lean
+OK LatBound.lean
+OK Lift.lean
+OK Oracle.lean
+OK Parity.lean
+OK Polynomial.lean
+OK Sharing.lean
+OK Smoke.lean
+OK Tape.lean
+OK Unpromised.lean
+Command-line tests passed
+Exporting and checking the full terms of 5586 roots
+Type signatures of all three standard axioms checked against Nanoda output
+Lean kernel, verified Con-Ron and Nanoda passed
+Structural audit of the archived proof terms passed
+Report manifest SHA-256 6fb44888b1fc0d8057f04989840e4f8ee35c5f2ad71ae86aa0465439002539cf
+Done in 2059.3 s

@@ -1,0 +1,26 @@
+replay.py is modified from tools/replay.py in Foubel/four-player-xor-games (Apache License 2.0).
+Project contributed by Fouad Belhia with OpenAI Codex, 2026.
+https://github.com/Foubel/four-player-xor-games/tree/v1.0.0
+This derivative adds optional XZ retention and checksum verification of exported terms.
+This notice applies only to replay.py. See LICENSE.
+
+Deciding perfect multiplayer XOR games, version 1.0.0 (2026)
+Contributed by Fouad Belhia. See AI.md.
+
+The Lean and Python sources and shell scripts are distributed under the
+Apache License 2.0. The article source and PDF are under CC BY 4.0, with
+the legal text in article/LICENSE.txt.
+
+This work adapts material from Deciding perfect four-player XOR games,
+contributed by Fouad Belhia (2026), Apache License 2.0.
+https://github.com/Foubel/four-player-xor-decision/tree/v1.0.0
+Changes include generalized game definitions, new proofs, changes to
+the bit-cost RAM and parser, modular elimination, the minor argument
+and integer-kernel reduction in the Cost modules. The original paper
+and its separate software dependencies are not included here.
+
+The exported terms include definitions and proofs from Lean, Mathlib and
+their transitive dependencies under their respective licenses. See
+verification/dependencies.txt, lean-toolchain and licenses/ for revisions
+and license texts. No additional rights are asserted over third-party
+material. Checker binaries and compiled dependency caches are external.

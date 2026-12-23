@@ -1,0 +1,1087 @@
+
+=== 1. Data, integral depth and lattice ===
+@[reducible] def XG.Table : ℕ → ℕ → ℕ → Type :=
+fun (k m n : ℕ) => Fin k → Fin m → Fin n
+@[reducible] def XG.Targets : ℕ → Type :=
+fun (m : ℕ) => Fin m → ZMod 2
+def XG.Law : {m : ℕ} → (Fin m → ℝ) → Prop :=
+fun {m : ℕ} (p : Fin m → ℝ) => (∀ (e : Fin m), 0 < p e) ∧ ∑ e : Fin m, p e = 1
+def XG.diff : {G : Type} → [Group G] → G → MonoidAlgebra ℤ G :=
+fun {G : Type} [Group G] (g : G) => MonoidAlgebra.single g 1 - 1
+def XG.aug : (G : Type) → [Group G] → Submodule ℤ (MonoidAlgebra ℤ G) :=
+fun (G : Type) [Group G] => Submodule.span ℤ (Set.range XG.diff)
+def XG.deep : {G : Type} → [Group G] → ℕ → G → Prop :=
+fun {G : Type} [Group G] (s : ℕ) (g : G) => XG.diff g ∈ XG.aug G ^ s
+def XG.exponents : (E : Type) → [DecidableEq E] → FreeGroup E →* Multiplicative (E → ℤ) :=
+fun (E : Type) [DecidableEq E] =>
+  FreeGroup.lift fun (e : E) => Multiplicative.ofAdd fun (x : E) => if x = e then 1 else 0
+def XG.exactWord : {k m n : ℕ} → XG.Table k m n → FreeGroup (Fin m) → Prop :=
+fun {k m n : ℕ} (q : XG.Table k m n) (w : FreeGroup (Fin m)) => ∀ (i : Fin k), (FreeGroup.map (q i)) w = 1
+def XG.deepWord : {k m n : ℕ} → XG.Table k m n → ℕ → FreeGroup (Fin m) → Prop :=
+fun {k m n : ℕ} (q : XG.Table k m n) (s : ℕ) (w : FreeGroup (Fin m)) =>
+  ∀ (i : Fin k), XG.deep s ((FreeGroup.map (q i)) w)
+def XG.lattice : {m : ℕ} → (FreeGroup (Fin m) → Prop) → Set (Fin m → ℤ) :=
+fun {m : ℕ} (P : FreeGroup (Fin m) → Prop) =>
+  {z : Fin m → ℤ | ∃ (w : FreeGroup (Fin m)), P w ∧ Multiplicative.toAdd ((XG.exponents (Fin m)) w) = z}
+def XG.Lifts : (ℕ → ℕ → ℕ) → Prop :=
+fun (N : ℕ → ℕ → ℕ) =>
+  (∀ (k t : ℕ), 2 ≤ t → t ≤ N k t) ∧
+    ∀ {k m n : ℕ} (q : XG.Table k m n) (t : ℕ),
+      2 ≤ t →
+        ∀ (w : FreeGroup (Fin m)),
+          XG.deepWord q (N k t) w →
+            ∃ (v : FreeGroup (Fin m)), XG.deep t v ∧ ∀ (i : Fin k), (FreeGroup.map (q i)) v = (FreeGroup.map (q i)) w
+def XG.LatticeEquality : (ℕ → ℕ → ℕ) → Prop :=
+fun (N : ℕ → ℕ → ℕ) =>
+  ∀ {k m n : ℕ} (q : XG.Table k m n), XG.lattice (XG.exactWord q) = XG.lattice (XG.deepWord q (N k 2))
+def XG.score : {m : ℕ} → XG.Targets m → FreeGroup (Fin m) →* Multiplicative (ZMod 2) :=
+fun {m : ℕ} (t : XG.Targets m) => FreeGroup.lift fun (e : Fin m) => Multiplicative.ofAdd (t e)
+def XG.Valid : {k m n : ℕ} → XG.Table k m n → XG.Targets m → Prop :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) =>
+  ∀ (w : FreeGroup (Fin m)), XG.exactWord q w → (XG.score t) w = 1
+def XG.LatticeTest : {k m n : ℕ} → XG.Table k m n → XG.Targets m → ℕ → Prop :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (s : ℕ) =>
+  ∀ z ∈ XG.lattice (XG.deepWord q s), ∑ e : Fin m, z e • t e = 0
+@[reducible] def XG.Pointed.Table : (k : ℕ) → Type → (Fin k → Type) → Type :=
+fun (k : ℕ) (E : Type) (B : Fin k → Type) => (i : Fin k) → E → Option (B i)
+def XG.Pointed.letter : {A : Type} → Option A → FreeGroup A :=
+fun {A : Type} (x : Option A) =>
+  match x with
+  | none => 1
+  | some a => FreeGroup.of a
+def XG.Pointed.read : {k : ℕ} →
+  {E : Type} → {B : Fin k → Type} → XG.Pointed.Table k E B → (i : Fin k) → FreeGroup E →* FreeGroup (B i) :=
+fun {k : ℕ} {E : Type} {B : Fin k → Type} (q : XG.Pointed.Table k E B) (i : Fin k) =>
+  FreeGroup.lift fun (e : E) => XG.Pointed.letter (q i e)
+def XG.Pointed.exactWord : {k : ℕ} → {E : Type} → {B : Fin k → Type} → XG.Pointed.Table k E B → FreeGroup E → Prop :=
+fun {k : ℕ} {E : Type} {B : Fin k → Type} (q : XG.Pointed.Table k E B) (w : FreeGroup E) =>
+  ∀ (i : Fin k), (XG.Pointed.read q i) w = 1
+def XG.Pointed.deepWord : {k : ℕ} → {E : Type} → {B : Fin k → Type} → XG.Pointed.Table k E B → ℕ → FreeGroup E → Prop :=
+fun {k : ℕ} {E : Type} {B : Fin k → Type} (q : XG.Pointed.Table k E B) (s : ℕ) (w : FreeGroup E) =>
+  ∀ (i : Fin k), XG.deep s ((XG.Pointed.read q i) w)
+def XG.Pointed.lattice : {E : Type} → [DecidableEq E] → (FreeGroup E → Prop) → Set (E → ℤ) :=
+fun {E : Type} [DecidableEq E] (P : FreeGroup E → Prop) =>
+  {z : E → ℤ | ∃ (w : FreeGroup E), P w ∧ Multiplicative.toAdd ((XG.exponents E) w) = z}
+def XG.Pointed.Lifts : (ℕ → ℕ → ℕ) → Prop :=
+fun (N : ℕ → ℕ → ℕ) =>
+  (∀ (k t : ℕ), 2 ≤ t → t ≤ N k t) ∧
+    ∀ {k : ℕ} {E : Type} {B : Fin k → Type} [Finite E] [∀ (i : Fin k), Finite (B i)] (q : XG.Pointed.Table k E B)
+      (t : ℕ),
+      2 ≤ t →
+        ∀ (w : FreeGroup E),
+          XG.Pointed.deepWord q (N k t) w →
+            ∃ (v : FreeGroup E), XG.deep t v ∧ ∀ (i : Fin k), (XG.Pointed.read q i) v = (XG.Pointed.read q i) w
+def XG.Pointed.LatticeEquality : (ℕ → ℕ → ℕ) → Prop :=
+fun (N : ℕ → ℕ → ℕ) =>
+  ∀ {k : ℕ} {E : Type} {B : Fin k → Type} [Finite E] [inst : DecidableEq E] [∀ (i : Fin k), Finite (B i)]
+    (q : XG.Pointed.Table k E B),
+    XG.Pointed.lattice (XG.Pointed.exactWord q) = XG.Pointed.lattice (XG.Pointed.deepWord q (N k 2))
+
+=== 2. Uniform bound ===
+def XG.coneP : ℕ → ℕ → ℕ :=
+fun (x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x XG.coneP._f x_1
+def XG.coneQ : ℕ → ℕ → ℕ :=
+fun (n h : ℕ) => if n = 0 then h else XG.coneA n (XG.coneP n h)
+def XG.coneA : ℕ → ℕ → ℕ :=
+fun (n h : ℕ) => 1 + (n + 1) * (h - 1)
+def XG.Grid.subsets : {k : ℕ} → List (Fin k) → List (Finset (Fin k)) :=
+fun {k : ℕ} (x : List (Fin k)) => List.brecOn x XG.Grid.subsets._f
+def XG.Grid.blocks : (k : ℕ) → ℕ → List (Finset (Fin k)) :=
+fun (k r : ℕ) =>
+  (List.filter (fun (S : Finset (Fin k)) => decide (r ≤ S.card)) (XG.Grid.subsets (List.finRange k))).mergeSort
+    fun (S T : Finset (Fin k)) => decide (T.card ≤ S.card)
+def XG.Grid.ticks : {k : ℕ} → Finset (Fin k) → ℕ → ℕ → ℕ → ℕ :=
+fun {k : ℕ} (M : Finset (Fin k)) (x x_1 x_2 : ℕ) =>
+  Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ → ℕ) x (XG.Grid.ticks._f M) x_1 x_2
+def XG.Grid.blockCost : {k : ℕ} → Finset (Fin k) → ℕ → ℕ :=
+fun {k : ℕ} (M : Finset (Fin k)) (b : ℕ) => XG.Grid.ticks M (b - 1) 1 b
+def XG.Grid.phaseCost : ℕ → ℕ → ℕ → ℕ :=
+fun (k r h : ℕ) => List.foldr XG.Grid.blockCost (XG.coneQ (r - 2) h) (XG.Grid.blocks k r)
+def XG.Grid.runCost : ℕ → ℕ → ℕ → ℕ :=
+fun (k x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x (XG.Grid.runCost._f k) x_1
+def XG.Grid.bound : ℕ → ℕ → ℕ :=
+fun (k t : ℕ) => XG.Grid.runCost k (k - 2) t
+
+=== 3. Commuting models ===
+def XG.Binary.bit : Bool → ZMod 2 :=
+fun (a : Bool) => if a = true then 1 else 0
+def XG.Binary.parity : {d : ℕ} → (Fin d → Bool) → ZMod 2 :=
+fun {d : ℕ} (a : Fin d → Bool) => ∑ i : Fin d, XG.Binary.bit (a i)
+structure XG.Binary.Large.Model.{u} (k n : ℕ) (V : Type u) [NormedAddCommGroup V] [InnerProductSpace ℂ V] : Type u
+number of parameters: 5
+fields:
+  XG.Binary.Large.Model.ξ : V
+  XG.Binary.Large.Model.unit : ‖self.ξ‖ = 1
+  XG.Binary.Large.Model.P : Fin k → Fin n → Bool → V →L[ℂ] V
+  XG.Binary.Large.Model.total : ∀ (i : Fin k) (x : Fin n) (u : V), (self.P i x false) u + (self.P i x true) u = u
+  XG.Binary.Large.Model.cross : ∀ (i j : Fin k),
+      i ≠ j →
+        ∀ (x y : Fin n) (b c : Bool) (u : V), (self.P i x b) ((self.P j y c) u) = (self.P j y c) ((self.P i x b) u)
+constructor:
+  XG.Binary.Large.Model.mk.{u} {k n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ξ : V)
+    (unit : ‖ξ‖ = 1) (P : Fin k → Fin n → Bool → V →L[ℂ] V)
+    (total : ∀ (i : Fin k) (x : Fin n) (u : V), (P i x false) u + (P i x true) u = u)
+    (cross :
+      ∀ (i j : Fin k),
+        i ≠ j → ∀ (x y : Fin n) (b c : Bool) (u : V), (P i x b) ((P j y c) u) = (P j y c) ((P i x b) u)) :
+    XG.Binary.Large.Model k n V
+structure XG.Binary.Large.Model.Positive.{u} {k n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+  (M : XG.Binary.Large.Model k n V) : Prop
+number of parameters: 6
+fields:
+  XG.Binary.Large.Model.Positive.adj : ∀ (i : Fin k) (x : Fin n) (b : Bool) (u v : V),
+      inner ℂ ((M.P i x b) u) v = inner ℂ u ((M.P i x b) v)
+  XG.Binary.Large.Model.Positive.pos : ∀ (i : Fin k) (x : Fin n) (b : Bool) (u : V), 0 ≤ (inner ℂ u ((M.P i x b) u)).re
+constructor:
+  XG.Binary.Large.Model.Positive.mk.{u} {k n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    {M : XG.Binary.Large.Model k n V}
+    (adj : ∀ (i : Fin k) (x : Fin n) (b : Bool) (u v : V), inner ℂ ((M.P i x b) u) v = inner ℂ u ((M.P i x b) v))
+    (pos : ∀ (i : Fin k) (x : Fin n) (b : Bool) (u : V), 0 ≤ (inner ℂ u ((M.P i x b) u)).re) : M.Positive
+structure XG.Binary.Large.Model.Projective.{u} {k n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+  (M : XG.Binary.Large.Model k n V) : Prop
+number of parameters: 6
+fields:
+  XG.Binary.Large.Model.Projective.idem : ∀ (i : Fin k) (x : Fin n) (b : Bool) (u : V),
+      (M.P i x b) ((M.P i x b) u) = (M.P i x b) u
+  XG.Binary.Large.Model.Projective.orth : ∀ (i : Fin k) (x : Fin n) (u v : V),
+      inner ℂ ((M.P i x false) u) ((M.P i x true) v) = 0
+constructor:
+  XG.Binary.Large.Model.Projective.mk.{u} {k n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    {M : XG.Binary.Large.Model k n V}
+    (idem : ∀ (i : Fin k) (x : Fin n) (b : Bool) (u : V), (M.P i x b) ((M.P i x b) u) = (M.P i x b) u)
+    (orth : ∀ (i : Fin k) (x : Fin n) (u v : V), inner ℂ ((M.P i x false) u) ((M.P i x true) v) = 0) : M.Projective
+def XG.Binary.Large.Model.vec.{u} : {k n : ℕ} →
+  {V : Type u} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] → XG.Binary.Large.Model k n V → (Fin k → Fin n) → (Fin k → Bool) → V :=
+fun {k n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (M : XG.Binary.Large.Model k n V)
+    (x : Fin k → Fin n) (a : Fin k → Bool) =>
+  (List.map (fun (i : Fin k) => M.P i (x i) (a i)) (List.finRange k)).prod M.ξ
+def XG.Binary.Large.Model.projectiveProb.{u} : {k n : ℕ} →
+  {V : Type u} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] → XG.Binary.Large.Model k n V → (Fin k → Fin n) → (Fin k → Bool) → ℝ :=
+fun {k n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (M : XG.Binary.Large.Model k n V)
+    (x : Fin k → Fin n) (a : Fin k → Bool) =>
+  ‖M.vec x a‖ ^ 2
+def XG.Binary.Large.Model.effectProb.{u} : {k n : ℕ} →
+  {V : Type u} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] → XG.Binary.Large.Model k n V → (Fin k → Fin n) → (Fin k → Bool) → ℝ :=
+fun {k n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (M : XG.Binary.Large.Model k n V)
+    (x : Fin k → Fin n) (a : Fin k → Bool) =>
+  (inner ℂ M.ξ (M.vec x a)).re
+def XG.Binary.Large.Model.score : {k m n : ℕ} →
+  ((Fin k → Fin n) → (Fin k → Bool) → ℝ) → XG.Table k m n → XG.Targets m → (Fin m → ℝ) → ℝ :=
+fun {k m n : ℕ} (prob : (Fin k → Fin n) → (Fin k → Bool) → ℝ) (q : XG.Table k m n) (t : XG.Targets m) (p : Fin m → ℝ) =>
+  ∑ e : Fin m, p e * ∑ a : Fin k → Bool, if XG.Binary.parity a = t e then prob (fun (i : Fin k) => q i e) a else 0
+def XG.Binary.Large.outcomes.{u} : {k m n : ℕ} → XG.Table k m n → XG.Targets m → (Fin m → ℝ) → Set ℝ :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (p : Fin m → ℝ) =>
+  {z : ℝ |
+    ∃ (V : Type u) (x : NormedAddCommGroup V) (x_1 : InnerProductSpace ℂ V) (_ : CompleteSpace V) (M :
+      XG.Binary.Large.Model k n V), M.Projective ∧ XG.Binary.Large.Model.score M.projectiveProb q t p = z}
+def XG.Binary.Large.commutingValue.{u} : {k m n : ℕ} → XG.Table k m n → XG.Targets m → (Fin m → ℝ) → ℝ :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (p : Fin m → ℝ) => sSup (XG.Binary.Large.outcomes q t p)
+def XG.Binary.Large.Effect.outcomes.{u} : {k m n : ℕ} → XG.Table k m n → XG.Targets m → (Fin m → ℝ) → Set ℝ :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (p : Fin m → ℝ) =>
+  {z : ℝ |
+    ∃ (V : Type u) (x : NormedAddCommGroup V) (x_1 : InnerProductSpace ℂ V) (_ : CompleteSpace V) (M :
+      XG.Binary.Large.Model k n V), M.Positive ∧ XG.Binary.Large.Model.score M.effectProb q t p = z}
+def XG.Binary.Large.Effect.commutingValue.{u} : {k m n : ℕ} → XG.Table k m n → XG.Targets m → (Fin m → ℝ) → ℝ :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (p : Fin m → ℝ) => sSup (XG.Binary.Large.Effect.outcomes q t p)
+structure XG.Cyclic.Algebraic.Model.{u} (k n r : ℕ) [NeZero r] (A : Type u) [CStarAlgebra A] [PartialOrder A]
+  [StarOrderedRing A] : Type u
+number of parameters: 8
+fields:
+  XG.Cyclic.Algebraic.Model.φ : A →ₚ[ℂ] ℂ
+  XG.Cyclic.Algebraic.Model.unit : self.φ 1 = 1
+  XG.Cyclic.Algebraic.Model.P : Fin k → Fin n → ZMod r → A
+  XG.Cyclic.Algebraic.Model.nonneg : ∀ (i : Fin k) (x : Fin n) (a : ZMod r), 0 ≤ self.P i x a
+  XG.Cyclic.Algebraic.Model.total : ∀ (i : Fin k) (x : Fin n), ∑ a : ZMod r, self.P i x a = 1
+  XG.Cyclic.Algebraic.Model.cross : ∀ (i j : Fin k),
+      i ≠ j → ∀ (x y : Fin n) (a b : ZMod r), Commute (self.P i x a) (self.P j y b)
+constructor:
+  XG.Cyclic.Algebraic.Model.mk.{u} {k n r : ℕ} [NeZero r] {A : Type u} [CStarAlgebra A] [PartialOrder A]
+    [StarOrderedRing A] (φ : A →ₚ[ℂ] ℂ) (unit : φ 1 = 1) (P : Fin k → Fin n → ZMod r → A)
+    (nonneg : ∀ (i : Fin k) (x : Fin n) (a : ZMod r), 0 ≤ P i x a)
+    (total : ∀ (i : Fin k) (x : Fin n), ∑ a : ZMod r, P i x a = 1)
+    (cross : ∀ (i j : Fin k), i ≠ j → ∀ (x y : Fin n) (a b : ZMod r), Commute (P i x a) (P j y b)) :
+    XG.Cyclic.Algebraic.Model k n r A
+def XG.Cyclic.Algebraic.Model.probability.{u} : {A : Type u} →
+  [inst : CStarAlgebra A] →
+    [inst_1 : PartialOrder A] →
+      [inst_2 : StarOrderedRing A] →
+        {k n r : ℕ} →
+          [inst_3 : NeZero r] → XG.Cyclic.Algebraic.Model k n r A → (Fin k → Fin n) → (Fin k → ZMod r) → ℝ :=
+fun {A : Type u} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {k n r : ℕ} [NeZero r]
+    (M : XG.Cyclic.Algebraic.Model k n r A) (x : Fin k → Fin n) (a : Fin k → ZMod r) =>
+  (M.φ (List.map (fun (i : Fin k) => M.P i (x i) (a i)) (List.finRange k)).prod).re
+def XG.Cyclic.Algebraic.score : {k m n r : ℕ} →
+  [NeZero r] → XG.Table k m n → XG.Cyclic.Targets m r → (Fin m → ℝ) → ((Fin k → Fin n) → (Fin k → ZMod r) → ℝ) → ℝ :=
+fun {k m n r : ℕ} [NeZero r] (q : XG.Table k m n) (t : XG.Cyclic.Targets m r) (p : Fin m → ℝ)
+    (D : (Fin k → Fin n) → (Fin k → ZMod r) → ℝ) =>
+  ∑ e : Fin m, p e * ∑ a : Fin k → ZMod r, if ∑ i : Fin k, a i = t e then D (fun (i : Fin k) => q i e) a else 0
+def XG.Cyclic.Algebraic.outcomes.{u} : {k m n r : ℕ} →
+  [NeZero r] → XG.Table k m n → XG.Cyclic.Targets m r → (Fin m → ℝ) → Set ℝ :=
+fun {k m n r : ℕ} [NeZero r] (q : XG.Table k m n) (t : XG.Cyclic.Targets m r) (p : Fin m → ℝ) =>
+  {z : ℝ |
+    ∃ (A : Type u) (x : CStarAlgebra A) (x_1 : PartialOrder A) (x_2 : StarOrderedRing A) (M :
+      XG.Cyclic.Algebraic.Model k n r A), XG.Cyclic.Algebraic.score q t p M.probability = z}
+def XG.Cyclic.Algebraic.value.{u} : {k m n r : ℕ} →
+  [NeZero r] → XG.Table k m n → XG.Cyclic.Targets m r → (Fin m → ℝ) → ℝ :=
+fun {k m n r : ℕ} [NeZero r] (q : XG.Table k m n) (t : XG.Cyclic.Targets m r) (p : Fin m → ℝ) =>
+  sSup (XG.Cyclic.Algebraic.outcomes q t p)
+
+=== 4. Finite tensor model ===
+@[reducible] def XG.Binary.Factor.Mat : ℕ → Type :=
+fun (d : ℕ) => Matrix (Fin d) (Fin d) ℂ
+@[reducible] def XG.Binary.Factor.Idx : {k : ℕ} → (Fin k → ℕ) → Type :=
+fun {k : ℕ} (d : Fin k → ℕ) => (i : Fin k) → Fin (d i)
+@[reducible] def XG.Binary.Factor.Hilbert : {k : ℕ} → (Fin k → ℕ) → Type :=
+fun {k : ℕ} (d : Fin k → ℕ) => EuclideanSpace ℂ (XG.Binary.Factor.Idx d)
+def XG.Binary.Factor.lin : {k : ℕ} →
+  {d : Fin k → ℕ} →
+    (i : Fin k) → XG.Binary.Factor.Mat (d i) → XG.Binary.Factor.Hilbert d →ₗ[ℂ] XG.Binary.Factor.Hilbert d :=
+fun {k : ℕ} {d : Fin k → ℕ} (i : Fin k) (A : XG.Binary.Factor.Mat (d i)) =>
+  {
+    toFun := fun (v : XG.Binary.Factor.Hilbert d) =>
+      WithLp.toLp 2 fun (a : XG.Binary.Factor.Idx d) => ∑ b : Fin (d i), A (a i) b * v.ofLp (Function.update a i b),
+    map_add' := ⋯, map_smul' := ⋯ }
+def XG.Binary.Factor.act : {k : ℕ} →
+  {d : Fin k → ℕ} →
+    (i : Fin k) → XG.Binary.Factor.Mat (d i) → XG.Binary.Factor.Hilbert d →L[ℂ] XG.Binary.Factor.Hilbert d :=
+fun {k : ℕ} {d : Fin k → ℕ} (i : Fin k) (A : XG.Binary.Factor.Mat (d i)) =>
+  LinearMap.toContinuousLinearMap (XG.Binary.Factor.lin i A)
+structure XG.Binary.Factor.Measurement (d : ℕ) : Type
+number of parameters: 1
+fields:
+  XG.Binary.Factor.Measurement.P : Bool → XG.Binary.Factor.Mat d
+  XG.Binary.Factor.Measurement.total : self.P false + self.P true = 1
+  XG.Binary.Factor.Measurement.idem : ∀ (b : Bool), self.P b * self.P b = self.P b
+  XG.Binary.Factor.Measurement.adj : ∀ (b : Bool), Matrix.conjTranspose (self.P b) = self.P b
+constructor:
+  XG.Binary.Factor.Measurement.mk {d : ℕ} (P : Bool → XG.Binary.Factor.Mat d) (total : P false + P true = 1)
+    (idem : ∀ (b : Bool), P b * P b = P b) (adj : ∀ (b : Bool), Matrix.conjTranspose (P b) = P b) :
+    XG.Binary.Factor.Measurement d
+structure XG.Binary.Factor.Strategy (k n : ℕ) (d : Fin k → ℕ) : Type
+number of parameters: 3
+fields:
+  XG.Binary.Factor.Strategy.ξ : XG.Binary.Factor.Hilbert d
+  XG.Binary.Factor.Strategy.unit : ‖self.ξ‖ = 1
+  XG.Binary.Factor.Strategy.measure : (i : Fin k) → Fin n → XG.Binary.Factor.Measurement (d i)
+constructor:
+  XG.Binary.Factor.Strategy.mk {k n : ℕ} {d : Fin k → ℕ} (ξ : XG.Binary.Factor.Hilbert d) (unit : ‖ξ‖ = 1)
+    (measure : (i : Fin k) → Fin n → XG.Binary.Factor.Measurement (d i)) : XG.Binary.Factor.Strategy k n d
+def XG.Binary.Factor.Strategy.toPVM : {k n : ℕ} →
+  {d : Fin k → ℕ} → XG.Binary.Factor.Strategy k n d → XG.Binary.PVM k n (XG.Binary.Factor.Hilbert d) :=
+fun {k n : ℕ} {d : Fin k → ℕ} (M : XG.Binary.Factor.Strategy k n d) =>
+  { ξ := M.ξ, unit := ⋯, P := fun (i : Fin k) (x : Fin n) (b : Bool) => XG.Binary.Factor.act i ((M.measure i x).P b),
+    total := ⋯, idem := ⋯, orth := ⋯, cross := ⋯ }
+def XG.Binary.Factor.Strategy.probability : {k m n : ℕ} →
+  {d : Fin k → ℕ} → XG.Binary.Factor.Strategy k n d → XG.Table k m n → Fin m → (Fin k → Bool) → ℝ :=
+fun {k m n : ℕ} {d : Fin k → ℕ} (M : XG.Binary.Factor.Strategy k n d) (q : XG.Table k m n) (j : Fin m)
+    (r : Fin k → Bool) =>
+  ∑ a : XG.Binary.Factor.Idx d,
+    ‖∑ b : XG.Binary.Factor.Idx d, (∏ i : Fin k, (M.measure i (q i j)).P (r i) (a i) (b i)) * M.ξ.ofLp b‖ ^ 2
+def XG.Binary.Factor.Strategy.clause : {k m n : ℕ} →
+  {d : Fin k → ℕ} → XG.Binary.Factor.Strategy k n d → XG.Table k m n → XG.Targets m → Fin m → ℝ :=
+fun {k m n : ℕ} {d : Fin k → ℕ} (M : XG.Binary.Factor.Strategy k n d) (q : XG.Table k m n) (t : XG.Targets m)
+    (j : Fin m) =>
+  ∑ r : Fin k → Bool, if XG.Binary.parity r = t j then M.probability q j r else 0
+def XG.Binary.Factor.Strategy.win : {k m n : ℕ} →
+  {d : Fin k → ℕ} → XG.Binary.Factor.Strategy k n d → XG.Table k m n → XG.Targets m → (Fin m → ℝ) → ℝ :=
+fun {k m n : ℕ} {d : Fin k → ℕ} (M : XG.Binary.Factor.Strategy k n d) (q : XG.Table k m n) (t : XG.Targets m)
+    (p : Fin m → ℝ) =>
+  ∑ j : Fin m, p j * M.clause q t j
+def XG.Binary.Factor.Perfect : {k m n : ℕ} → XG.Table k m n → XG.Targets m → Prop :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) =>
+  ∃ (d : Fin k → ℕ),
+    (∀ (i : Fin k), 0 < d i) ∧ ∃ (M : XG.Binary.Factor.Strategy k n d), ∀ (j : Fin m), M.clause q t j = 1
+structure XG.Cyclic.Factor.Measurement (D r : ℕ) [NeZero r] : Type
+number of parameters: 3
+fields:
+  XG.Cyclic.Factor.Measurement.P : ZMod r → XG.Binary.Factor.Mat D
+  XG.Cyclic.Factor.Measurement.total : ∑ a : ZMod r, self.P a = 1
+  XG.Cyclic.Factor.Measurement.pair : ∀ (a b : ZMod r), self.P a * self.P b = if a = b then self.P a else 0
+  XG.Cyclic.Factor.Measurement.adj : ∀ (a : ZMod r), Matrix.conjTranspose (self.P a) = self.P a
+constructor:
+  XG.Cyclic.Factor.Measurement.mk {D r : ℕ} [NeZero r] (P : ZMod r → XG.Binary.Factor.Mat D)
+    (total : ∑ a : ZMod r, P a = 1) (pair : ∀ (a b : ZMod r), P a * P b = if a = b then P a else 0)
+    (adj : ∀ (a : ZMod r), Matrix.conjTranspose (P a) = P a) : XG.Cyclic.Factor.Measurement D r
+structure XG.Cyclic.Factor.Strategy (k n r : ℕ) [NeZero r] (d : Fin k → ℕ) : Type
+number of parameters: 5
+fields:
+  XG.Cyclic.Factor.Strategy.ξ : XG.Binary.Factor.Hilbert d
+  XG.Cyclic.Factor.Strategy.unit : ‖self.ξ‖ = 1
+  XG.Cyclic.Factor.Strategy.measure : (i : Fin k) → Fin n → XG.Cyclic.Factor.Measurement (d i) r
+constructor:
+  XG.Cyclic.Factor.Strategy.mk {k n r : ℕ} [NeZero r] {d : Fin k → ℕ} (ξ : XG.Binary.Factor.Hilbert d) (unit : ‖ξ‖ = 1)
+    (measure : (i : Fin k) → Fin n → XG.Cyclic.Factor.Measurement (d i) r) : XG.Cyclic.Factor.Strategy k n r d
+def XG.Cyclic.Factor.Strategy.probability : {k m n r : ℕ} →
+  [inst : NeZero r] →
+    {d : Fin k → ℕ} → XG.Cyclic.Factor.Strategy k n r d → XG.Table k m n → Fin m → (Fin k → ZMod r) → ℝ :=
+fun {k m n r : ℕ} [NeZero r] {d : Fin k → ℕ} (M : XG.Cyclic.Factor.Strategy k n r d) (q : XG.Table k m n) (j : Fin m)
+    (a : Fin k → ZMod r) =>
+  ∑ x : XG.Binary.Factor.Idx d,
+    ‖∑ y : XG.Binary.Factor.Idx d, (∏ i : Fin k, (M.measure i (q i j)).P (a i) (x i) (y i)) * M.ξ.ofLp y‖ ^ 2
+def XG.Cyclic.Factor.Strategy.clause : {k m n r : ℕ} →
+  [inst : NeZero r] →
+    {d : Fin k → ℕ} → XG.Cyclic.Factor.Strategy k n r d → XG.Table k m n → XG.Cyclic.Targets m r → Fin m → ℝ :=
+fun {k m n r : ℕ} [NeZero r] {d : Fin k → ℕ} (M : XG.Cyclic.Factor.Strategy k n r d) (q : XG.Table k m n)
+    (t : XG.Cyclic.Targets m r) (j : Fin m) =>
+  ∑ a : Fin k → ZMod r, if ∑ i : Fin k, a i = t j then M.probability q j a else 0
+def XG.Cyclic.Factor.Perfect : {k m n r : ℕ} → [NeZero r] → XG.Table k m n → XG.Cyclic.Targets m r → Prop :=
+fun {k m n r : ℕ} [NeZero r] (q : XG.Table k m n) (t : XG.Cyclic.Targets m r) =>
+  ∃ (d : Fin k → ℕ),
+    (∀ (i : Fin k), 0 < d i) ∧ ∃ (M : XG.Cyclic.Factor.Strategy k n r d), ∀ (e : Fin m), M.clause q t e = 1
+
+=== 5. Distinguished sign membership ===
+@[reducible] def XG.BWH.Letter : ℕ → ℕ → Type :=
+fun (k n : ℕ) => Option (Fin k × Fin n)
+def XG.BWH.tag : {k n : ℕ} → XG.BWH.Letter k n → Option (Fin k) :=
+fun {k n : ℕ} (a : XG.BWH.Letter k n) => Option.map Prod.fst a
+inductive XG.BWH.Rel : (k n : ℕ) → FreeGroup (XG.BWH.Letter k n) → Prop
+number of parameters: 2
+constructors:
+XG.BWH.Rel.square : ∀ {k n : ℕ} (a : XG.BWH.Letter k n), XG.BWH.Rel k n (FreeGroup.of a * FreeGroup.of a)
+XG.BWH.Rel.cross : ∀ {k n : ℕ} (a b : XG.BWH.Letter k n),
+  XG.BWH.tag a ≠ XG.BWH.tag b → XG.BWH.Rel k n (FreeGroup.of a * FreeGroup.of b * (FreeGroup.of b * FreeGroup.of a)⁻¹)
+def XG.BWH.rels : (k n : ℕ) → Set (FreeGroup (XG.BWH.Letter k n)) :=
+fun (k n : ℕ) => {r : FreeGroup (XG.BWH.Letter k n) | XG.BWH.Rel k n r}
+@[reducible] def XG.BWH.G : ℕ → ℕ → Type :=
+fun (k n : ℕ) => PresentedGroup (XG.BWH.rels k n)
+def XG.BWH.gen : {k n : ℕ} → XG.BWH.Letter k n → XG.BWH.G k n :=
+fun {k n : ℕ} (a : XG.BWH.Letter k n) => PresentedGroup.of a
+def XG.BWH.x : {k n : ℕ} → Fin k → Fin n → XG.BWH.G k n :=
+fun {k n : ℕ} (i : Fin k) (v : Fin n) => XG.BWH.gen (some (i, v))
+def XG.BWH.sigma : (k n : ℕ) → XG.BWH.G k n :=
+fun (k n : ℕ) => XG.BWH.gen none
+def XG.BWH.bit : (k n : ℕ) → ZMod 2 → XG.BWH.G k n :=
+fun (k n : ℕ) (b : ZMod 2) => if b = 0 then 1 else XG.BWH.sigma k n
+def XG.BWH.block : {k m n : ℕ} → XG.Table k m n → XG.Targets m → List (Fin k) → Fin m → XG.BWH.G k n :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (p : List (Fin k)) (e : Fin m) =>
+  (List.map (fun (i : Fin k) => XG.BWH.x i (q i e)) p).prod * XG.BWH.bit k n (t e)
+def XG.BWH.clause : {k m n : ℕ} → XG.Table k m n → XG.Targets m → Fin m → XG.BWH.G k n :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) => XG.BWH.block q t (List.finRange k)
+def XG.BWH.word : {k m n : ℕ} → XG.Table k m n → XG.Targets m → List (Fin m) → XG.BWH.G k n :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (l : List (Fin m)) => (List.map (XG.BWH.clause q t) l).prod
+def XG.BWH.H : {k m n : ℕ} → XG.Table k m n → XG.Targets m → Subgroup (XG.BWH.G k n) :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) => Subgroup.closure (Set.range (XG.BWH.clause q t))
+def XG.BWH.HE : {k m n : ℕ} → XG.Table k m n → XG.Targets m → Subgroup (XG.BWH.G k n) :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) =>
+  Subgroup.closure (Set.range fun (p : Fin m × Fin m) => XG.BWH.clause q t p.1 * XG.BWH.clause q t p.2)
+def XG.BWH.Refutes : {k m n : ℕ} → XG.Table k m n → XG.Targets m → List (Fin m) → Prop :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (l : List (Fin m)) =>
+  (∀ (i : Fin k), XG.Cayley.Cancels (List.map (q i) l)) ∧ (List.map t l).sum = 1
+
+=== 6. Encodings and programs ===
+@[reducible] def XG.Wire.Raw : Type :=
+ℕ × ℕ × ℕ × List (List ℕ) × List Bool
+def XG.Wire.pack : {k m n : ℕ} → XG.Table k m n → XG.Targets m → XG.Wire.Raw :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) =>
+  (k, m, n, List.ofFn fun (i : Fin k) => List.ofFn fun (e : Fin m) => ↑(q i e),
+    List.ofFn fun (e : Fin m) => XG.Wire.bit (t e))
+def XG.Wire.OK : XG.Wire.Raw → Prop :=
+fun (r : XG.Wire.Raw) =>
+  r.2.2.2.1.length = r.1 ∧
+    r.2.2.2.2.length = r.2.1 ∧ (∀ l ∈ r.2.2.2.1, l.length = r.2.1) ∧ ∀ i < r.1, ∀ e < r.2.1, XG.Wire.ask r i e < r.2.2.1
+def XG.Wire.encodeGame : {k m n : ℕ} → XG.Table k m n → XG.Targets m → ℕ :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) => Encodable.encode (XG.Wire.pack q t)
+def XG.Wire.decideCode : ℕ → Bool :=
+fun (x : ℕ) => Option.casesOn (Encodable.decode x) false XG.Wire.decideRaw
+def XG.Wire.decideRaw : XG.Wire.Raw → Bool :=
+XG.Wire.solve fun {k m n : ℕ} => XG.decideXor
+def XG.decideXor : XG.Algorithm :=
+fun {k m n : ℕ} => XG.decisionFrom XG.lifting
+def XG.Search.algorithm : XG.Search.Total → XG.Algorithm :=
+fun (h : XG.Search.Total) {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) => XG.Search.run q t ⋯
+structure XG.RatPoly.Parse.Game (k : ℕ) : Type
+number of parameters: 1
+fields:
+  XG.RatPoly.Parse.Game.m : ℕ
+  XG.RatPoly.Parse.Game.n : ℕ
+  XG.RatPoly.Parse.Game.h : ℕ
+  XG.RatPoly.Parse.Game.hm : 0 < self.m
+  XG.RatPoly.Parse.Game.hh : 0 < self.h
+  XG.RatPoly.Parse.Game.hn : self.n ≤ 2 ^ self.h
+  XG.RatPoly.Parse.Game.q : XG.Table k self.m self.n
+  XG.RatPoly.Parse.Game.t : XG.Targets self.m
+constructor:
+  XG.RatPoly.Parse.Game.mk {k : ℕ} (m n h : ℕ) (hm : 0 < m) (hh : 0 < h) (hn : n ≤ 2 ^ h) (q : XG.Table k m n)
+    (t : XG.Targets m) : XG.RatPoly.Parse.Game k
+def XG.RatPoly.Parse.Game.wire : {k : ℕ} → XG.RatPoly.Parse.Game k → List Bool :=
+fun {k : ℕ} (s : XG.RatPoly.Parse.Game k) => Bits.Wire.header s.h ++ (List.ofFn s.block).flatten
+def XG.RatPoly.Compile.canonical : {k m n : ℕ} → XG.Table k m n → XG.Targets m → 0 < m → XG.RatPoly.Parse.Game k :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (hm : 0 < m) =>
+  { m := m, n := n, h := n.size + 1, hm := hm, hh := ⋯, hn := ⋯, q := q, t := t }
+def XG.Stream.preface : ℕ → List Bool → List Bool :=
+fun (k : ℕ) (l : List Bool) => Bits.Wire.header k ++ l
+def XG.Stream.xorBits : List Bool → Bool :=
+XG.Stream.dispatch XG.Stream.Binary.run
+def XG.Stream.modBits : List Bool → Bool :=
+XG.Stream.dispatch XG.Stream.Residues.run
+@[reducible] def XG.Tape.Symbol : Type :=
+Turing.TM2to1.Γ' Turing.PartrecToTM2.K' fun (x : Turing.PartrecToTM2.K') => Turing.PartrecToTM2.Γ'
+def XG.Tape.input : List Bool → List XG.Tape.Symbol :=
+fun (l : List Bool) => XG.Tape.separator :: XG.Tape.cell true :: List.map XG.Tape.cell l
+def XG.Tape.answer : Turing.ListBlank XG.Tape.Symbol → Bool :=
+fun (out : Turing.ListBlank XG.Tape.Symbol) =>
+  match (out.nth 1).2 Turing.PartrecToTM2.K'.main with
+  | some Turing.PartrecToTM2.Γ'.bit1 => true
+  | x => false
+def XG.Tape.Decides : (ℕ → Bool) → Prop :=
+fun (f : ℕ → Bool) =>
+  ∃ (Q : Type) (x : Fintype Q) (x : Inhabited Q) (M : Turing.TM0.Machine XG.Tape.Symbol Q),
+    ∀ (x_1 : ℕ),
+      Turing.TM0.eval M (XG.Tape.word x_1) = Part.some (Turing.ListBlank.mk (XG.Tape.word (XG.Tape.bit (f x_1)))) ∧
+        Part.map XG.Tape.answer (Turing.TM0.eval M (XG.Tape.word x_1)) = Part.some (f x_1)
+def XG.Tape.TapeFunction : (ℕ → ℕ) → Prop :=
+fun (f : ℕ → ℕ) =>
+  ∃ (Q : Type) (x : Fintype Q) (x : Inhabited Q) (M : Turing.TM0.Machine XG.Tape.Symbol Q),
+    ∀ (x_1 : ℕ), Turing.TM0.eval M (XG.Tape.word x_1) = Part.some (Turing.ListBlank.mk (XG.Tape.word (f x_1)))
+def XG.Tape.StreamDecision : (List Bool → Bool) → Prop :=
+fun (f : List Bool → Bool) =>
+  ∃ (Q : Type) (x : Fintype Q) (x : Inhabited Q) (M : Turing.TM0.Machine XG.Tape.Symbol Q),
+    ∀ (l : List Bool), Part.map XG.Tape.answer (Turing.TM0.eval M (XG.Tape.input l)) = Part.some (f l)
+
+=== 7. Quantitative terms ===
+def XG.RatPoly.degree : ℕ → ℕ :=
+fun (k : ℕ) => XG.Grid.bound k 2 - 1
+def XG.RatPoly.colDepth : ℕ → ℕ → ℕ :=
+fun (k s : ℕ) => k * s + 1
+def XG.RatPoly.bits : ℕ → ℕ → ℕ :=
+fun (k s : ℕ) => (XG.RatPoly.colDepth k s + XG.RatPoly.colDepth k s) * k
+def XG.RatPoly.budget : ℕ → ℕ → ℕ → ℕ :=
+fun (k m s : ℕ) => ((m + 1) ^ XG.RatPoly.colDepth k s + 2) ^ 2 * (XG.RatPoly.bits k s + 1)
+def XG.Size.sizeBits : ℕ → ℕ → ℕ :=
+fun (k m : ℕ) => XG.RatPoly.budget k m (XG.RatPoly.degree k) * (m + 1) ^ XG.RatPoly.degree k + 1
+def XG.Size.dim : ℕ → ℕ → ℕ :=
+fun (k m : ℕ) => 2 ^ XG.Size.sizeBits k m
+def XG.Cyclic.dim : ℕ → ℕ → ℕ → ℕ :=
+fun (k m r : ℕ) => r ^ XG.Size.sizeBits k m
+def XG.RatPoly.Compile.program : ℕ → Bits.P :=
+fun (k : ℕ) =>
+  XG.RatPoly.Parse.program k (XG.RatPoly.Compile.width k (XG.RatPoly.degree k)) ⋯
+    (fun (y : XG.RatPoly.Parse.Game k) => XG.RatPoly.decideAt (XG.RatPoly.degree k) y.q y.t)
+    (XG.RatPoly.Compile.solve k (XG.RatPoly.degree k))
+def XG.RatPoly.Compile.A : ℕ → ℕ :=
+fun (k : ℕ) => XG.RatPoly.Compile.factor k (XG.RatPoly.degree k)
+def XG.RatPoly.Compile.B : ℕ → ℕ :=
+fun (k : ℕ) => XG.RatPoly.Compile.power k (XG.RatPoly.degree k)
+def XG.RatPoly.Compile.execute : ℕ → List Bool → Bool :=
+fun (k : ℕ) => Bits.Bare.answer (XG.RatPoly.Compile.program k) (XG.RatPoly.Compile.A k) (XG.RatPoly.Compile.B k)
+def XG.RatPoly.Compile.bitCost : ℕ → List Bool → ℕ :=
+fun (k : ℕ) => Bits.Bare.cost (XG.RatPoly.Compile.program k) (XG.RatPoly.Compile.A k) (XG.RatPoly.Compile.B k)
+def XG.RatPoly.Compile.Language : ℕ → List Bool → Prop :=
+fun (k : ℕ) (l : List Bool) => ∃ (y : XG.RatPoly.Parse.Game k), y.wire = l ∧ XG.Binary.Factor.Perfect y.q y.t
+
+=== 8. Effective lifting ===
+def XG.LiftRun.Solves : {k m n : ℕ} → XG.Table k m n → ℕ → XG.LiftRun.Letters m → XG.LiftRun.Letters m → Prop :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : ℕ) (w v : XG.LiftRun.Letters m) =>
+  XG.deep t (FreeGroup.mk v) ∧
+    ∀ (i : Fin k), (FreeGroup.map (q i)) (FreeGroup.mk v) = (FreeGroup.map (q i)) (FreeGroup.mk w)
+def XG.LiftRun.Optimal : {k m n : ℕ} → XG.Table k m n → ℕ → XG.LiftRun.Letters m → XG.LiftRun.Letters m → Prop :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : ℕ) (w v : XG.LiftRun.Letters m) =>
+  XG.LiftRun.Solves q t w v ∧
+    FreeGroup.reduce v = v ∧ ∀ (u : XG.LiftRun.Letters m), XG.LiftRun.Solves q t w u → List.length v ≤ List.length u
+def XG.LiftRun.Reports : {k m n : ℕ} → XG.Table k m n → ℕ → XG.LiftRun.Letters m → Option XG.Wire.Word → Prop :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : ℕ) (w : XG.LiftRun.Letters m) (out : Option XG.Wire.Word) =>
+  (out.isSome = true ↔ ∃ (v : XG.LiftRun.Letters m), XG.LiftRun.Solves q t w v) ∧
+    ∀ (u : XG.Wire.Word),
+      out = some u →
+        ∃ (v : XG.LiftRun.Letters m),
+          List.map XG.Wire.erase v = u ∧
+            XG.LiftRun.Optimal q t w v ∧ XG.LiftRun.search (XG.LiftRun.pack q t w) = Part.some u
+def XG.Marked.Solves : {k m n : ℕ} → XG.Marked.Table k m n → ℕ → XG.LiftRun.Letters m → XG.LiftRun.Letters m → Prop :=
+fun {k m n : ℕ} (q : XG.Marked.Table k m n) (t : ℕ) (w v : XG.LiftRun.Letters m) =>
+  XG.deep t (FreeGroup.mk v) ∧
+    ∀ (i : Fin k), (XG.Pointed.read q i) (FreeGroup.mk v) = (XG.Pointed.read q i) (FreeGroup.mk w)
+def XG.Marked.Optimal : {k m n : ℕ} → XG.Marked.Table k m n → ℕ → XG.LiftRun.Letters m → XG.LiftRun.Letters m → Prop :=
+fun {k m n : ℕ} (q : XG.Marked.Table k m n) (t : ℕ) (w v : XG.LiftRun.Letters m) =>
+  XG.Marked.Solves q t w v ∧
+    FreeGroup.reduce v = v ∧ ∀ (u : XG.LiftRun.Letters m), XG.Marked.Solves q t w u → List.length v ≤ List.length u
+def XG.Marked.Rep.solve : XG.LiftRun.Raw → Option XG.Wire.Word :=
+fun (a : XG.LiftRun.Raw) => bif XG.Marked.Rep.enabled a then XG.Marked.Rep.stage a (XG.Marked.Rep.first a) else none
+def XG.Marked.Rep.code : ℕ → Option XG.Wire.Word :=
+XG.LiftRun.viaCode XG.Marked.Rep.solve
+
+=== 9. Observable equations ===
+structure XG.Ref.Obs.{u} (k n : ℕ) (V : Type u) [NormedAddCommGroup V] [InnerProductSpace ℂ V] : Type u
+number of parameters: 5
+fields:
+  XG.Ref.Obs.ψ : V
+  XG.Ref.Obs.unit : ‖self.ψ‖ = 1
+  XG.Ref.Obs.X : Fin k → Fin n → V →L[ℂ] V
+  XG.Ref.Obs.adj : ∀ (i : Fin k) (j : Fin n) (x y : V), inner ℂ ((self.X i j) x) y = inner ℂ x ((self.X i j) y)
+  XG.Ref.Obs.sq : ∀ (i : Fin k) (j : Fin n), self.X i j * self.X i j = 1
+  XG.Ref.Obs.cross : ∀ (i j : Fin k), i ≠ j → ∀ (a b : Fin n), Commute (self.X i a) (self.X j b)
+constructor:
+  XG.Ref.Obs.mk.{u} {k n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ψ : V) (unit : ‖ψ‖ = 1)
+    (X : Fin k → Fin n → V →L[ℂ] V)
+    (adj : ∀ (i : Fin k) (j : Fin n) (x y : V), inner ℂ ((X i j) x) y = inner ℂ x ((X i j) y))
+    (sq : ∀ (i : Fin k) (j : Fin n), X i j * X i j = 1)
+    (cross : ∀ (i j : Fin k), i ≠ j → ∀ (a b : Fin n), Commute (X i a) (X j b)) : XG.Ref.Obs k n V
+def XG.Ref.Obs.joint.{u} : {k m n : ℕ} →
+  {V : Type u} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] → XG.Ref.Obs k n V → XG.Table k m n → Fin m → V →L[ℂ] V :=
+fun {k m n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (M : XG.Ref.Obs k n V) (q : XG.Table k m n)
+    (e : Fin m) =>
+  (List.map (fun (i : Fin k) => M.X i (q i e)) (List.finRange k)).prod
+def XG.Ref.Obs.sign : ZMod 2 → ℂ :=
+fun (a : ZMod 2) => (-1) ^ a.val
+def XG.Ref.Obs.clause.{u} : {k m n : ℕ} →
+  {V : Type u} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] → XG.Ref.Obs k n V → XG.Table k m n → XG.Targets m → Fin m → ℂ :=
+fun {k m n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (M : XG.Ref.Obs k n V) (q : XG.Table k m n)
+    (t : XG.Targets m) (e : Fin m) =>
+  1 / 2 + 1 / 2 * inner ℂ M.ψ (XG.Ref.Obs.sign (t e) • (M.joint q e) M.ψ)
+def XG.Ref.Obs.score.{u} : {k m n : ℕ} →
+  {V : Type u} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] → XG.Ref.Obs k n V → XG.Table k m n → XG.Targets m → ℂ :=
+fun {k m n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (M : XG.Ref.Obs k n V) (q : XG.Table k m n)
+    (t : XG.Targets m) =>
+  1 / 2 + 1 / (2 * ↑m) * ∑ e : Fin m, inner ℂ M.ψ (XG.Ref.Obs.sign (t e) • (M.joint q e) M.ψ)
+def XG.Ref.Obs.perfect.{u} : {k m n : ℕ} →
+  {V : Type u} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℂ V] → XG.Ref.Obs k n V → XG.Table k m n → XG.Targets m → Prop :=
+fun {k m n : ℕ} {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (M : XG.Ref.Obs k n V) (q : XG.Table k m n)
+    (t : XG.Targets m) =>
+  ∀ (e : Fin m), XG.Ref.Obs.sign (t e) • (M.joint q e) M.ψ = M.ψ
+def XG.Ref.scores.{u} : {k m n : ℕ} → XG.Table k m n → XG.Targets m → Set ℝ :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) =>
+  {z : ℝ |
+    ∃ (V : Type u) (x : NormedAddCommGroup V) (x_1 : InnerProductSpace ℂ V) (_ : CompleteSpace V) (M :
+      XG.Ref.Obs k n V), M.score q t = ↑z}
+def XG.Ref.perfect.{u} : {k m n : ℕ} → XG.Table k m n → XG.Targets m → Prop :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) =>
+  ∃ (V : Type u) (x : NormedAddCommGroup V) (x_1 : InnerProductSpace ℂ V) (_ : CompleteSpace V) (M : XG.Ref.Obs k n V),
+    M.perfect q t
+def XG.Ref.tensor : {k m n : ℕ} → XG.Table k m n → XG.Targets m → Prop :=
+fun {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) =>
+  ∃ (d : Fin k → ℕ),
+    (∀ (i : Fin k), 0 < d i) ∧
+      ∃ (ψ : XG.Binary.Factor.Hilbert d),
+        ‖ψ‖ = 1 ∧
+          ∃ (Y : (i : Fin k) → Fin n → Matrix (Fin (d i)) (Fin (d i)) ℂ),
+            (∀ (i : Fin k) (x : Fin n), (Y i x).conjTranspose = Y i x) ∧
+              (∀ (i : Fin k) (x : Fin n), Y i x * Y i x = 1) ∧
+                ∀ (e : Fin m),
+                  XG.Ref.Obs.sign (t e) •
+                      (List.map (fun (i : Fin k) => XG.Binary.Factor.act i (Y i (q i e))) (List.finRange k)).prod ψ =
+                    ψ
+
+=== 10. Entry points ===
+XG.main_results : Primrec₂ XG.Grid.bound ∧
+  XG.Lifts XG.Grid.bound ∧
+    XG.LatticeEquality XG.Grid.bound ∧
+      XG.Pointed.Lifts XG.Grid.bound ∧
+        XG.Pointed.LatticeEquality XG.Grid.bound ∧
+          Computable XG.Wire.decideCode ∧
+            ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (p : Fin m → ℝ),
+              XG.Law p →
+                (XG.Wire.decideCode (XG.Wire.encodeGame q t) = true ↔ XG.Binary.Large.Effect.commutingValue q t p = 1) ∧
+                  (XG.Binary.Large.Effect.commutingValue q t p = 1 ↔ XG.Binary.Large.commutingValue q t p = 1) ∧
+                    (XG.Binary.Large.commutingValue q t p = 1 ↔ XG.Binary.Factor.Perfect q t) ∧
+                      (XG.Binary.Factor.Perfect q t ↔ XG.LatticeTest q t (XG.Grid.bound k 2))
+XG.lifting : XG.Lifts XG.Grid.bound
+XG.Aug.torsionFree_dim : ∀ (G : Type) [inst : Group G] [IsFreeGroup G] (c m : ℕ),
+  Module.IsTorsionFree ℤ (XG.Aug.Tr (XG.Aug.Dim G c) m)
+@XG.SimpOps.fill : ∀ {B : ℕ → Type} [inst : (n : ℕ) → Group (B n)] (F : XG.SimpOps B)
+  [inst_1 : ∀ (n : ℕ), IsFreeGroup (B n)],
+  F.C1 →
+    ∀ (n h : ℕ),
+      2 ≤ h →
+        ∀ (a : ℕ → B (n + 1)),
+          (∀ i ≤ n + 2, a i ∈ XG.delta (B (n + 1)) (XG.coneQ (n + 1) h)) →
+            (∀ (i j : ℕ), i ≤ j → j ≤ n + 1 → (F.d n i) (a (j + 1)) = (F.d n j) (a i)) →
+              ∃ u ∈ XG.delta (B (n + 2)) h, ∀ i ≤ n + 2, (F.d (n + 1) i) u = a i
+@XG.Col.plan_exists : ∀ {W I : Type} [inst : Group W] [inst_1 : DecidableEq I] (N : I → Subgroup W) (J : Finset I)
+  (a : I → ℕ) (d : ℕ) [IsFreeGroup W], (∀ i ∈ J, (N i).Normal) → ∑ j ∈ J, a j ≤ d → Nonempty (XG.Col.Plan N J a d)
+@XG.Col.op_raise : ∀ {W I G C : Type} [inst : Group W] [inst_1 : Group G] {N : I → Subgroup W} [inst_2 : DecidableEq I]
+  {J : Finset I} {b d j : ℕ} (R : XG.Col.Plan N J (fun (x : I) => b) d) (ι : FreeGroup (W × C) →* G) {r : W → G}
+  {p : XG.Col.Mark N → G},
+  XG.Col.Translate ι r →
+    XG.Col.Above ι r p →
+      (∀ i ∈ J, (N i).Normal) →
+        1 ≤ d →
+          ∀ {g : FreeGroup (W × C)},
+            g ∈ XG.delta (FreeGroup (W × C)) j →
+              (∀ i ∈ J, SemidirectProduct.inl g ∈ XG.delta (XG.Jet.Extension (N i) C) (1 + j * d)) →
+                R.op r p (XG.Col.seeds ι) g * (ι g)⁻¹ ∈ Subgroup.map ι (XG.delta (FreeGroup (W × C)) (j + 1))
+@XG.Grid.corrections : ∀ {k m n : ℕ} (q : XG.Table k m n), XG.Grid.HasCorrections q
+@XG.Grid.transfer_depth : ∀ {k m n : ℕ} (q : XG.Table k m n) {T M : Finset (Fin k)} (h : T ⊆ M) {X : Type}
+  [inst : Nonempty X] (g : FreeGroup (XG.Grid.Index q T M X)) (i : Fin k) (s : ℕ),
+  ↑((XG.Grid.basis q h X) g) ∈ XG.delta (XG.Grid.G q X) s →
+    (M ≠ Finset.univ → ↑((XG.Grid.basis q h X) g) ∈ XG.Grid.rel q T (insert i M) X s) →
+      SemidirectProduct.inl g ∈
+        XG.delta (XG.Jet.Extension (if M = Finset.univ then ⊤ else XG.Grid.N q M i) (XG.Grid.Fixed q T M X)) s
+XG.Grid.primrec_bound : Primrec₂ XG.Grid.bound
+@XG.Pointed.lifting_at : ∀ {k : ℕ} {E : Type} {B : Fin k → Type} [Finite E] [∀ (i : Fin k), Finite (B i)] (o : E)
+  (p : (i : Fin k) → E → B i) (t : ℕ),
+  2 ≤ t →
+    ∀ (x : FreeGroup (XG.Pointed.Away o)),
+      (∀ (i : Fin k), XG.deep (XG.Grid.bound k t) ((XG.Pointed.readAt o p i) x)) →
+        ∃ (v : FreeGroup (XG.Pointed.Away o)),
+          XG.deep t v ∧ ∀ (i : Fin k), (XG.Pointed.readAt o p i) v = (XG.Pointed.readAt o p i) x
+@XG.Pointed.counts_iff : ∀ {k : ℕ} {E : Type} {B : Fin k → Type} [Finite E] [∀ (i : Fin k), Finite (B i)] (o : E)
+  (p : (i : Fin k) → E → B i) [inst : DecidableEq E] (z : XG.Pointed.Away o → ℤ),
+  (∃ (w : FreeGroup (XG.Pointed.Away o)),
+      (∀ (i : Fin k), (XG.Pointed.readAt o p i) w = 1) ∧
+        Multiplicative.toAdd ((XG.exponents (XG.Pointed.Away o)) w) = z) ↔
+    ∃ (w : FreeGroup (XG.Pointed.Away o)),
+      (∀ (i : Fin k), XG.deep (XG.Grid.bound k 2) ((XG.Pointed.readAt o p i) w)) ∧
+        Multiplicative.toAdd ((XG.exponents (XG.Pointed.Away o)) w) = z
+XG.binary_results : Primrec₂ XG.Grid.bound ∧
+  XG.Pointed.LatticeEquality XG.Grid.bound ∧
+    Primrec XG.Wire.decideCode ∧
+      Primrec XG.BWH.memberCode ∧
+        Primrec XG.Support.decideCode ∧
+          ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m),
+            (XG.BWH.memberCode (XG.Wire.encodeGame q t) = true ↔ XG.BWH.sigma k n ∈ XG.BWH.H q t) ∧
+              (XG.Wire.decideCode (XG.Wire.encodeGame q t) = true ↔ XG.BWH.sigma k n ∉ XG.BWH.H q t) ∧
+                ∀ (p : Fin m → ℝ),
+                  XG.Law p →
+                    (XG.BWH.sigma k n ∉ XG.BWH.H q t ↔ XG.Binary.Large.Effect.commutingValue q t p = 1) ∧
+                      (XG.BWH.sigma k n ∉ XG.BWH.H q t ↔ XG.Binary.Factor.Perfect q t) ∧
+                        (XG.BWH.sigma k n ∉ XG.BWH.H q t ↔ XG.Size.Bounded q t)
+@XG.BWH.criterion : ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (p : Fin m → ℝ),
+  XG.Law p →
+    (XG.BWH.sigma k n ∉ XG.BWH.H q t ↔ XG.Binary.Large.commutingValue q t p = 1) ∧
+      (XG.BWH.sigma k n ∉ XG.BWH.H q t ↔ XG.Binary.Large.Effect.commutingValue q t p = 1) ∧
+        (XG.BWH.sigma k n ∉ XG.BWH.H q t ↔ 1 ∈ XG.Binary.Large.Effect.outcomes q t p) ∧
+          (XG.BWH.sigma k n ∉ XG.BWH.H q t ↔ XG.Binary.Factor.Perfect q t) ∧
+            (XG.BWH.sigma k n ∉ XG.BWH.H q t ↔ XG.Size.Bounded q t) ∧
+              (XG.BWH.sigma k n ∉ XG.BWH.H q t ↔ XG.Wire.decideCode (XG.Wire.encodeGame q t) = true)
+@XG.BWH.gap_sharp : ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) {l : List (Fin m)},
+  XG.BWH.word q t l = XG.BWH.sigma k n →
+    ∀ (p : Fin m → ℝ),
+      XG.Law p →
+        ∀ {μ : ℝ},
+          (∀ (i : Fin m), μ ≤ p i) →
+            0 < l.length ∧
+              XG.Binary.Large.commutingValue q t p ≤ 1 - μ / ↑l.length ^ 2 ∧
+                XG.Binary.Large.Effect.commutingValue q t p ≤ 1 - μ / ↑l.length ^ 2
+@XG.BWH.shortest : ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m),
+  XG.BWH.sigma k n ∈ XG.BWH.H q t ↔
+    ∃ (l : List (Fin m)),
+      XG.BWH.unsigned (XG.Wire.pack q t) = some (List.map Fin.val l) ∧
+        XG.BWH.word q t l = XG.BWH.sigma k n ∧
+          ∀ (v : List (Fin m)), XG.BWH.word q t v = XG.BWH.sigma k n → l.length ≤ v.length
+XG.complete : Primrec₂ XG.Grid.bound ∧
+  XG.Pointed.Lifts XG.Grid.bound ∧
+    XG.Pointed.LatticeEquality XG.Grid.bound ∧
+      XG.MW.Cofinal XG.Grid.bound ∧
+        Primrec₂ XG.Size.dim ∧
+          Primrec XG.Size.extract ∧
+            Computable XG.Size.report ∧
+              Primrec XG.Wire.decideCode ∧
+                (∀ (k : ℕ) (l : List Bool),
+                    (XG.RatPoly.Compile.execute k l = true ↔ XG.RatPoly.Compile.Language k l) ∧
+                      XG.RatPoly.Compile.bitCost k l ≤
+                        XG.RatPoly.Compile.constant k * (l.length + 2) ^ XG.RatPoly.Compile.exponentTime k) ∧
+                  ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (p : Fin m → ℝ) (hp : XG.Law p),
+                    have l := (XG.RatPoly.Compile.canonical q t ⋯).wire;
+                    XG.RatPoly.Compile.execute k l = XG.Wire.decideCode (XG.Wire.encodeGame q t) ∧
+                      (XG.Wire.decideCode (XG.Wire.encodeGame q t) = true ↔
+                          XG.Binary.Large.Effect.commutingValue q t p = 1) ∧
+                        (XG.Binary.Large.Effect.commutingValue q t p = 1 ↔ XG.Binary.Large.commutingValue q t p = 1) ∧
+                          (XG.Binary.Large.commutingValue q t p = 1 ↔ XG.Binary.Factor.Perfect q t) ∧
+                            (XG.Binary.Factor.Perfect q t ↔ XG.Size.Bounded q t) ∧
+                              (XG.Size.Bounded q t ↔ XG.LatticeTest q t (XG.Grid.bound k 2)) ∧
+                                (XG.LatticeTest q t (XG.Grid.bound k 2) ↔ XG.RatPoly.ModTest q t (XG.RatPoly.degree k))
+XG.RatPoly.Compile.fixed_program : ∀ (k : ℕ),
+  ∃ (p : Bits.P) (a : ℕ) (b : ℕ) (C : ℕ) (e : ℕ),
+    ∀ (l : List Bool),
+      3 * l.length + 8 ≤ a * (l.length + 2) ^ b ∧
+        (Bits.Bare.answer p a b l = true ↔ XG.RatPoly.Compile.Language k l) ∧
+          Bits.Bare.cost p a b l ≤ C * (l.length + 2) ^ e
+XG.MW.magnus_witt : ∀ (X : Type) (n : ℕ), XG.delta (FreeGroup X) n = XG.MW.gamma (FreeGroup X) n
+XG.MW.section10 : ∀ (k t : ℕ),
+  2 ≤ t →
+    t ≤ XG.Grid.bound k t ∧
+      ∀ (E : Type) (B : Fin k → Type) [Finite E] [∀ (i : Fin k), Finite (B i)] (q : XG.Pointed.Table k E B),
+        have H := (XG.Pointed.allReads q).range;
+        H ⊓ XG.MW.gamma ((i : Fin k) → FreeGroup (B i)) (XG.Grid.bound k t) ≤
+          Subgroup.map H.subtype (XG.MW.gamma (↥H) t)
+XG.MW.Bad.counterexample : ∃ (g : Fin 6 → XG.MW.Bad.Ambient) (K : Subgroup XG.MW.Bad.Ambient) (c :
+  ↥K →* Multiplicative (ZMod 2)),
+  K = Subgroup.closure (Set.range g) ∧
+    K.FG ∧
+      (∀ (v : XG.MW.Bad.F), (v, v) ∈ K) ∧
+        (Function.Surjective fun (z : ↥K) => (↑z).1) ∧
+          (Function.Surjective fun (z : ↥K) => (↑z).2) ∧
+            XG.MW.gamma (↥K) 2 ≤ c.ker ∧
+              (∀ (N : ℕ), ∃ (z : ↥K), ↑z ∈ XG.MW.gamma XG.MW.Bad.Ambient N ∧ c z ≠ 1) ∧
+                ∀ (N : ℕ), ¬K ⊓ XG.MW.gamma XG.MW.Bad.Ambient N ≤ Subgroup.map K.subtype (XG.MW.gamma (↥K) 2)
+XG.Cayley.classification : ∀ (G : Type) [inst : Group G] [Fintype G],
+  (XG.Cayley.TrueRefutation G ↔ XG.Cayley.CyclicTwo G) ∧
+    (XG.Cayley.TrueRefutation G ↔ XG.Cayley.OddAt G 3) ∧
+      (XG.Cayley.TrueRefutation G ↔ ∀ (n : ℕ), XG.Cayley.OddAt G n) ∧
+        (XG.Cayley.TrueRefutation G ↔ ∀ (P : Sylow 2 G), IsCyclic ↥↑P)
+XG.Cayley.quantum : ∀ (G : Type) [inst : Group G] [inst_1 : Fintype G] (p : Fin (XG.Cayley.count G) → ℝ),
+  XG.Law p →
+    (XG.Binary.Large.Effect.commutingValue (XG.Cayley.game G) (XG.Cayley.goal G) p = 1 ↔
+        ∀ (P : Sylow 2 G), ¬IsCyclic ↥↑P) ∧
+      (XG.Binary.Factor.Perfect (XG.Cayley.game G) (XG.Cayley.goal G) ↔ ∀ (P : Sylow 2 G), ¬IsCyclic ↥↑P)
+XG.Cyclic.main : Primrec₂ XG.Grid.bound ∧
+  XG.Pointed.Lifts XG.Grid.bound ∧
+    XG.Pointed.LatticeEquality XG.Grid.bound ∧
+      Primrec XG.Cyclic.Code.decideCode ∧
+        (Primrec fun (a : ℕ × ℕ × ℕ) => XG.Cyclic.dim a.1 a.2.1 a.2.2) ∧
+          (∀ (k : ℕ) (l : List Bool),
+              (XG.Cyclic.Compile.execute k l = true ↔ XG.Cyclic.Compile.Language k l) ∧
+                XG.Cyclic.Compile.bitCost k l ≤
+                  XG.Cyclic.Compile.constant k * (l.length + 2) ^ XG.Cyclic.Compile.exponentTime k) ∧
+            ∀ {k m n r : ℕ} [inst : NeZero r] (hr : 2 ≤ r) (q : XG.Table k m n) (t : XG.Cyclic.Targets m r)
+              (p : Fin m → ℝ) (hp : XG.Law p),
+              have l := (XG.Cyclic.Compile.canonical q t ⋯ hr).wire;
+              XG.Cyclic.Compile.execute k l = XG.Cyclic.Code.decideCode (XG.Cyclic.Code.encodeGame q t) ∧
+                (XG.Cyclic.Code.decideCode (XG.Cyclic.Code.encodeGame q t) = true ↔
+                    XG.Cyclic.POVM.commutingValue q t p = 1) ∧
+                  (XG.Cyclic.POVM.commutingValue q t p = 1 ↔ XG.Cyclic.Factor.Perfect q t) ∧
+                    (XG.Cyclic.Factor.Perfect q t ↔ XG.Cyclic.Bounded q t) ∧
+                      (XG.Cyclic.Bounded q t ↔ XG.Cyclic.LatticeTest q t (XG.Grid.bound k 2)) ∧
+                        (XG.Cyclic.LatticeTest q t (XG.Grid.bound k 2) ↔ XG.Cyclic.ModTest q t (XG.RatPoly.degree k))
+@XG.Cyclic.POVM.dilation : ∀ {k n r : ℕ} [inst : NeZero r] {V : Type u_1} [inst_1 : NormedAddCommGroup V]
+  [inst_2 : InnerProductSpace ℂ V] [CompleteSpace V] (M : XG.Cyclic.POVM k n r V),
+  ∃ (W : Type u_1) (x : NormedAddCommGroup W) (x_1 : InnerProductSpace ℂ W) (_ : CompleteSpace W) (N :
+    XG.Cyclic.PVM k n r W), N.effects.probability = M.probability
+@XG.Cyclic.Algebraic.criterion : ∀ {k m n r : ℕ} [inst : NeZero r] (q : XG.Table k m n) (t : XG.Cyclic.Targets m r)
+  (p : Fin m → ℝ),
+  2 ≤ r →
+    XG.Law p →
+      (XG.Cyclic.Algebraic.value q t p = 1 ↔ XG.Cyclic.Factor.Perfect q t) ∧
+        (XG.Cyclic.Code.decideCode (XG.Cyclic.Code.encodeGame q t) = true ↔ XG.Cyclic.Algebraic.value q t p = 1) ∧
+          (XG.Cyclic.Algebraic.value q t p = 1 ↔ 1 ∈ XG.Cyclic.Algebraic.outcomes q t p)
+@XG.Cyclic.Code.extract_factors : ∀ {k m n r : ℕ} [inst : NeZero r] (q : XG.Table k m n) (t : XG.Cyclic.Targets m r),
+  2 ≤ r →
+    ∀ (p : Fin m → ℝ),
+      XG.Law p →
+        (XG.Cyclic.POVM.commutingValue q t p = 1 ↔
+          ∃ (w : XG.Cyclic.Code.Model),
+            XG.Cyclic.Code.extractCode (XG.Cyclic.Code.encodeGame q t) = some w ∧
+              XG.Cyclic.Code.Positive (XG.Cyclic.Code.pack q t) w ∧
+                w.1 ≤ XG.Cyclic.dim k m r ∧
+                  XG.Cyclic.Witness q t w.1 ∧
+                    (∀ (d : ℕ), XG.Cyclic.Witness q t d → w.1 ≤ d) ∧
+                      ∃ (M : XG.Cyclic.Factor.Strategy k n r fun (x : Fin k) => w.1),
+                        (∀ (j : Fin m), M.clause q t j = 1) ∧
+                          ∀ (j : Fin m) (v : Fin k → ZMod r),
+                            ∃ (z : XG.Cyclic.Code.BornData),
+                              XG.Cyclic.Code.born (XG.Cyclic.Code.pack q t) w (↑j) (XG.Cyclic.Code.encodeAnswers v) =
+                                  some z ∧
+                                z.1.length = r ∧ 0 < z.2 ∧ XG.Cyclic.Code.evalBorn r z = ↑(M.probability q j v))
+XG.Cyclic.Compile.fixed_program : ∀ (k : ℕ),
+  ∃ (p : Bits.P) (a : ℕ) (b : ℕ) (C : ℕ) (e : ℕ),
+    ∀ (l : List Bool),
+      3 * l.length + 8 ≤ a * (l.length + 2) ^ b ∧
+        (Bits.Bare.answer p a b l = true ↔ XG.Cyclic.Compile.Language k l) ∧
+          Bits.Bare.cost p a b l ≤ C * (l.length + 2) ^ e
+@XG.Lat.projection_eq : ∀ {k m n : ℕ} (q : XG.Table k m n),
+  XG.Lat.projected q (XG.RatPoly.degree k) = XG.Lat.relations q
+@XG.Lat.exact_family : ∀ {k m n : ℕ} (q : XG.Table k m n), AddSubgroup.closure ↑(XG.Lat.family q) = XG.Lat.relations q
+@XG.Lat.Query.characterization : ∀ {k m n : ℕ} (q : XG.Table k m n) (u : List (Fin m × Bool)),
+  ((XG.Lat.Query.query (XG.Lat.Query.input q u)).1.isSome = true ↔
+      XG.Lat.Query.vector u ∈ XG.lattice (XG.exactWord q)) ∧
+    (XG.Lat.Query.vector u ∈ XG.lattice (XG.exactWord q) ↔
+        XG.Lat.Query.WordAnswer q u (XG.Lat.Query.query (XG.Lat.Query.input q u))) ∧
+      (XG.Lat.Query.vector u ∉ XG.lattice (XG.exactWord q) ↔
+        XG.Lat.Query.CharAnswer q u (XG.Lat.Query.query (XG.Lat.Query.input q u)))
+XG.Lat.Query.tape : XG.Tape.TapeFunction fun (a : ℕ) => Encodable.encode (XG.Lat.Query.queryCode a)
+@XG.Lat.member_iff : ∀ {k m n : ℕ} (q : XG.Table k m n) (x : Fin m → ℤ),
+  XG.Lat.member q x = true ↔ x ∈ XG.lattice (XG.exactWord q)
+@XG.Lat.algorithms_agree : ∀ {k m n : ℕ} (q : XG.Table k m n) (x : Fin m → ℤ),
+  XG.Lat.member q x = (XG.Lat.Query.answer q x).1.isSome ∧
+    XG.Lat.member q x = XG.Lat.Query.acceptsCode (Encodable.encode (XG.Lat.Query.input q (XG.Lat.Query.represent x)))
+XG.Tape.binary : ∃ (Q : Type) (x : Fintype Q) (x : Inhabited Q) (M : Turing.TM0.Machine XG.Tape.Symbol Q),
+  (∀ (a : ℕ), Part.map XG.Tape.answer (Turing.TM0.eval M (XG.Tape.word a)) = Part.some (XG.Wire.decideCode a)) ∧
+    ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (p : Fin m → ℝ),
+      XG.Law p →
+        have out := Turing.TM0.eval M (XG.Tape.word (XG.Wire.encodeGame q t));
+        (out = Part.some (Turing.ListBlank.mk (XG.Tape.word 1)) ↔ XG.Binary.Large.Effect.commutingValue q t p = 1) ∧
+          (out = Part.some (Turing.ListBlank.mk (XG.Tape.word 0)) ↔ XG.BWH.sigma k n ∈ XG.BWH.H q t) ∧
+            (Part.map XG.Tape.answer out = Part.some true ↔ XG.Binary.Factor.Perfect q t)
+XG.Tape.Audit.binary_game : ∃ (Q : Type) (x : Fintype Q) (x : Inhabited Q) (M : Turing.TM0.Machine XG.Tape.Symbol Q),
+  (∀ (l : List Bool),
+      ∃ (d : Turing.TM0.Cfg XG.Tape.Symbol Q),
+        Turing.TM0.Reaches M (Turing.TM0.init (XG.Tape.input l)) d ∧
+          Turing.TM0.step M d = none ∧
+            d.Tape.right₀ = Turing.ListBlank.mk (XG.Tape.word (XG.Tape.bit (XG.Stream.xorBits l))) ∧
+              XG.Tape.answer d.Tape.right₀ = XG.Stream.xorBits l) ∧
+    ∀ (k : ℕ) (g : XG.RatPoly.Parse.Game k) (p : Fin g.m → ℝ),
+      XG.Law p →
+        ∃ (d : Turing.TM0.Cfg XG.Tape.Symbol Q),
+          Turing.TM0.Reaches M (Turing.TM0.init (XG.Tape.input (XG.Stream.preface k g.wire))) d ∧
+            Turing.TM0.step M d = none ∧
+              (XG.Tape.answer d.Tape.right₀ = true ↔ XG.Cyclic.Algebraic.value g.q g.t p = 1) ∧
+                (XG.Tape.answer d.Tape.right₀ = true ↔ XG.BWH.sigma k g.n ∉ XG.BWH.H g.q g.t)
+XG.Tape.Audit.cyclic_game : ∃ (Q : Type) (x : Fintype Q) (x : Inhabited Q) (M : Turing.TM0.Machine XG.Tape.Symbol Q),
+  (∀ (l : List Bool),
+      ∃ (d : Turing.TM0.Cfg XG.Tape.Symbol Q),
+        Turing.TM0.Reaches M (Turing.TM0.init (XG.Tape.input l)) d ∧
+          Turing.TM0.step M d = none ∧
+            d.Tape.right₀ = Turing.ListBlank.mk (XG.Tape.word (XG.Tape.bit (XG.Stream.modBits l))) ∧
+              XG.Tape.answer d.Tape.right₀ = XG.Stream.modBits l) ∧
+    ∀ (k : ℕ) (g : XG.Cyclic.Parse.Game k) (p : Fin g.m → ℝ),
+      XG.Law p →
+        ∃ (d : Turing.TM0.Cfg XG.Tape.Symbol Q),
+          Turing.TM0.Reaches M (Turing.TM0.init (XG.Tape.input (XG.Stream.preface k g.wire))) d ∧
+            Turing.TM0.step M d = none ∧
+              (XG.Tape.answer d.Tape.right₀ = true ↔ XG.Cyclic.Algebraic.value g.q g.t p = 1) ∧
+                (XG.Tape.answer d.Tape.right₀ = true ↔ 1 ∈ XG.Cyclic.Algebraic.outcomes g.q g.t p) ∧
+                  (XG.Tape.answer d.Tape.right₀ = true ↔ XG.Cyclic.Factor.Perfect g.q g.t)
+XG.Stream.binary_machine : ∃ (Q : Type) (x : Fintype Q) (x : Inhabited Q) (M : Turing.TM0.Machine XG.Tape.Symbol Q),
+  (∀ (l : List Bool), Part.map XG.Tape.answer (Turing.TM0.eval M (XG.Tape.input l)) = Part.some (XG.Stream.xorBits l)) ∧
+    ∀ (k : ℕ) (l : List Bool),
+      Part.map XG.Tape.answer (Turing.TM0.eval M (XG.Tape.input (XG.Stream.preface k l))) =
+        Part.some (XG.RatPoly.Compile.execute k l)
+XG.Stream.cyclic_machine : ∃ (Q : Type) (x : Fintype Q) (x : Inhabited Q) (M : Turing.TM0.Machine XG.Tape.Symbol Q),
+  (∀ (l : List Bool), Part.map XG.Tape.answer (Turing.TM0.eval M (XG.Tape.input l)) = Part.some (XG.Stream.modBits l)) ∧
+    ∀ (k : ℕ) (l : List Bool),
+      Part.map XG.Tape.answer (Turing.TM0.eval M (XG.Tape.input (XG.Stream.preface k l))) =
+        Part.some (XG.Cyclic.Compile.execute k l)
+@XG.FinalControl.dictionary : ∀ {k n : ℕ} (f : XG.Cyclic.Two.CyclicProb k n),
+  (∃ (A : Type u_2) (x : CStarAlgebra A) (x_1 : PartialOrder A) (x_2 : StarOrderedRing A) (M :
+      XG.Cyclic.Algebraic.Model k n 2 A), M.probability = f) ↔
+    ∃ (V : Type u_1) (x : NormedAddCommGroup V) (x_1 : InnerProductSpace ℂ V) (_ : CompleteSpace V) (M :
+      XG.Binary.Large.Model k n V), M.Positive ∧ M.effectProb = (XG.Cyclic.Two.relabel k n) f
+XG.FinalControl.all_games : ∃ (Q : Type) (x : Fintype Q) (x : Inhabited Q) (M : Turing.TM0.Machine XG.Tape.Symbol Q),
+  (∀ (s : List Bool),
+      ∃ (d : Turing.TM0.Cfg XG.Tape.Symbol Q),
+        Turing.TM0.Reaches M (Turing.TM0.init (XG.Tape.input s)) d ∧
+          Turing.TM0.step M d = none ∧
+            (XG.Tape.answer d.Tape.right₀ = true ↔
+              ∃ (k : ℕ) (g : XG.RatPoly.Parse.Game k),
+                s = XG.Stream.preface k g.wire ∧ XG.Binary.Factor.Perfect g.q g.t)) ∧
+    ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m) (hm : 0 < m),
+      ∃ (d : Turing.TM0.Cfg XG.Tape.Symbol Q),
+        Turing.TM0.Reaches M
+            (Turing.TM0.init (XG.Tape.input (XG.Stream.preface k (XG.RatPoly.Compile.canonical q t hm).wire))) d ∧
+          Turing.TM0.step M d = none ∧
+            XG.Tape.answer d.Tape.right₀ = XG.Wire.decideCode (XG.Wire.encodeGame q t) ∧
+              (XG.Tape.answer d.Tape.right₀ = true ↔ XG.BWH.sigma k n ∉ XG.BWH.H q t) ∧
+                (XG.Tape.answer d.Tape.right₀ = true ↔
+                    (XG.Binary.Large.Effect.commutingValue q t fun (x : Fin m) => (↑m)⁻¹) = 1) ∧
+                  ∀ (p : Fin m → ℝ),
+                    XG.Law p →
+                      (XG.Tape.answer d.Tape.right₀ = true ↔ 1 ∈ XG.Binary.Large.Effect.outcomes q t p) ∧
+                        (XG.Tape.answer d.Tape.right₀ = true ↔ XG.Binary.Large.commutingValue q t p = 1) ∧
+                          (XG.Tape.answer d.Tape.right₀ = true ↔ XG.Cyclic.Algebraic.value q t p = 1) ∧
+                            (XG.Tape.answer d.Tape.right₀ = true ↔ 1 ∈ XG.Cyclic.Algebraic.outcomes q t p) ∧
+                              (XG.Tape.answer d.Tape.right₀ = true ↔ XG.Binary.Factor.Perfect q t)
+@XG.FinalControl.obstruction : ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m),
+  XG.BWH.sigma k n ∈ XG.BWH.H q t →
+    ∃ (l : List (Fin m)),
+      XG.BWH.word q t l = XG.BWH.sigma k n ∧
+        0 < l.length ∧
+          ∀ (p : Fin m → ℝ),
+            XG.Law p →
+              ∃ (μ : ℝ),
+                0 < μ ∧
+                  (∀ (i : Fin m), μ ≤ p i) ∧
+                    XG.Cyclic.Algebraic.value q t p ≤ 1 - μ / ↑l.length ^ 2 ∧ 1 - μ / ↑l.length ^ 2 < 1
+@XG.Cyclic.Algebraic.sigma : ∀ {k m n : ℕ} (q : XG.Table k m n) (p : Fin m → ℝ) (t' : XG.Targets m),
+  XG.Law p → (XG.Cyclic.Algebraic.value q t' p = 1 ↔ XG.BWH.sigma k n ∉ XG.BWH.H q t')
+@XG.Lat.Query.code : ∀ {k m n : ℕ} (q : XG.Table k m n) (x : Fin m → ℤ),
+  XG.Lat.Query.queryCode (Encodable.encode (XG.Lat.Query.input q (XG.Lat.Query.represent x))) =
+      XG.Lat.Query.answer q x ∧
+    (XG.Lat.Query.acceptsCode (Encodable.encode (XG.Lat.Query.input q (XG.Lat.Query.represent x))) = true ↔
+      x ∈ AddSubgroup.closure ↑(XG.Lat.family q))
+@XG.Lat.exact_representative : ∀ {k m n : ℕ} (q : XG.Table k m n) (u : List (Fin m × Bool)),
+  XG.deepWord q (XG.Grid.bound k 2) (FreeGroup.mk u) →
+    ∃ (w : List (Fin m × Bool)),
+      XG.Lat.Query.query (XG.Lat.Query.input q u) = (some (List.map XG.Wire.erase w), none) ∧
+        XG.exactWord q (FreeGroup.mk w) ∧
+          XG.Lat.Query.vector w = XG.Lat.Query.vector u ∧
+            ∀ (v : List (Fin m × Bool)),
+              XG.exactWord q (FreeGroup.mk v) → XG.Lat.Query.vector v = XG.Lat.Query.vector u → w.length ≤ v.length
+@XG.Lat.dual_certificate : ∀ {k m n : ℕ} (q : XG.Table k m n) (x : Fin m → ℤ),
+  XG.Lat.member q x = false ↔
+    ∃ (r : ℕ) (t : Fin m → ZMod r),
+      XG.Lat.Query.answer q x = (none, some (r, XG.Lat.Query.entriesOf t)) ∧
+        2 ≤ r ∧
+          XG.Cyclic.Valid q t ∧
+            ∑ e : Fin m, x e • t e ≠ 0 ∧
+              ∃ (w : XG.Cyclic.Code.Model),
+                XG.Cyclic.Code.extract (XG.Cyclic.Code.pack q t) = some w ∧
+                  XG.Cyclic.Code.Positive (XG.Cyclic.Code.pack q t) w
+@XG.LiftRun.lifting : ∀ {k m n : ℕ} (q : XG.Table k m n) (t : ℕ) (w : XG.LiftRun.Letters m) (ht : 2 ≤ t)
+  (hw : XG.deepWord q (XG.Grid.bound k t) (FreeGroup.mk w)),
+  have v := XG.LiftRun.run q t w ht hw;
+  XG.deep t (FreeGroup.mk v) ∧
+    (∀ (i : Fin k), (FreeGroup.map (q i)) (FreeGroup.mk v) = (FreeGroup.map (q i)) (FreeGroup.mk w)) ∧
+      FreeGroup.reduce v = v ∧
+        (∀ (u : XG.LiftRun.Letters m),
+            XG.deep t (FreeGroup.mk u) →
+              (∀ (i : Fin k), (FreeGroup.map (q i)) (FreeGroup.mk u) = (FreeGroup.map (q i)) (FreeGroup.mk w)) →
+                List.length v ≤ List.length u) ∧
+          XG.LiftRun.checked q t w = some v ∧
+            XG.LiftRun.search (XG.LiftRun.pack q t w) = Part.some (List.map XG.Wire.erase v) ∧
+              XG.LiftRun.solveCode (Encodable.encode (XG.LiftRun.pack q t w)) = some (List.map XG.Wire.erase v)
+XG.LiftRun.effective : Primrec₂ XG.LiftRun.depth ∧
+  Primrec₂ XG.LiftRun.stage ∧
+    Primrec XG.LiftRun.test ∧
+      Partrec XG.LiftRun.search ∧
+        Computable XG.LiftRun.solve ∧
+          Computable XG.LiftRun.solveCode ∧
+            ∀ {k m n : ℕ} (q : XG.Table k m n) (t : ℕ) (w : XG.LiftRun.Letters m),
+              2 ≤ t →
+                (XG.deepWord q (XG.Grid.bound k t) (FreeGroup.mk w) ↔
+                  ∃ (v : XG.LiftRun.Letters m),
+                    XG.LiftRun.solveCode (Encodable.encode (XG.LiftRun.pack q t w)) = some (List.map XG.Wire.erase v) ∧
+                      XG.LiftRun.Solves q t w v ∧
+                        FreeGroup.reduce v = v ∧
+                          ∀ (u : XG.LiftRun.Letters m), XG.LiftRun.Solves q t w u → List.length v ≤ List.length u)
+@XG.LiftRun.checked_not_necessary : ∀ {k : ℕ},
+  3 ≤ k → ∃ (q : XG.Table k 2 2) (w : XG.LiftRun.Letters 2), XG.LiftRun.Solves q 2 w w ∧ XG.LiftRun.checked q 2 w = none
+@XG.FinDet.approximate : ∀ {k m n : ℕ} (q : XG.Table k m n) (S : Subgroup (FreeGroup (Fin m))) (w : FreeGroup (Fin m)),
+  (∀ (G : Type) [inst : Group G] [Finite G] (f : FreeGroup (Fin n) →* G),
+      ∃ y ∈ S, ∀ (i : Fin k), f ((FreeGroup.map (q i)) y) = f ((FreeGroup.map (q i)) w)) →
+    ∀ (j : ℕ), ∃ y ∈ S, w * y⁻¹ ∈ XG.FinDet.stage q j
+@XG.LiftRun.closed : ∀ {k m n : ℕ} (q : XG.Table k m n) (t : ℕ),
+  2 ≤ t →
+    ∀ (S : Subgroup (FreeGroup (Fin m))),
+      XG.delta (FreeGroup (Fin m)) t ≤ S →
+        ∀ (w : FreeGroup (Fin m)),
+          (∃ v ∈ S, ∀ (i : Fin k), (FreeGroup.map (q i)) v = (FreeGroup.map (q i)) w) ↔
+            ∀ (G : Type) [inst : Group G] [Finite G] (f : FreeGroup (Fin n) →* G),
+              ∃ v ∈ S, ∀ (i : Fin k), f ((FreeGroup.map (q i)) v) = f ((FreeGroup.map (q i)) w)
+@XG.LiftRun.no_lift : ∀ {k m n : ℕ} (q : XG.Table k m n) (t : ℕ) (w : XG.LiftRun.Letters m),
+  2 ≤ t →
+    ((¬∃ (v : XG.LiftRun.Letters m), XG.LiftRun.Solves q t w v) ↔
+      ∃ (G : Type) (x : Group G) (_ : Finite G) (f : FreeGroup (Fin n) →* G),
+        ∀ v ∈ XG.MW.gamma (FreeGroup (Fin m)) t,
+          ¬∀ (i : Fin k), f ((FreeGroup.map (q i)) v) = f ((FreeGroup.map (q i)) (FreeGroup.mk w)))
+@XG.LiftRun.depth_two : ∀ {k m n : ℕ} (q : XG.Table k m n) (w : XG.LiftRun.Letters m),
+  XG.LiftRun.Reports q 2 w (XG.LiftRun.codeTwo (Encodable.encode (XG.LiftRun.pack q 2 w))) ∧
+    ((XG.LiftRun.codeTwo (Encodable.encode (XG.LiftRun.pack q 2 w))).isSome = true ↔
+      XG.Lat.Query.vector w ∈ XG.lattice (XG.exactWord q))
+@XG.LiftRun.Book.alternatives : ∀ {k m n : ℕ} (q : XG.Table k m n) (t : ℕ) (w : XG.LiftRun.Letters m),
+  2 ≤ t →
+    ((¬∃ (v : XG.LiftRun.Letters m), XG.LiftRun.Solves q t w v) ↔
+      ∃ (y : XG.LiftRun.Book.Booklet), XG.LiftRun.Book.Test (XG.LiftRun.pack q t w) y)
+XG.LiftRun.Book.testP : PrimrecRel XG.LiftRun.Book.Test
+XG.LiftRun.unpromised : Computable XG.LiftRun.anyCode ∧
+  (XG.Tape.TapeFunction fun (a : ℕ) => Encodable.encode (XG.LiftRun.anyCode a)) ∧
+    (XG.Tape.Decides fun (a : ℕ) => (XG.LiftRun.anyCode a).isSome) ∧
+      ∀ {k m n : ℕ} (q : XG.Table k m n) (t : ℕ) (w : XG.LiftRun.Letters m),
+        2 ≤ t →
+          have a := XG.LiftRun.pack q t w;
+          have v := XG.LiftRun.anyCode (Encodable.encode a);
+          XG.LiftRun.Reports q t w v ∧
+            (v = none ↔ ∃ (y : XG.LiftRun.Book.Booklet), XG.LiftRun.Book.Test a y) ∧
+              (v = none ↔ ∃ (d : ℕ), XG.LiftRun.negAt q t w d = true) ∧
+                ∀ (h : 2 ≤ t) (hw : XG.deepWord q (XG.Grid.bound k t) (FreeGroup.mk w)),
+                  v = some (List.map XG.Wire.erase (XG.LiftRun.run q t w h hw))
+XG.LiftRun.decode_domain : ∀ (x : ℕ),
+  (XG.LiftRun.anyCode x).isSome = true ↔
+    ∃ (k : ℕ) (m : ℕ) (n : ℕ) (q : XG.Table k m n) (t : ℕ) (w : XG.LiftRun.Letters m),
+      Encodable.encode (XG.LiftRun.pack q t w) = x ∧ 2 ≤ t ∧ ∃ (v : XG.LiftRun.Letters m), XG.LiftRun.Solves q t w v
+XG.Marked.unpromised : Computable XG.Marked.solveCode ∧
+  (XG.Tape.TapeFunction fun (a : ℕ) => Encodable.encode (XG.Marked.solveCode a)) ∧
+    (XG.Tape.Decides fun (a : ℕ) => (XG.Marked.solveCode a).isSome) ∧
+      ∀ {k m n : ℕ} (q : XG.Marked.Table k m n) (t : ℕ) (w : XG.LiftRun.Letters m),
+        2 ≤ t →
+          have a := XG.Marked.input q t w;
+          have out := XG.Marked.solveCode (Encodable.encode a);
+          (out.isSome = true ↔ ∃ (v : XG.LiftRun.Letters m), XG.Marked.Solves q t w v) ∧
+            (out = none ↔ ∃ (b : XG.LiftRun.Book.Booklet), XG.LiftRun.Book.Test (XG.Marked.growRaw a) b) ∧
+              (∀ (u : XG.Wire.Word),
+                  out = some u →
+                    ∃ (v : XG.LiftRun.Letters m), List.map XG.Wire.erase v = u ∧ XG.Marked.Optimal q t w v) ∧
+                (XG.Pointed.deepWord q (XG.Grid.bound k t) (FreeGroup.mk w) →
+                  ∃ (v : XG.LiftRun.Letters m), out = some (List.map XG.Wire.erase v) ∧ XG.Marked.Optimal q t w v)
+XG.Marked.code_domain : ∀ (x : ℕ),
+  (XG.Marked.solveCode x).isSome = true ↔
+    ∃ (k : ℕ) (m : ℕ) (n : ℕ) (q : XG.Marked.Table k m n) (t : ℕ) (w : XG.LiftRun.Letters m),
+      Encodable.encode (XG.Marked.input q t w) = x ∧ 2 ≤ t ∧ ∃ (v : XG.LiftRun.Letters m), XG.Marked.Solves q t w v
+XG.Marked.Rep.network : Computable XG.Marked.Rep.code ∧
+  (XG.Tape.TapeFunction fun (a : ℕ) => Encodable.encode (XG.Marked.Rep.code a)) ∧
+    (XG.Tape.Decides fun (a : ℕ) => (XG.Marked.Rep.code a).isSome) ∧
+      ∀ {k m n : ℕ} (q : XG.Marked.Table k m n) (x : Fin m → ℤ),
+        have a := XG.Marked.input q 2 (XG.Lat.Query.represent x);
+        have out := XG.Marked.Rep.code (Encodable.encode a);
+        (out.isSome = true ↔ x ∈ XG.Pointed.lattice (XG.Pointed.exactWord q)) ∧
+          (out.isSome = true ↔ x ∈ XG.Pointed.lattice (XG.Pointed.deepWord q (XG.Grid.bound k 2))) ∧
+            (out = none ↔ ∃ (b : XG.LiftRun.Book.Booklet), XG.LiftRun.Book.Test (XG.Marked.growRaw a) b) ∧
+              ∀ (u : XG.Wire.Word),
+                out = some u →
+                  ∃ (z : XG.LiftRun.Letters m),
+                    List.map XG.Wire.erase z = u ∧
+                      XG.Pointed.exactWord q (FreeGroup.mk z) ∧
+                        XG.Lat.Query.vector z = x ∧
+                          FreeGroup.reduce z = z ∧
+                            ∀ (y : XG.LiftRun.Letters m),
+                              XG.Pointed.exactWord q (FreeGroup.mk y) →
+                                XG.Lat.Query.vector y = x → List.length z ≤ List.length y
+XG.Marked.Rep.succeeds_code : ∀ (x : ℕ),
+  (XG.Marked.Rep.code x).isSome = true ↔
+    ∃ (k : ℕ) (m : ℕ) (n : ℕ) (q : XG.Marked.Table k m n) (w : XG.LiftRun.Letters m),
+      Encodable.encode (XG.Marked.input q 2 w) = x ∧ XG.Lat.Query.vector w ∈ XG.Pointed.lattice (XG.Pointed.exactWord q)
+XG.Marked.Filter.find_eq : ∀ (a : XG.LiftRun.Raw) (w : XG.Wire.Word) (test : XG.Wire.Word → Bool),
+  XG.Marked.Filter.OK a w test →
+    ∀ (d : ℕ), XG.Marked.Filter.find a w test d = List.find? test (XG.Size.Enum.rows (XG.LiftRun.alphabet a.2.1) d)
+XG.Marked.Example.attained : FreeGroup.reduce (XG.Marked.wrap XG.Marked.Example.w) = XG.Marked.Example.z ∧
+  XG.LiftRun.solveAny (XG.LiftRun.pack (XG.Marked.grow XG.Marked.Example.q) 2 XG.Marked.Example.z) =
+      some (List.map XG.Wire.erase XG.Marked.Example.z) ∧
+    ((XG.Pointed.erase (XG.Marked.tagEquiv 3)) (FreeGroup.mk XG.Marked.Example.z)).toWord = XG.Marked.Example.w ∧
+      XG.Marked.Solves XG.Marked.Example.q 2 XG.Marked.Example.w XG.Marked.Example.w ∧
+        ¬XG.Marked.Optimal XG.Marked.Example.q 2 XG.Marked.Example.w XG.Marked.Example.w
+XG.Marked.Example.loss : XG.LiftRun.Optimal (XG.Marked.grow XG.Marked.Example.q) 2 (XG.Marked.wrap XG.Marked.Example.w)
+    XG.Marked.Example.z ∧
+  ((XG.Pointed.erase (XG.Marked.tagEquiv 3)) (FreeGroup.mk XG.Marked.Example.z)).toWord = XG.Marked.Example.w ∧
+    XG.Marked.Solves XG.Marked.Example.q 2 XG.Marked.Example.w XG.Marked.Example.w ∧
+      XG.Marked.Optimal XG.Marked.Example.q 2 XG.Marked.Example.w XG.Marked.Example.u ∧
+        List.length XG.Marked.Example.u = 4 ∧
+          List.length XG.Marked.Example.w = 6 ∧
+            ¬XG.Marked.Optimal XG.Marked.Example.q 2 XG.Marked.Example.w XG.Marked.Example.w
+XG.RatPoly.Compile.three_width : ∀ (q : XG.Table 3 1 1) (t : XG.Targets 1) (hm : 0 < 1),
+  have l := (XG.RatPoly.Compile.canonical q t hm).wire.length;
+  l = 10 ∧
+    XG.RatPoly.Compile.A 3 * (l + 2) ^ XG.RatPoly.Compile.B 3 = (2 ^ 44 + 2572) * 12 ^ 44 ∧
+      2 ^ 198 < XG.RatPoly.Compile.A 3 * (l + 2) ^ XG.RatPoly.Compile.B 3
+@XG.Ref.born : ∀ {k m n : ℕ} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V]
+  [CompleteSpace V] (M : XG.Ref.Obs k n V) (P : XG.Binary.Large.Model k n V),
+  P.Projective →
+    P.ξ = M.ψ →
+      (∀ (i : Fin k) (x : Fin n), P.P i x false - P.P i x true = M.X i x) →
+        ∀ (q : XG.Table k m n) (t : XG.Targets m) (e : Fin m),
+          M.clause q t e =
+            ↑(∑ a : Fin k → Bool, if XG.Binary.parity a = t e then P.projectiveProb (fun (i : Fin k) => q i e) a else 0)
+@XG.Ref.Obs.eq_one_iff : ∀ {k m n : ℕ} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V]
+  (M : XG.Ref.Obs k n V) (q : XG.Table k m n) (t : XG.Targets m), 0 < m → (M.score q t = 1 ↔ M.perfect q t)
+@XG.Ref.real_score : ∀ {k m n : ℕ} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V]
+  (q : XG.Table k m n) (t : XG.Targets m),
+  0 < m → ∀ [CompleteSpace V] (M : XG.Ref.Obs k n V), (M.score q t).im = 0 ∧ 0 ≤ (M.score q t).re ∧ (M.score q t).re ≤ 1
+@XG.Ref.scores_eq : ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m),
+  0 < m → XG.Ref.scores q t = XG.Binary.Large.outcomes q t (XG.Ref.uniform m)
+@XG.Ref.tensor_iff : ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m),
+  XG.Ref.tensor q t ↔ XG.Binary.Factor.Perfect q t
+@XG.Ref.threshold : ∀ {k m n : ℕ} (q : XG.Table k m n) (t : XG.Targets m),
+  0 < m → (sSup (XG.Ref.scores q t) = 1 ↔ XG.Ref.perfect q t) ∧ (XG.Ref.perfect q t ↔ XG.Binary.Factor.Perfect q t)
+@XG.Ref.decision : ∀ {k m n : ℕ} (q : Fin k → Fin m → Fin n) (t : Fin m → ZMod 2),
+  0 < m →
+    (XG.BWH.sigma k n ∉ XG.BWH.H q t ↔ sSup (XG.Ref.scores q t) = 1) ∧
+      (sSup (XG.Ref.scores q t) = 1 ↔ XG.Ref.perfect q t) ∧ (XG.Ref.perfect q t ↔ XG.Ref.tensor q t)
+XG.Ref.answer : Primrec XG.Wire.decideCode ∧
+  ∃ (Q : Type) (x : Fintype Q) (x : Inhabited Q) (M : Turing.TM0.Machine XG.Tape.Symbol Q),
+    (∀ (s : List Bool),
+        ∃ (d : Turing.TM0.Cfg XG.Tape.Symbol Q),
+          Turing.TM0.Reaches M (Turing.TM0.init (XG.Tape.input s)) d ∧
+            Turing.TM0.step M d = none ∧
+              (XG.Tape.answer d.Tape.right₀ = true ↔
+                ∃ (k : ℕ) (g : XG.RatPoly.Parse.Game k), s = XG.Stream.preface k g.wire ∧ XG.Ref.perfect g.q g.t)) ∧
+      ∀ {k m n : ℕ} (q : Fin k → Fin m → Fin n) (t : Fin m → ZMod 2) (hm : 0 < m),
+        ∃ (d : Turing.TM0.Cfg XG.Tape.Symbol Q),
+          Turing.TM0.Reaches M
+              (Turing.TM0.init (XG.Tape.input (XG.Stream.preface k (XG.RatPoly.Compile.canonical q t hm).wire))) d ∧
+            Turing.TM0.step M d = none ∧
+              XG.Tape.answer d.Tape.right₀ = XG.Wire.decideCode (XG.Wire.encodeGame q t) ∧
+                (XG.Tape.answer d.Tape.right₀ = true ↔ XG.BWH.sigma k n ∉ XG.BWH.H q t) ∧
+                  (XG.Tape.answer d.Tape.right₀ = true ↔ sSup (XG.Ref.scores q t) = 1) ∧
+                    (XG.Tape.answer d.Tape.right₀ = true ↔ XG.Ref.perfect q t) ∧
+                      (XG.Tape.answer d.Tape.right₀ = true ↔ XG.Ref.tensor q t)

@@ -1,0 +1,5 @@
+YES
+local dimension 3
+permutations [[[1, 2, 0]]]
+phase exponents (mod 3) [([0], 0), ([1], 1), ([2], 2)]
+squared norm before normalization 3

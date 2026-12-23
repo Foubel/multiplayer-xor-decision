@@ -1,0 +1,709 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[paper=a4paper,margin=21mm,top=23mm,bottom=22mm,headheight=22pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,booktabs,longtable,array,graphicx,microtype,enumitem,textcomp}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr,lastpage,xurl,titlesec,needspace,adjustbox}
+\usepackage{tikz}
+
+\definecolor{ink}{HTML}{123A51}
+\definecolor{teal}{HTML}{006862}
+\definecolor{quiet}{HTML}{415F72}
+\definecolor{warm}{HTML}{994728}
+\definecolor{rulegray}{HTML}{BDD0D1}
+\definecolor{pale}{HTML}{EDF5F3}
+\definecolor{body}{HTML}{152937}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfdisplaydoctitle=true,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\usepackage{bookmark}
+\usepackage{upquote}
+\usepackage{etoolbox}
+\hypersetup{pdftitle={Deciding perfect multiplayer XOR games},pdfsubject={Deciding perfection},pdfauthor={Fouad Belhia}}
+\setlist{itemsep=1.5pt,topsep=4pt,parsep=0pt,leftmargin=1.55em}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\parindent=0pt
+\parskip=4.2pt plus 1.5pt minus 1.5pt
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000 \clubpenalty=10000
+\finalhyphendemerits=8000
+\hyphenpenalty=3200
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{ink}Deciding perfect multiplayer XOR games}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}Fouad Belhia}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Quantum information\quad\textcolor{teal}{/}\quad 2026-12-23\quad\textcolor{teal}{/}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\fancyfoot[R]{\sffamily\small\color{ink}\bfseries\thepage\quad\textcolor{quiet}{/}\quad\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.42pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{3}
+\titleformat{\section}[block]{\sffamily\bfseries\color{ink}\fontsize{19}{22.2}\selectfont}{\thesection}{.65em}{}
+\titleformat{\subsection}[block]{\sffamily\bfseries\color{teal}\fontsize{12.2}{14.6}\selectfont}{}{0pt}{}
+\titleformat{\subsubsection}[block]{\sffamily\bfseries\color{ink}\fontsize{11.3}{13}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{0pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\tabcolsep}{6pt}
+\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newcommand{\formula}[2]{\begin{equation*}
+\adjustbox{max width=.907\linewidth}{$\displaystyle #1$} #2
+\end{equation*}}
+\usepackage{mathrsfs}
+\providecommand{\longhookrightarrow}{\hookrightarrow}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\setlength{\emergencystretch}{5em}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage{amsthm}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\F}{\mathsf F}
+\newcommand{\om}{\omega_{\rm co}}
+\newcommand{\Oe}{\mathcal O}
+\newcommand{\id}{\mathrm{id}}
+
+
+\newcommand{\name}[1]{\texttt{\small #1}}
+\urlstyle{same}
+\begin{document}
+\color{body}
+\thispagestyle{plain}
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont Deciding perfect multiplayer XOR games\par}
+\medskip
+{\sffamily\large Contributed by Fouad Belhia\par}
+{\sffamily\small\color{quiet}23 December 2026\quad / \quad Version 1.0.0\quad / \quad CC BY 4.0\par}
+\medskip
+{\sffamily\bfseries\color{teal}Abstract\par}
+\begingroup\small
+We give a single algorithm deciding whether a finite XOR game with any number of players has commuting-operator value one, answering a question of Bene Watts and Helton. Every clause asks every player. Whenever the value is one, a perfect finite-dimensional tensor-product strategy exists. The same conclusions hold for sums modulo a binary-encoded integer \(r\ge 2\). For each fixed number of players, decision takes polynomial time in the bit length of the explicit input. The main step is an integral lifting theorem for simultaneous maps of free groups that send each generator to a letter or the identity. A computable nilpotent truncation preserves the entire lattice of exponent vectors of relations, even for disconnected question projections. We also classify the Cayley games of Tang et al. A refutation exists exactly when a Sylow \(2\)-subgroup is cyclic. Our Lean 4 development proves the lifting theorem, the quantum equivalences, uniform decidability, the Cayley classification and a polynomial bound for a fixed-arity program on a bit-cost RAM.
+\par\endgroup
+
+\section{The decision problem}\label{intro}
+A referee picks one of \(m>0\) rows. In row \(e\), player \(i\) sees only \(q_i(e)\) and returns one bit. The team wins if the sum of the bits modulo two is \(t_e\). The players may share a state before the questions arrive. Can an algorithm tell, from the table alone, whether commuting measurements can win with probability arbitrarily close to one?
+
+The difficulty is already visible in a test for a negative answer. Write down any sequence of rows, allowing repetitions. If every player's sequence of questions reduces to the empty word by cancelling adjacent equal pairs, the sum of the targets must be even for a perfect strategy. Such a sequence with odd target sum is called a refutation. Searching for such a sequence eventually detects every negative instance \cite{refute,BH}. On a positive instance the search never ends.
+
+\begin{thm}\label{main}
+For every finite full-clause table with a probability law positive on every row, the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The commuting-operator value is one.
+\item A perfect commuting strategy exists.
+\item A perfect strategy exists on a tensor product of finite-dimensional local spaces, with projective measurements.
+\item The target vanishes on the integral relation lattice of Definition~\ref{lat} below.
+\end{enumerate}
+One algorithm decides these conditions for all numbers of players. For each fixed number of players there is a polynomial-time bit algorithm. These assertions also hold for answers and target sums in \(\Z/r\), \(r\ge2\) given in binary.
+\end{thm}
+
+For XOR this answers the question on p.~14 of Bene Watts and Helton \cite{BH}. Their Theorem~2.6 reduces membership of the central sign for three players to a quotient of the even group. Their Appendix~A.5.1 suggests using long commutators. Our filtration is taken in the ambient product of local free groups. A term of the lower central series of the clause subgroup itself would already lie in that subgroup. We give an effective depth for the ambient filtration. The depth is large, even where much sharper bounds are known \cite{four}.
+
+The proof has two parts. Sections~\ref{games}--\ref{decision} derive the game and algorithmic conclusions from Theorem~\ref{lift}. Sections~\ref{tables}--\ref{run} prove that theorem. The filling lemma used there is proved separately in Appendix~\ref{fill}. Section~\ref{cay} gives a family where the decision reduces to a group-theoretic test with no large depth parameter.
+
+\subsection{Why a finite test can work}
+
+Imagine searching for a refutation while keeping only the number of times each row occurs. The search would become a linear problem, but we would lose the order in which the questions cancel. For instance, the two words \(xyx^{-1}y^{-1}\) and \(xyy^{-1}x^{-1}\) have identical signed counts. For distinct free letters the first survives reduction and the second disappears. The distinction matters because a player need not use commuting operators for two different questions.
+
+There is a useful asymmetry here. The referee's score depends only on signed counts, whereas a player's cancellation test depends on the entire word. In the binary case one can assign alternating signs to the positions of a refutation. Each cancelled pair occupies positions of opposite parity, and changing a sign leaves the target unchanged modulo two. This explains why we can use free words with inverses even though the original test uses adjacent equal pairs. Section~\ref{games} gives the argument in both directions.
+
+\subsubsection{Which information must survive truncation?}
+A word of rows gives one word of questions per player. Call the row word exact if every player reads the identity. At a finite level we test each reading in a nilpotent quotient instead. This weaker test accepts all exact words and may accept many others. What matters is whether it introduces any new \emph{signed count vectors}. An extra word with an old count vector gives exactly the same score for every assignment of targets.
+
+Theorem~\ref{lift} supplies a particularly useful way of replacing such a word. Suppose \(w\) passes the test at a sufficiently high level. We seek a single word \(v\) with the following two properties.
+\[
+\begin{array}{ll}
+ \text{Every player reads the same word on \(v\) as on \(w\)} &
+       p_i(v)=p_i(w)\quad\text{for all }i.\\[2pt]
+ \text{Every row has signed count zero in \(v\)} & \nu(v)=0 .
+\end{array}
+\]
+Then \(wv^{-1}\) is exact and has the counts of \(w\). The original word may be arbitrarily long. We bound the level at which we test its readings, with no bound on its length in this argument. In the theorem we ask more generally for \(v\) to lie at a prescribed depth \(h\) in the lower central series. Depth two gives the zero counts used here.
+
+\subsubsection{Where the players interact}
+For one player the construction looks immediate. Choose one row above each question that occurs and substitute these rows into that player's reduced reading. Substitution preserves depth. But the choice made for one player can change every other reading. Even knowing how to reconcile each pair leaves a consistency problem when three or more choices interact.
+
+We keep the individual choices as vertices. An edge records a way of joining two choices, a triangle records how three joins fit together, and higher faces impose the corresponding conditions on larger sets. The entries in this diagram are words of arrays. The arrays allow a change along one axis without changing the question seen by the corresponding player. Once the diagram is complete, a cyclic choice of indices produces the single word \(v\). Section~\ref{tables} illustrates this extraction on three players.
+
+The obstruction to building the diagram is easier to locate if we separate two requirements. We can make all faces agree by using the original word \(w\), but we have no reason to expect \(w\) itself to be deep in the row group. We can also make individual vertices deep using the substitutions above. We need both properties at once. Sections~\ref{local} and~\ref{run} use the first diagram to correct the second, retaining just enough depth to fill the next faces. This is where the proof spends most of its depth bound.
+
+\subsubsection{Two uses of the same finite level}
+Once the count vectors agree, a negative instance can be detected by finding a vector at the finite level whose score is nonzero. Section~\ref{decision} explains how to work with integer data at this level. Keeping the integers is essential. Even in one coordinate, \(2\Z\) and \(\Z\) have the same rational span, but the parity test vanishes on only the former.
+
+For a positive instance, two row words with the same truncated readings have equal scores, since their quotient passes the finite-level test. The score therefore defines a character on the subgroup generated by the rows. This subgroup still lives in a product of possibly infinite groups. A second step makes the local groups finite. In the truncated coordinates the character can be computed modulo \(r\) using an integer-valued rational polynomial on the subgroup. Clearing denominators specifies how much precision to retain before reduction. The resulting finite groups supply local basis labels, and the character supplies the phases of the shared state in Section~\ref{games}.
+
+These two finiteness statements serve different purposes. The depth depends on the number of players. The precision may also depend on the table and on \(r\). In particular, a polynomial cost for deciding perfection at fixed arity does not require writing down the shared state.
+
+\subsection{Conventions and scope}
+Write \(E\) for the row set, \(I_0=\{1,\ldots,k\}\) for the players and \(Q_i\) for their finite alphabets. Duplicate rows are allowed, even with conflicting targets. Zero-weight rows can be discarded given the support. No procedure for testing equality of arbitrary real weights to zero is implicit. One may relabel the used letters by at most \(m\) symbols per player. With no players the sum is zero, so the test is immediate. We take \(k\ge1\) below.
+
+A commuting strategy has a unit vector \(\xi\) in a complex Hilbert space and, for each local question, positive operators \(M^i_{x,a}\) summing over \(a\) to the identity. Operators of distinct players commute. The probability of a tuple is
+\(\langle\xi,\prod_i M^i_{q_i(e),a_i}\xi\rangle\).
+The value \(\om\) is the supremum of the weighted success probability, with no bound on dimension. Projective means that each measurement is a partition of the identity by orthogonal projections. A tensor strategy has a factor per player and each measurement acts on its own factor. We decide the threshold one. Computing the value at other thresholds and games in which a row can omit players are outside the assertion.
+
+\section{Relations and finite strategies}\label{games}
+Let \(\F(E)\) denote the free group on \(E\). Write \(p_i:\F(E)\to\F(Q_i)\) for substitution of questions and \(\nu:\F(E)\to\Z^E\) for signed letter counts. The score is \(\lambda(w)=\sum_e t_e\nu_e(w)\in\Z/r\).
+
+\refstepcounter{thm}\label{lat}\textbf{Definition \thethm.}
+Let \(\gamma_1 L=L\), \(\gamma_{j+1}L=[L,\gamma_jL]\). The exact and class-\(s\) relation lattices are
+\[
+  \Oe=\nu\left(\bigcap_i\ker p_i\right),\qquad
+  \Oe_s=\nu\left(\bigcap_i p_i^{-1}(\gamma_{s+1}\F(Q_i))\right).
+\]
+Thus \(\Oe_1\) consists of all integer vectors with zero margins at every question. Higher levels retain information about order. We test the entire subgroup over the integers. Passing to its rational span can lose precisely the parity information of interest.
+
+\begin{thm}[Simultaneous lifting]\label{lift}
+There is a primitive recursive \(N(k,h)\ge h\), for \(h\ge2\), with the following property. Allow each \(p_i\) to send each generator to a letter or to \(1\). If \(p_i(w)\in\gamma_{N(k,h)}\F(Q_i)\) for all \(i\), there exists \(v\in\gamma_h\F(E)\) with \(p_i(v)=p_i(w)\) for all \(i\). In particular,
+\[
+ \Oe=\Oe_{N(k,2)-1},\qquad
+ H\cap\gamma_{N(k,h)}\Gamma\ \subseteq\ \gamma_h H,
+ \quad \Gamma=\prod_i\F(Q_i),\quad H=(p_i)_i(\F(E)).
+\]
+\end{thm}
+Indeed \(wv^{-1}\) is an exact relation with unchanged exponents for \(h=2\), and a surjection takes a lower central term onto the corresponding term. The assertion compares two filtrations on \(H\). There is no index assumption on its pair projections. Erasure in this algebraic statement does not turn a missing question into a constrained identity measurement.
+
+\subsection{From nearly perfect measurements to relations}
+Put \(\zeta=\exp(2\pi\mathrm i/r)\). For projective measurements let \(U_{i,x}=\sum_a\zeta^a M^i_{x,a}\) and \(V_e=\prod_i U_{i,q_i(e)}\). These are unitary. If row \(e\) has loss \(\epsilon_e\), its joint projections give
+\[
+ \|(V_e-\zeta^{t_e})\xi\|^2\le4\epsilon_e.
+\]
+The inverse has the same error with the inverse phase. For a signed word of length \(L\) with trivial readings, the product of its row operators is the identity by interplayer commutation. Telescoping against the scalar phases gives
+\[
+ |1-\zeta^{\lambda(w)}|\le 2L\sqrt{\max_e\epsilon_e}.
+\]
+Full support and finitely many rows force the right side to approach zero when the value approaches one. Hence \(\lambda\) kills all relations. For XOR with uniform rows a refutation of length \(L\) forces loss at least \(1/(mL^2)\).
+
+This argument applies to positive measurements by simultaneous local dilation. For clarity, work with a separate ancilla per player. The column of square roots of a measurement gives an isometry \(V\) from the original space into its \(r\)-fold sum. On a further direct summand equal to the original space use the unitary
+\[
+ \begin{pmatrix}0&V^*\\ V&1-VV^*\end{pmatrix}
+ \quad\text{on }\mathcal H\oplus\mathcal H^{\oplus r}.
+\]
+Thus use an ancilla of size \(r+1\) with the extra slot as the initial vector. Assign that slot to outcome zero in the coordinate measurement. Conjugation gives the required compression. Use the same initial slot for every question of that player. Entries for distinct players commute by continuous functional calculus, and distinct ancillary slots factor the compression of joint products. This proves equality of the conditional distributions.
+
+\subsection{Why a finite quotient suffices}
+Fix \(s=N(k,2)-1\). Truncate every local Magnus expansion \(x\mapsto1+X_x\) at degree \(s\) over \(\Z\) in noncommuting variables. Its kernel is \(\gamma_{s+1}\) by Magnus--Witt \cite{MKS}. Let \(H_s\) be the image of the row group in the product of the truncated unit groups. If the score kills exact relations, Theorem~\ref{lift} gives a character \(\chi:H_s\to\Z/r\) sending each row to its target.
+
+\begin{lem}\label{finite}
+There are finite local quotients in whose product the image of the row group still carries this character.
+\end{lem}
+\begin{proof}
+We give the quantitative proof in Section~\ref{gram}. Here is the underlying observation. The character lifts on the row subgroup to a rational polynomial in the integral Magnus coefficients, integer-valued there, by the coordinate elimination below. If a common denominator is \(d\), reducing the coefficients modulo \(rd\) therefore determines the character modulo \(r\). Reduction is multiplicative in each truncated ring, and its image is finite.
+\end{proof}
+
+\subsubsection{Why add a clock?}
+For a binary answer it is tempting to let the question act by translation by its local group element \(g\). But that translation can have order larger than two. Give each player a clock with two positions. On the first tick translate by \(g\), and on the second translate by \(g^{-1}\). The combined operation is an involution. If the clocks start in the same position, the joint action uses either the row or its inverse. The two have the same score modulo two.
+
+For \(r\) answers the first \(r-1\) ticks translate forward and the final tick undoes all of them at once. The exponent on that tick is still \(1\) modulo \(r\). Synchronization is needed on the shared state, whereas the order condition must hold on the entire local space. The formula below achieves both.
+
+Denote the local images by \(L_i\), the local letters by \(g_{i,x}\), the row subgroup in \(\prod_iL_i\) by \(B\), and its character again by \(\chi\). A direct construction on \(\bigotimes_i\C[L_i\times\Z/r]\) uses the local permutations
+\[
+  (a,j)\longmapsto
+  \begin{cases}
+     (g_{i,x}a,j+1)&j\ne r-1,\\
+     (g_{i,x}^{-(r-1)}a,0)&j=r-1 .
+  \end{cases}
+\]
+They have order dividing \(r\). For the unit vector proportional to
+\(\sum_{a\in B}\sum_{j\in\Z/r}\zeta^{-\chi(a)}\bigotimes_i|a_i,j\rangle\),
+a joint row permutation acts by \(\zeta^{t_e}\). At the wrap the row multiplier is raised to \(-(r-1)\), which leaves the phase unchanged. Measuring local spectral projections for \(\zeta^a\) therefore wins with certainty. Equal local dimensions may be obtained by padding. This proves the equivalences in Theorem~\ref{main}. The synchronized clock is the reason arbitrary local group elements can represent answers of order dividing \(r\).
+
+For XOR, a signed relation of odd score becomes an ordinary refutation by forgetting the signs and reducing modulo the involution laws. Conversely an ordinary refutation has even length, and in an adjacent cancellation the two original positions have opposite parity. Alternating the signs therefore gives a simultaneous free relation of odd score. This also identifies the negative instances with membership of the central sign in the clause subgroup of \cite{BH}.
+
+\section{A finite decision test}\label{decision}\label{gram}
+It is useful to distinguish a short mathematical algorithm from the matrix test that the Lean program implements. We give the matrix test first. The proof simultaneously bounds the size of the quotients in Lemma~\ref{finite}.
+
+\subsection{Integer relations among short words}
+Let \(D=ks+1\), let \(J\) consist of all positive row words of lengths \(0,\ldots,D\), and put \(n_J=|J|\le(m+1)^D\). For a pattern \(a\), let \(c_a(l)\) count its occurrences as a subsequence of \(l\) with strictly increasing indices. The empty pattern has count one. For each tuple of patterns \(z=(z_i)\) of individual lengths at most \(s\), put
+\[
+ F_z(u)=\prod_i c_{z_i}(q_i(u)),\qquad
+ A_{uv}=\sum_zF_z(u)F_z(v),\qquad \lambda_u=\lambda(u),\qquad u,v\in J.
+\]
+We read products from left to right. Reversing all lists and patterns gives the reversed product convention in the implementation. For signed words use the corresponding Magnus coefficients for \(c_a\). The matrix entries can be computed without enumerating the alphabets. For each player count pairs of equal subsequences by their index sets and multiply the \(k\) results. Hence \(0\le A_{uv}\le 2^{2Dk}\).
+
+\subsubsection{How to read the matrix}
+Think of a word \(u\) as carrying a list of integers \(F_z(u)\). In a positive reading \(xyx\), for instance, the pattern \(x\) has count two, \(xx\) has count one and \(yx\) has count one. Only patterns within the chosen degree are retained. The product over players records one simultaneous choice of patterns. The matrix \(A\) contains the pairwise inner products of these lists.
+
+For a concrete three-player input consider two rows
+\[
+\begin{array}{c|ccc|c}
+ \text{row}&1&2&3&\text{target}\\ \hline
+ e&a&b&c&0\\
+ f&a&b&c&1
+\end{array}
+\]
+and take the modulus to be two. The word \(ef^{-1}\) is exact and has odd score. The matrix test sees this using just the two one-letter words. Their lists coincide for every truncation, so their columns agree. The vector with entries \(1\) at \(e\), \(-1\) at \(f\) and zero elsewhere is in the integer kernel, while its target sum is odd.
+
+This example explains why identical question tuples with different targets cannot be merged. It also distinguishes two roles of a word. The signed word is a witness in the free group. The two positive words index columns of a matrix. In general a kernel vector can involve many columns, and simply concatenating the corresponding powers need not give an exact relation. The next lemma relates the tests at the level of scores.
+
+\begin{lem}\label{test}
+The target vanishes on \(\Oe\) if and only if
+\[
+       Ax=0,\quad x\in\Z^J\quad\Longrightarrow\quad
+       \sum_{u\in J}x_u\lambda_u=0\pmod r .
+\]
+\end{lem}
+\begin{proof}
+Suppose first that the target vanishes. We construct a rational polynomial in the coordinates of the local Magnus expansions, giving integer representatives of the character on \(H_s\). Give a degree-\(j\) coefficient weight \(j\). In the subgroup with all terms of degrees \(1,\ldots,j-1\) zero, the degree-\(j\) terms add. Their image is a free abelian subgroup of a finite integer lattice. Choose a basis and lifts \(y\in H_s\). Each basis coordinate extends to a rational linear functional \(L\) on the degree-\(j\) terms. Remove this coordinate from \(g\) by \(g\mapsto gy^{-L(g)}\). On the subgroup the exponent is integral. This operation keeps the other coordinates at level \(j\) unchanged.
+
+In degree \(d\) every new coefficient has weighted degree at most \(d\), by the finite expansion
+\[
+ y^{-L(g)}=\sum_{a=0}^{\lfloor s/j\rfloor}\binom{-L(g)}a(y-1)^a .
+\]
+Iterate in increasing degree. The final element is the identity. Adding up each removed integer coordinate times an integer representative of \(\chi(y)\) gives the promised polynomial of weight at most \(s\). Products of subsequence counts within a player are integral combinations of single counts of length at most the sum of the lengths. Indeed, sort the union of the chosen positions, recording the two inclusion maps and requiring equal labels on overlaps. Thus on \(J\) the polynomial is a rational combination of the \(F_z\). Over the integers \(Ax=0\) implies \(\sum_u x_uF_z(u)=0\) for each \(z\), by expanding \(x^\top Ax\) as a sum of squares. The same relation holds on the integer representatives, so it holds on the targets modulo \(r\).
+
+Conversely, let \(w\) be an exact relation. In the integral group ring of the row group modulo the \((D+1)\)-st power of its augmentation ideal, write \(w-1=\sum_{u\in J}x_u u\). Indeed, expand inverse letters by the finite geometric series in \(e-1\). Every \(F_z\) extends linearly to this quotient. To see it, map a row to the tensor product of its \(k\) local truncated series. Each row minus one has positive total degree, and total degree is at most \(ks\). Evaluating on \(w-1\) gives zero. Hence \(Ax=0\). The additive score extended linearly kills the square of the augmentation ideal, so the same \(x\) gives \(\lambda(w)=\sum x_u\lambda_u=0\).
+\end{proof}
+
+\subsection{Precision, torsion and local dimension}
+Put \(b=((m+1)^D+2)^2(2Dk+1)\). It suffices to test the kernel of \(A\) modulo \(r^b\) against the form modulo \(r\). In fact every vector in that modular kernel has the same reduction modulo \(r\) as an integral kernel vector. In Smith coordinates, each nonzero invariant factor divides a nonzero maximal-rank minor, whose absolute value is at most \(n_J!2^{2Dk n_J}<2^b\). For every prime \(p\mid r\), its valuation is thus at most \(b-1\). A coordinate annihilated by that factor modulo \(r^b\) is divisible by \(r\), so it may be set to zero. Lift the free coordinates arbitrarily and undo the unimodular change of basis. Rank zero is immediate. The sum-of-squares step was over \(\Z\) before any reduction.
+
+Suppose each local expansion of a signed word agrees with the constant \(1\) modulo \(r^b\) through degree \(s\). The interpolation in Lemma~\ref{test} now gives \(Ax=0\bmod r^b\), so its score is zero on a positive instance. This proves Lemma~\ref{finite} with modulus \(r^b\). Each local expansion has at most \(\sum_{j=1}^s m^j\le(m+1)^s\) nonconstant coordinates. The clock construction therefore permits the common local dimension
+\[
+                    d_{\rm loc}\le r^{1+b(m+1)^s}.
+\]
+It is the logarithm of this bound that is polynomial for fixed \(k\). Decision does not require writing down the state. Already two identical questions with targets zero and two modulo six show why searching just for score one would be incorrect.
+
+\subsection{Algorithms and cost}
+A direct uniform algorithm computes \(N\) by the recurrences below and applies Lemma~\ref{test} by integer elimination. At fixed \(k\) there are polynomially many columns of polynomial encoding length. Polynomial bit complexity then follows from Smith reduction with transformations \cite{KB}. Alternatively, one can enumerate refuting relations and finite permutation models with their character tables in parallel. Each check is finite, and the proof ensures that one search succeeds. The latter observation explains why an executable search can avoid the enormous depth.
+
+Here is another way to compute the entire lattice. Let \(J_+\) be the product of the positive-degree ideals of the truncated local rings. In \((1+J_+)\times\Z^E\) generate a subgroup \(U\) by the pairs consisting of a row image and its unit count vector. Put \(U_j=U\cap((1+J_+^j)\times\Z^E)\). The degree-\(j\) map on \(U_j\) is additive with kernel \(U_{j+1}\). For generators \(g_1,\ldots,g_M\) take all pair commutators and the ordered products \(\prod g_i^{v_i}\) for an integral basis of the kernel of the degree matrix. These normally generate the kernel, since after imposing commutation the only test is on exponents. Close under iterated commutators with generators and inverses up to \(s-1\) further brackets. This generates the normal closure as a subgroup by the conjugation identity and nilpotence. There are at most \((M^2+M)\sum_{j=0}^{s-1}(2M)^j\) entries. Powers use the finite binomial expansion, also for negative exponents. A coefficient in a product of \(M\) factors sums at most \((M+s)^s\) products of at most \(s\) nonconstant coefficients. Counts combine linearly. This controls bit growth through the fixed number \(s\) of rounds by \cite{KB}. Projection of \(U_{s+1}\) gives \(\Oe_s=\Oe\). This alternative proof is separate from the formal program.
+
+\subsection{Which running time is verified?}\label{cost}
+The fixed-arity XOR input starts with \(h>0\) ones and a zero, followed by \(m>0\) rows of one target bit and \(k\) big-endian \(h\)-bit questions. In the cyclic encoding the header also contains \(r\) on \(h\) bits and the target occupies \(h\) bits with value less than \(r\). The alphabet bound is implicit. The uniform stream prefixes \(k\) ones and a zero. Malformed strings are rejected. The natural-number encoding separately permits vacuous tables. The correspondence with the stream language assumes \(m>0\).
+
+For each encoding Lean proves that a single finite-control Turing machine halts on all streams and recognizes the language, and proves primitive recursiveness on natural codes. A separate theorem gives, for each fixed \(k\), a finite program \(p\) and constants \(a,f,C,e\) chosen before the input \(\ell\). Its width is \(w=a(|\ell|+2)^f\), and the program returns the specified answer at cost at most \(C(|\ell|+2)^e\), including rejection. It evaluates the Gram test using bounded modular elimination. In the cyclic case a generator list of length \(2n_J\) suffices for the modular kernel. The elimination uses B\'ezout combinations, keeping the annihilator relations for nonunits. The precision \(hb+1\) suffices to represent \(r^b\). No factorization of \(r\) is part of the program.
+
+The bound is proved in Lean for an explicit bit-cost RAM. Polynomial time on a Turing machine follows by standard simulation, which we do not formalize. In detail, finite program syntax bounds loop nesting, each loop has at most \(w\) iterations, and a flattening visits at most \(w^2\) references. The trace charges memory transactions and bounded circuits. Its event count, billing width and serialized heap size are polynomial in \(w\) for fixed \(p\). Circuit-library slots have \(16w\) bits and heap cells use a separate width. A tape simulator generates the circuit lists by the specified shifts and concatenations of polynomially many gates, stores addresses explicitly, and scans the finite memory image for each access. Each gate, copy and address comparison then takes polynomial time. This simulation proves no time bound for the particular uniform machine above. The exponent in the fixed-arity theorem depends on \(k\).
+
+\clearpage
+
+\section{How to lift simultaneous readings}\label{tables}
+We prove Theorem~\ref{lift}. Work first with the integral dimension filtration
+\[
+  I(L)=\ker(\Z[L]\to\Z),\qquad \Delta_j L=\{x:x-1\in I(L)^j\}.
+\]
+It is functorial and \([\Delta_i,\Delta_j]\subseteq\Delta_{i+j}\) by expanding \(xy-yx\). The isomorphism \(I/I^2\simeq L_{\ab}\) sends \(x-1\) to the class of \(x\). For free groups the truncation of the group ring modulo \(I^{c+1}\) is the ring of noncommutative polynomials through degree \(c\), by the mutually inverse substitutions \(x\mapsto1+X_x\) and \(X_x\mapsto x-1\). On free groups \(\Delta_j=\gamma_j\) by the classical Magnus--Witt theorem. We need the identification here only to pass to the lower central formulation. Appendix~\ref{fill} works directly with \(\Delta\).
+
+\subsection{A triangle and its shared edges}
+Consider the step from pairs to triples. Write \(v_i\) for the chosen word above player \(i\)'s reading. Suppose we have joined each pair by an edge \(\sigma_{ij}\) with the prescribed endpoints. For players \(1,2,3\) the task is to find a single object \(\sigma_{123}\) that restricts to all three edges. We call such an object a filling. The picture records the indexing sets of these data. All restrictions and fillings below are algebraic.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line join=round]
+\foreach \x in {0,8}{
+\begin{scope}[xshift=\x cm]
+\coordinate (a) at (-2,0);
+\coordinate (b) at (2,0);
+\coordinate (c) at (0,2.7);
+\filldraw[fill=pale,draw=teal,thick] (a)--(b)--(c)--cycle;
+\ifnum\x=8
+\coordinate (d) at (0,1.02);
+\draw[teal,thick] (a)--(d)--(b) (c)--(d);
+\fill[ink] (d) circle (2pt) node[right=3pt] {\(4\)};
+\node[quiet] at (-.64,1.30) {\(134\)};
+\node[quiet] at (.64,1.30) {\(234\)};
+\node[quiet] at (0,.4) {\(124\)};
+\draw[warm,very thick] (a)--(b);
+\node[below=12pt,ink] at (0,0) {\sffamily Four players};
+\else
+\node[teal] at (0,.88) {\(\sigma_{123}\)};
+\node[above left] at (-1,1.35) {\(\sigma_{13}\)};
+\node[above right] at (1,1.35) {\(\sigma_{23}\)};
+\node[below] at (0,0) {\(\sigma_{12}\)};
+\node[below=15pt,ink] at (0,0) {\sffamily Three players};
+\fi
+\fill[ink] (a) circle (2pt) node[left] {\(1\)};
+\fill[ink] (b) circle (2pt) node[right] {\(2\)};
+\fill[ink] (c) circle (2pt) node[above] {\(3\)};
+\end{scope}}
+\end{tikzpicture}
+
+\begin{minipage}{.93\linewidth}\small
+\textbf{Figure 1.} The right drawing projects the boundary of a tetrahedron. Face \(123\) lies behind the three visible faces. The highlighted edge \(12\) belongs to both \(123\) and \(124\).
+\end{minipage}
+\end{center}
+
+Suppose that, to fill \(123\), we multiply the value on edge \(12\) on the left by a correction \(c\) equal to one at both endpoints. All three vertices remain fixed. Yet if \(124\) still uses the old edge, the two restrictions now read \(c\sigma_{12}\) and \(\sigma_{12}\). They agree only if \(c=1\). This is already a problem before we ask for a filling of the tetrahedron. In Section~\ref{run} we therefore change the lower faces together, arranging extensions on the other triangles that the change could affect. Only after these common boundaries are settled do we choose the triangle fillings independently.
+
+\subsection{The diagram of arrays}
+Adjoin a basepoint to \(E\) and to the alphabets and interpret it as the identity. Write \(D_0\) for the reduced free group on this pointed set of rows, and \(R_i=\ker p_i\). For a nonempty player set \(T\) and a nonempty finite index set \(X\), consider arrays
+\[
+       a:X^T\longrightarrow E\cup\{*\}
+       \quad\text{such that }p_i(a)\text{ is independent of axis }i
+       \quad(i\in T).
+\]
+Let \(G_T(X)\) be the free group on these arrays with the constant basepoint array set equal to one. Every map \(Y\to X\) induces pullback by applying it on all axes. Enlarging \(T\) gives inclusions by ignoring new axes. These two operations commute. Taking \(X=[n]=\{0,\ldots,n\}\) gives a simplicial group. Its vertex group is \(D_0\).
+
+For \(M\supseteq T\) identify rows that have the same reading at any one player in \(M\), taking the equivalence relation generated by these identifications. Let \(W_M=D_0/\prod_{i\in M}R_i\), the reduced free group on the classes. All entries of an array belong to one class by changing one axis at a time. Define
+\[
+  A_T^M=\ker(G_T\to W_M),\qquad K_T=A_T^T .
+\]
+The targets are constant. Choose a representative \(c_y\) per class of \(M\), using the basepoint in its class. Their constant arrays give compatible sections under \(M\). With \({}^b x=bxb^{-1}\), a free basis of \(A_T^M\) is
+\begin{equation}\label{basis}
+ {}^w x_a,\quad x_a=a c_{\bar a}^{-1}\ne1,\qquad w\in W_M .
+\end{equation}
+Indeed, replace nonrepresentatives by their differences with the representatives. The resulting free product is the semidirect product of the free group on the displayed pairs by \(W_M\) acting by left translation. The two identifications are inverse on generators. Pullbacks send these basis elements to basis elements or one. The same holds for inclusions under a fixed \(M\).
+
+Two rows with the same reading at \(i\in T\) are joined by an edge depending only on axis \(i\). Edges \(u:a\to b\) and \(v:b\to c\) compose as \(u(s_0 b)^{-1}v\). Thus every basis vertex of \(K_T\) is joined to one by moving to its representative, keeping \(w\) fixed. This is the connectivity needed in Appendix~\ref{fill}. For \(T\ne M\) we make no such assumption about \(A_T^M\). Moreover two words in \(\Delta_bD_0\) with the same image in \(W_T\) can be joined in \(\Delta_bG_T\). Substitute chosen paths to representatives for their letters and compose at the common endpoint. Substitution preserves depth by functoriality.
+
+\subsection{What a compatible family buys}
+Take \(w\) as in Theorem~\ref{lift} at depth \(N\) yet to be set. Choose a word \(v_i\in\Delta_N D_0\) with \(p_i(v_i)=p_i(w)\) by a section on used letters. For any pair \(i,j\) these words have the same image in \(W_{\{i,j\}}\). Join them by a deep edge. We want a family
+\[
+   \sigma_T\in G_T(T),\qquad
+   \sigma_T|_U=\sigma_U\quad(\varnothing\ne U\subseteq T),
+   \qquad \sigma_{\{i\}}=v_i
+\]
+with depth at least \(h\) everywhere. Here and below the smaller group is included by ignoring extra axes.
+
+Once the family exists, evaluate \(\sigma_{I_0}\) at the array position \(j\mapsto\tau(j)\) for a single cycle \(\tau\) on the players. This gives \(v\in\Delta_hD_0\). To read player \(i\), change the entry of axis \(i\) to \(i\), preserving that reading. The index \(\tau(i)\) is now unused. Restrict to the face omitting it. Compatibility makes the corresponding axis irrelevant, so \(\tau^2(i)\) can be dropped next. Continue to vertex \(i\). The evaluation has reading \(p_i(v_i)\). These are identities of homomorphisms, valid after any cancellations. For \(k=1\) use the chosen vertex directly.
+
+\subsubsection{Reading the triangle}
+For \(k=3\) take the cycle \(1\mapsto2\mapsto3\mapsto1\). Write \(E_{abc}\) for evaluation of the word \(\sigma_{123}\) at position \((a,b,c)\), in axis order. The output is \(E_{231}\). To check player \(1\), follow the first line below. The other lines use the same output word.
+\[
+\begin{array}{cclcl}
+  1 &\quad& p_1(E_{231})=p_1(E_{131}) && E_{131}=E_{111}=v_1,\\
+  2 && p_2(E_{231})=p_2(E_{221}) && E_{221}=E_{222}=v_2,\\
+  3 && p_3(E_{231})=p_3(E_{233}) && E_{233}=E_{333}=v_3.
+\end{array}
+\]
+In the first line only the first reading is guaranteed to survive the initial change of index. Now \(131\) uses only values \(1,3\), so the restriction to face \(13\) applies. On this face the second axis is ignored. We can replace its value \(3\) by \(1\) without changing the row word at all. The remaining position is the first vertex. Thus the first equality uses independence of a question along an axis, while the second uses equality of the restricted words. This distinction is why we insisted on literal face agreement.
+
+A compatible family exists immediately without the depth condition. Put \(B=\{0,1\}\). Choose an edge from \(w\) to \(v_i\) in \(G_{\{i\}}(B)\) and left multiply by the constant \(w^{-1}\), giving \(e_i:1\to w^{-1}v_i\). Then
+\[
+ \alpha_T=w\prod_{i\in T}^{\nearrow}\mathbf1_{\{i\}}^*e_i
+\]
+has the prescribed vertices. A factor becomes one on every face omitting its index. We shall use \(\alpha\) only to manufacture corrections. Filling boundaries independently would give no control over already shared faces.
+
+\section{A correction in several kernels}\label{local}
+A boundary can be deep as a word of arrays while still being shallow when written in generators of its kernel. The filling theorem asks for the latter depth. To see the distinction in degree two, take a normal subgroup \(A\) of a group \(L\). For \(x\in A\) and \(b\in L\), the bracket \([b,x]\) belongs to \(A\cap[L,L]\). Its class in \(A_{\ab}\) is the difference between the conjugate of \(x\) and \(x\) itself, which can be nonzero. We must control these differences before we can use depth inside \(A\).
+
+The correction below targets one block of players \(M\). Each outside player gives a further quotient, hence a kernel in which previous work must be protected. We label occurrences by these players to keep track of which kernel receives a depth gain. For the full set of players only the ambient depth needs protection.
+
+Fix a nonempty block \(M\subseteq I_0\) and write \(W=W_M\). The colours are the players \(j\in J=I_0\setminus M\) and \(N_j=\ker(W\to W_{M\cup\{j\}})\), the image of \(R_j\). For the full block take a single auxiliary colour with \(R_*=D_0,\ N_*=W,\ A_T^{M\cup\{*\}}=G_T\). Write \(I_j=\ker(\Z[W]\to\Z[W/N_j])\).
+
+\subsection{An integral decomposition}
+For every quota \(q\ge1\) put \(H_0=q|J|\). There are additive operators \(\Theta_L\), \(L\subseteq J\), on \(\Z[W]\) such that
+\begin{equation}\label{theta}
+ \sum_L\Theta_L=\id,\qquad
+ \Theta_L(I_j^{H_0})=0\quad(j\notin L).
+\end{equation}
+Each \(\Theta_L(w)\) is an integral sum of products of group elements and differences \(u-1\), with at least \(q\) separately marked occurrences per \(j\in L\), each marked \(u\) belonging to \(N_j\). A mark has only one colour.
+
+Indeed, for the set \(U\) of colours still needed put \(N=\prod_{j\in U} N_j\). It has a free basis of elements each carrying a colour. On the pointed alphabet of \(W\) join letters identified by one of these colours and take a spanning forest with coloured edges. Choose roots including the basepoint. Roots and child-parent differences form a basis omitting the basepoint, by triangular substitution. The kernel to the roots is free on conjugates of differences by root words, as in \eqref{basis}. Normality preserves their indicated membership. This forest step uses the letter-or-identity hypothesis.
+
+The kernel on group rings is a free left \(\Z[W]\)-module with basis \(u-1\) for this free basis of \(N\). This follows from the edge boundary of the free Cayley tree of \(N\), then the decomposition by cosets. Fix an additive section of the quotient for each quota state. Write uniquely
+\[
+       z=s_U(\bar z)+\sum_u z_u(u-1).
+\]
+Stop on the section term. Recurse on \(z_u\), crediting the colour of \(u\) and removing it when its quota is met. Stop if no colour remains. Collect terms by the set \(L\) of completed quotas. All operations on coefficients are additive. If \(j\) remains and \(z\in I_j^b\), \(b>0\), the section vanishes and all \(z_u\in I_j^{b-1}\). Indeed \(I_j^b\) lies in \(I_j^{b-1}\) times the current kernel, and the coordinates are unique. Since the recursion takes at most \(H_0\) steps this proves \eqref{theta} on integral combinations.
+
+\subsection{A depth estimate}
+Let \(F=A\rtimes V\) with \(A\) free and \(V\) permuting its basis. If an endomorphism \(B'\) of \(A\) kills \(I(V)^{H_0}A_{\ab}\) on abelianization, then
+\begin{equation}\label{depth}
+ g\in\Delta_\ell A\cap\Delta_{\ell H_0+1} F
+       \quad\Longrightarrow\quad B'(g)\in\Delta_{\ell+1}A .
+\end{equation}
+Act on the tensor algebra on \(A_{\ab}\) through length \(\ell\), by left Magnus multiplication for \(A\) and diagonal permutation for \(V\). In length \(p\) give tensors with factors in \(I(V)^{b_i}A_{\ab}\) filtration weight at least \(p+\sum b_i\), taking sums to define each filtration step. Scalars have weight zero. Each \(f-1\) raises weight by one or more. For \(A\) this follows by positive length and for \(V\) by telescoping the diagonal action one factor at a time. Thus \((g-1)1\) can have only length \(\ell\), of weight at least \(\ell H_0+1\). Each contributing tensor has a factor with \(b_i\ge H_0\). On the leading coefficient substitution acts by \((B'_{\ab})^{\otimes\ell}\), proving \eqref{depth}. Equivariance of \(B'\) is unnecessary.
+
+\subsection{Turning the decomposition into words}
+For two colours the last operation can be visualized on a square. If its four values are \(b_\varnothing,b_1,b_2,b_{12}\), differencing first in direction \(1\) and then in direction \(2\) gives
+\[
+           (b_{12}b_2^{-1})(b_1b_\varnothing^{-1})^{-1}.
+\]
+It becomes one if either pair of parallel differences is trivial. On abelianization this is the usual alternating sum. The square explains how to use additive information while retaining exact cancellation when one colour disappears. We fix the order before doing any group operations.
+
+Fix the expressions for each \(\Theta_L(w)\) independently of the array and of the indexing set. Act on \(x_a\) from right to left. A group element conjugates by its representative, and a difference \(u-1\) acts by \([b,-]\) for a lift \(b\) of \(u\), using \([b,z]=bzb^{-1}z^{-1}\). Choose \(b\in R_j\) at occurrences marked \(j\). Integer sums become ordered products of integer powers. Denote the resulting word by \(P_{L,w}(x_a)\). For \(Z\subseteq J\) define a homomorphism on \(A_T^M\) by the free prescription
+\[
+         B_Z({}^w x_a)=\prod_{L\subseteq Z}P_{L,w}(x_a)
+\]
+in a fixed order. The prescription respects erasure, reindexing and inclusions under \(M\). On abelianization it applies \(\sum_{L\subseteq Z}\Theta_L\) to the index \(w\) at each nonrepresentative letter.
+
+For a fixed \(g\), successively difference the cube \(Z\mapsto B_Z(g)\) in a fixed order of directions, each time taking the value with the direction times the inverse of the value without it. Write \(C(g)\) for the result. A cube independent of a direction gives one. Three facts drive the construction.
+\begin{enumerate}
+\item In a larger array group we may vary the marked lifts as simultaneous parameters. Always \(C(g)\in\Delta_{q+1}\) of that group, since each nonempty \(L\) contributes at least \(q\) nested brackets on a letter. Modulo that depth the cube is constant. Setting every parameter of one colour to one gives exactly one. These identities persist on pullback, using the same parameters for the same occurrences in the basis formulas.
+\item At the original parameters, if \(T\subseteq P\) and \(P\not\subseteq M\), then
+\begin{equation}\label{preserve}
+                       C(A_T^M)\subseteq\Delta_q A_T^P .
+\end{equation}
+Take \(j\in P\setminus M\). In a term marked by \(j\), the first such bracket from the inside enters the kernel \(A_T^P\), since \(R_j\) lies in it. The next \(q-1\) raise its intrinsic depth. All other operations preserve that depth by normality. The cube is independent of \(j\) modulo this subgroup.
+\item Write \(A=A_T^M,\ A_j=A_T^{M\cup\{j\}}\). Then
+\begin{equation}\label{advance}
+  g\in\Delta_\ell A\cap\bigcap_{j\in J}\Delta_{\ell H_0+1}A_j
+    \quad\Longrightarrow\quad C(g^{-1})g\in\Delta_{\ell+1}A .
+\end{equation}
+Indeed \(A_j=A\rtimes N_j\) by the representatives. For \(Z\ne J\) choose \(j\notin Z\). By \eqref{theta}, \(B_Z\) kills \(I(N_j)^{H_0}A_{\ab}\) on abelianization, so \eqref{depth} applies. Only \(B_J\) survives to degree \(\ell\), with positive sign. Its linear part is the identity and hence so is its action on the leading coefficient. This proves \eqref{advance}.
+\end{enumerate}
+Neither multiplicativity of \(C\) nor its commutation with inversion is used.
+
+\section{Making corrections agree on shared faces}\label{run}
+The passage from Section~\ref{local} to a common family involves two separate checks. First, a correction defined on faces inside \(M\) has to fit the faces crossing its boundary. Second, the depth gains for different blocks have to hold for the same representative. The extension over boxes addresses the first issue. The passages below address the second. In this section \(r\) counts vertices of a face, independently of the answer modulus used in the game.
+
+A boundary of a player set \(S\) will mean coherent data on all nonempty proper subsets. All restrictions in this section are literal restrictions. In particular, changing a face up to a homotopy without coordinating its neighbours would not suffice.
+
+\begin{lem}[Extension over boxes]\label{box}
+Let \(L\) be a contravariant group functor on finite nonempty sets. On \(X\times B\) prescribe a bottom \(X\times\{0\}\) and values on any finite collection of \(T\times B\) with \(\varnothing\ne T\subseteq X\), agreeing on nonempty intersections. They admit a simultaneous extension.
+\end{lem}
+\begin{proof}
+Pull back the bottom by projection. Add one box at a time. On the new box let \(r\) be the desired value times the inverse of the current restriction. It is one on the bottom and earlier intersections. Let \(p_A\) on \(T\times B\) keep time on \(A\subseteq T\) and reset it to zero elsewhere. Starting at \(A=\varnothing\), add \(j\in T\setminus A\) by multiplying on the left by the pullback of
+\((p_{A\cup\{j\}}^*r)(p_A^*r)^{-1}\)
+under the retraction sending all outside points to \((j,0)\). This factor is one on the bottom. On an earlier box missing \(j\) the two maps agree, and on one containing \(j\) both images lie in the intersection. At \(A=T\) the product has corrected the restriction.
+\end{proof}
+A passage between boundary values is a compatible family over the faces times \(B\) with these endpoints. The lemma transports a filling in either direction by swapping times. An extension equal to one at a vertex \(i\) gives a passage from one to its boundary by sending \((a,0)\) to \(i\) and \((a,1)\) to \(a\). These operations work inside each functorial depth subgroup.
+
+\subsection{Extending one correction}
+Suppose \(\sigma\) has been constructed through sets of size \(r-1\), now using \(3\le r\le k\) for the stage size. Set \(\delta_U=\alpha_U\sigma_U^{-1}\). It lies in \(K_U\), since it is one at every vertex and the quotient is constant. For a block \(|M|\ge r\) prescribe
+\(\beta_U=C(\delta_U)\) on \(U\subseteq M\), \(|U|<r\).
+We require a compatible \(\beta_U\in\Delta_{q+1}G_U(U)\) on all sets of size \(<r\) and also on those of size \(r\) outside \(M\), meaning \(U\not\subseteq M\). This last requirement protects the other boundaries. For the full block there is nothing to extend.
+
+In Figure~1 take \(M=\{1,2,3\}\) at the triangle stage. The only outside colour is \(4\). On the highlighted edge we know the correction, and moving the marked lifts of colour \(4\) to one turns that correction off. This gives a prescribed side of a box over \(124\). The top is one and the sides over \(14\) and \(24\) must be built consistently with the vertices. We leave the bottom over \(124\) free. Reading that bottom after extension gives a correction that already fills on \(124\). This explains why we ask for data on some sets of size \(r\) while we are still changing their boundaries.
+
+For a proper block choose in \(G_{\{j\}}(B)\) an edge to one from each marked lift in \(R_j\). For every required \(U\) and \(U\cap J\subseteq V\subseteq J\), construct
+\[
+ b_{U,V}\in\Delta_{q+1}G_{(U\cap M)\cup V}(U\times B^V).
+\]
+Require restriction to \(b_{U',V}\) for nonempty \(U'\subset U\), value one at every \(t_j=1\), and restriction to \(b_{U,V\setminus\{j\}}\) at \(t_j=0\) whenever \(j\in V\setminus U\). Under \(M\) use the formula for \(C\) with the marked parameters of colours in \(V\) following their edges and the others fixed. On sets disjoint from \(M\) use one. The two constructions satisfy the restrictions, including the vertex condition.
+
+For mixed sets induct on \(|U|+|V|\). Prescribed faces agree because restriction and deletion of a coordinate commute, and \(j\notin U\) implies \(j\notin U'\). Two zero deletions commute and all upper faces are one. Choose \(j\in U\cap J\). Its whole lower face is unprescribed. With \(X=U\times B^{V\setminus\{j\}}\), the prescriptions are exactly a top and boxes as in Lemma~\ref{box}. This completes the induction. Take \(\beta_U=b_{U,U\cap J}|_{t=0}\). After restricting to \(U'\), delete the extra time coordinates at zero. This proves strict compatibility. At vertices the correction is one.
+
+\subsection{One representative for all previous blocks}
+For each \(r\)-set \(S\) choose \(i=\min S\) and put \(s_S=\sigma_{\partial S}v_i^{-1}\). At depth \(b\) maintain a representative \(g_S\) and a passage
+\[
+           s_S\simeq g_S\quad\text{in }K_S\cap\Delta_bG_S
+\]
+fixed at one over \(i\). Initially take \(g_S=s_S\). Indeed all the vertices have the same image in \(W_S\). Alongside depth \(b\) of the skeleton, maintain
+\begin{equation}\label{invariant}
+        g_S\in\bigcap_{\substack{P\text{ already processed}\\ S\subseteq P}}
+                    \Delta_b A_S^P
+        \qquad\text{on each proper nonempty face.}
+\end{equation}
+Separate choices of representative for the different \(P\)'s would not give the intersection in \eqref{advance}.
+
+Here the order of the quantifiers matters. For a fixed \(S\) we choose a passage once, then test its endpoint against \emph{every} processed block containing \(S\). In particular, if the next step requires membership in two deeper kernels, both tests apply to the very element to which we will apply the correction. The passage itself only needs the stated ambient depth and kernel condition.
+
+Update \(\sigma\) to \(\beta\sigma\). If \(S\not\subseteq M\), the correction already extends on \(S\), based at one, so contracting it keeps \(g_S\) unchanged at depth \(\min(b,q+1)\). If \(S\subseteq M\), let \(P_0\) be the maintained passage and \(A_0\) the contraction of \(\alpha_{\partial S}v_i^{-1}\) to one in \(K_S\). The passage
+\[
+          C(A_0P_0^{-1})P_0
+\]
+starts at the updated centered boundary and ends at \(C(g_S^{-1})g_S\). The input to \(C\) lies in \(K_S\subseteq A_S^M\), and the output has ambient depth \(q+1\) even though \(A_0\) need not be deep. Its projection to \(W_S\) is constant across the boundary boxes, since all pairs of vertices are proper faces for \(r\ge3\), and is one at the anchor. Hence the new passage is in \(K_S\) at depth \(\min(b,q+1)\). The order of the factors in this formula is essential.
+
+\subsection{Computing the loss}\label{loss}
+Appendix~\ref{fill} gives an explicit \(q_d(h)\) such that boundaries of dimension \(d\) in \(\Delta_{q_d(h)}K_S\) fill in \(\Delta_h K_S\). At stage \(r\) consider all subsets \(M\) of size at least \(r\) in decreasing order of cardinality, breaking ties arbitrarily. For output depth \(b\) of one block, set
+\[
+ b_b=b,\qquad b_\ell=1+\ell |J|b_{\ell+1}\quad(\ell=b-1,\ldots,1).
+\]
+The required input is \(b_1\). Execute in increasing order \(\ell=1,\ldots,b-1\), with \(q=b_{\ell+1}\). For \(S\subseteq M\), start at level one in \(A_S^M\). Every \(M\cup\{j\}\) is already processed at depth \(b_\ell\), or the auxiliary colour refers to \(G_S\) itself. Equation~\eqref{advance} raises the level in \(A_S^M\) from \(\ell\) to \(\ell+1\). Each earlier \(P\supseteq S\) is not contained in \(M\), so \eqref{preserve} keeps \eqref{invariant} at depth \(q\). Other representatives do not move. This proves the block step.
+
+As a numerical check, ask for output depth \(2\) on the triangle with three players. Its boundary is one-dimensional, so the filling step asks for \(q_1(2)=3\) in the kernel. There is only the full block, with one auxiliary colour. Reading the recurrence backwards gives \(b_3=3,\ b_2=7,\ b_1=8\). In the forward direction the first correction raises the intrinsic level from one to two while retaining a budget of seven. The second raises it to three with a budget of three. The filling can now spend the last unit of depth. This accounts for the bound from this construction alone.
+
+Start the backwards calculation at \(q_{r-2}(h)\) and compose these block costs in reverse order. Call the result \(P_r(h)\). At the end of the forward stage \(S\) itself has been processed. Thus \(g_S\) fills in \(\Delta_hK_S\). Transport along its passage by Lemma~\ref{box} and multiply on the right by \(v_i\). The new face has exactly the prescribed boundary, and different \(S\)'s can now be filled independently.
+
+Finally set \(h_k=h\), \(h_{r-1}=P_r(h_r)\) for \(r=k,\ldots,3\), and \(N(k,h)=h_2\) for \(k\ge2\). Use \(N=h\) for smaller \(k\). The initial deep edges, the forward stages and the cyclic evaluation in Section~\ref{tables} prove Theorem~\ref{lift}. These are bounded iterations of primitive recursive operations. The price is substantial. The recurrence already gives \(N(3,2)=8\) where the abelian test is known to suffice.
+
+\subsection{A boundary of the theorem}
+If arbitrary words replace letters there need be no sufficient depth, even for one fixed subgroup of a product of two free groups. Let \(F=\F(x,y,s)\). In \(F^2\) take the three diagonal generators and \((a,1)\) for
+\[
+        a=[x,y],\quad sxs^{-1}y^{-1},\quad sys^{-1}(xy)^{-1}.
+\]
+Their group is the fibre product over the quotient by these relators, since diagonal conjugation supplies the normal closure. Put \(u_0=x,\ u_{n+1}=[s,u_n]\). The quotient makes the subgroup generated by \(x,y\) abelian and stable under conjugation by \(s\). Thus \(([u_{3m},y],1)\) belongs to this fibre product and has ambient depth at least \(3m+2\).
+
+Let \(x,y\) act on the quaternion group by left multiplication by \(\mathrm i,\mathrm j\) and let \(s\) cyclically permute \(\mathrm i,\mathrm j,\mathrm k\) as an automorphism. The paired actions differ by at most the central sign, giving a binary character on the fibre product. The successive multipliers of the \(u_n\) are \(\mathrm i,\mathrm k,\mathrm j\), periodically. Each displayed witness has nonzero character, hence lies outside the intrinsic commutator subgroup. This explains why the assertion does not extend to unrestricted subgroup membership as in Mikhailova's construction \cite{Mih}.
+
+\section{Cayley games and quadratic coefficients}\label{cay}
+For a finite group \(G\), use one player per \(\alpha\in G\). In row \(E_g\) everyone receives \(g\), and in row \(O_g\) player \(\alpha\) receives \(g\alpha\). Only \(O_1\) has target one. Rows are labelled even when their question tuples coincide. Put \(u(E_g)=1,\ u(O_g)=-1\).
+
+\begin{thm}\label{cayth}
+A refutation with unrestricted repetitions exists exactly when a Sylow \(2\)-subgroup of \(G\) is cyclic, including the trivial subgroup. Equivalently a signed relation of odd score exists in class two. The lattice \(\Oe_2\) is \(\Z u\) in the cyclic Sylow case and \(2\Z u\) otherwise. The game has a perfect finite tensor strategy exactly in the latter case.
+\end{thm}
+\begin{proof}
+The linear margins pair \(E_i\) with \(O_g\) for \(\alpha=g^{-1}i\), hence all counts are \(vu\) with \(v\in\Z\). Suppose a class-two relation has odd score, so \(v\) is odd. For distinct rows \(A,B\) let \(U(A,B)\) be the sum of products of signs at positions in that order. Then \(U(A,B)+U(B,A)=\nu_A\nu_B\). Write \(R_{ij}=U(E_i,E_j)\), \(S_{gh}=U(O_g,O_h)\), \(P_{ig}=U(E_i,O_g)\). For \(b\ne1\) the off-diagonal coefficient of \(X_iX_{bi}\) at \(\alpha=g^{-1}i\) gives
+\[
+        0=R_{i,bi}+P_{i,bg}-v^2-P_{bi,g}+S_{g,bg}.
+\]
+Inverse-letter quadratic corrections are diagonal. Put \(n=|G|\), \(a_i=n^{-1}\sum_gP_{ig}\) and \(s_b=n^{-1}\sum_g S_{g,bg}\). Averaging in \(g\) gives
+\(a_{bi}-a_i\equiv s_b\bmod\Z\).
+Thus \(s_1=0\) completes \(s\) to a homomorphism to \(\Q/\Z\). If \(b\) has order two, pairing \(g\) with \(bg\) gives \(s_b=v^2/2\bmod\Z\). The kernel therefore contains no involution. Every \(2\)-subgroup embeds in a finite cyclic subgroup of \(\Q/\Z\).
+
+This argument still works with the base question \(1\) omitted from the pair equations as in \cite{Tang}. Indeed only \(i,bi\ne1\) are needed for the increment. For \(a,b\) choose \(i\) outside \(\{1,b^{-1},(ab)^{-1}\}\) and add the increments from \(i\) through \(bi\) to \(abi\). This proves additivity when \(n\ge4\), and the smaller groups are cyclic. The comparison concerns existence of an obstruction. It does not assert realization of every array of pair counts.
+
+Conversely, let \(P=\langle a\rangle\) be a cyclic Sylow \(2\)-subgroup of order \(d\). There is a quotient \(\pi:G\to\Z/d\) with odd kernel \(K\). For \(d>1\) choose representatives \(t_C\) for \(P\backslash G\). Write \(t_Cg=p(C,g)t_{Cg}\). The transfer \(\prod_C p(C,g)\) is a homomorphism by the product law and commutativity of \(P\). On an orbit of \(a\) of length \(l\) the contribution is \(t_Ca^l t_C^{-1}\). Nontrivial orbits contribute even powers of \(a\), fixed points odd powers. There are an odd number of fixed points, so the transfer is onto. For \(d=1\) use the trivial quotient.
+
+At every class \(s\ge1\) construct a word \(W_s\) in the letters of \(K\) invariant modulo \(\gamma_{s+1}\) under their right translations. Start with each letter once, then multiply all translates of \(W_j\) in a fixed order to make \(W_{j+1}\). In class \(j+1\) those translates coincide modulo the central last layer, hence commute. Translation permutes the factors. Each letter has count \(|K|^{s-1}\), which is odd.
+
+Replace the letters \(h\) by \(hr_i\), with \(\pi(r_i)=i\), giving blocks \(U_i\) independent of the representatives in class \(s\). Right translation by \(\alpha\) carries \(U_i\) to \(U_{i+\pi(\alpha)}\). Consequently
+\[
+      \prod_{i=0}^{d-1} U_i(E)U_{-i}(O)^{-1}
+       \quad\text{reads as}\quad
+      \prod_{i=0}^{d-1} U_i U_{\pi(\alpha)-i}^{-1}=1
+\]
+in class \(s\). Indeed, for \(b=\pi(\alpha)\in\{0,\ldots,d-1\}\), split the indices into \([0,b]\) and \([b+1,d-1]\). Each sequence of paired factors cancels against its reverse. Use just \(s=N(n,2)-1\). Theorem~\ref{lift} gives an exact relation with the same odd score, hence a refutation.
+
+Finally, take a word of counts \(u\) by multiplying each \(E\) once followed by the inverse of the product of all \(O\)'s. Every reading has zero linear term. Append the reversed word with signs retained. In each reading the reversal is the inverse after inverting every generator. Inversion of the generators acts identically on the quadratic layer, so the result vanishes through degree two. Thus \(2u\in\Oe_2\). The odd relation when present and the necessity argument give the stated lattice. The quantum conclusion follows from Theorem~\ref{main}.
+\end{proof}
+
+\textbf{Remark (Hall--Paige).} For a group \(G\) of even order, Theorem~\ref{cayth} and the Hall--Paige theorem~\cite{HP,Bray} give the same criterion for a perfect quantum strategy in the Cayley game and for a complete mapping of \(G\). In both cases a Sylow \(2\)-subgroup must be noncyclic, and this condition suffices. For groups of odd order, complete mappings always exist, whereas the Cayley game admits a refutation.
+
+In particular the Klein four group and the quaternion group of order eight give perfect games. The group \(S_3\) has a refutation since its Sylow \(2\)-subgroups have order two. For Klein, the linear vector \(u\) has odd score, whereas the class-two lattice has only even scores. This is the simplest warning against rationalizing the lattice. The classification determines parity for exact relations without asserting \(\Oe=\Oe_2\) for every Cayley table.
+
+\clearpage
+
+\section{Context and verification}\label{context}
+Bene Watts, Harrow, Kanwar and Natarajan \cite{refute} gave the word criterion and a polynomial algorithm under symmetry. Bene Watts, Helton and Klep \cite{BHK} developed group criteria including cyclic games. Those characterizations motivate the question of termination on positive instances. For four players the sharper class-two result of \cite{four} avoids the depths here. For subgroups projecting onto pairs, iterated commutators can be supported in individual factors \cite{BHMS}. In our setting two coinciding readings may instead have diagonal image of infinite index. This is why the proof keeps track of different quotients \(W_M\) simultaneously.
+
+Tang et al. \cite{Tang} prove lifting with at most three active questions per player and examine the Klein obstruction. Their Section~5 asks four questions. Theorem~\ref{cayth} answers the one about unrestricted Cayley refutations and degree two. The finite strategy for Klein was already obtained by He \cite{He}, Theorem~3. For a fixed support the relation lattice and the linear margin lattice are both computable, so strict inclusion can be tested by integer lattice membership. This gives no structural list of supports. He's Theorem~2 addresses minimality and uniqueness at the minimum. We do not obtain the uniform near-perfect estimate in their third question, treated by He's Theorem~1.
+
+\subsection{Formal scope and availability}
+The accompanying Lean 4.35.0 development includes the integral comparison of dimension and lower central subgroups of free groups, the finite-set correction construction and the homological filling argument. The key observable statement is \name{XG.Ref.answer}. The theorems \name{XG.complete} and \name{XG.Cyclic.main} include the positive-measurement formulations. The independent computation statements in \name{BareFixed.lean} and \name{CycBinary.lean} concern the finite program and the tariff of Section~\ref{cost}. The source package \emph{Deciding perfect multiplayer XOR games}, version 1.0.0, includes \name{PROOF-MAP.md}, the executable searches and the proof-term export. The verified program uses the Gram criterion. The separate layer-by-layer algorithm and the tape simulation in Section~\ref{decision} are mathematical arguments in this article.
+
+\subsection{Contribution and use of AI}
+This work was produced primarily with OpenAI Codex (GPT-6.3 Astra). Fouad Belhia, a data engineer exploring the use of AI in mathematical research, selected the problem, directed the investigation, requested adversarial checks and formal verification, and coordinated the preparation of the manuscript and accompanying materials.
+
+Codex and its delegated agents developed the mathematical arguments, searched for counterexamples and prior work, drafted and revised the manuscript, and produced the Lean 4 formalization, algorithms, tests and verification scripts. The formalization uses Mathlib and builds on the earlier four-player development.
+
+The formal proofs were checked locally with the Lean kernel, Con-Ron in verified mode and Nanoda. Refuto was used for supplementary adversarial testing. These checks do not constitute independent human peer review.
+
+\medskip
+{\small\textbf{Code and proofs.}\quad
+\url{https://github.com/Foubel/multiplayer-xor-decision/tree/v1.0.0}\par}
+
+\clearpage
+\appendix
+\section{Filling after a loss of depth}\label{fill}
+We give the group and chain argument used in Section~\ref{loss}. It uses simplicial identities throughout. The connectivity theorem of Curtis \cite{Curtis} concerns deep terms themselves. We need only a map from a deeper term to a shallower one to kill classes. No geometric realization or connectivity estimate from that theorem enters the argument.
+
+Let \(G\) be a connected simplicial group free in each degree with structure maps sending basis letters to letters or one, as for \(K_T\) in Section~\ref{tables}. Connected means every vertex can be joined to one by an edge. Each \(\Delta_hG\) is connected by substituting chosen edges for generators. It is degreewise free by Nielsen--Schreier. Define
+\[
+ a_n(h)=1+(n+1)(h-1),\qquad q_0(h)=h,\qquad
+ q_n(h)=a_n\big(q_0(q_1(\cdots q_{n-1}(h)\cdots))\big)\quad(n>0).
+\]
+\begin{thm}\label{fillthm}
+Every compatible boundary of an \((n+1)\)-simplex in \(\Delta_{q_n(h)}G\) has an exact filling in \(\Delta_hG\), for \(h\ge2\).
+\end{thm}
+The proof first shows that
+\begin{equation}\label{c1}
+ H_n((\Delta_{a_n(h)}G)_{\ab})\longrightarrow H_n((\Delta_hG)_{\ab})
+ \quad\text{is zero}\qquad(n\ge1)
+\end{equation}
+and then constructs a multiplicative cone. Abelianization here takes place inside each term.
+
+\subsection{What has to vanish}
+For a triangle, start with two prescribed edges and find a triangle having those edges. This is the horn problem. Its third edge and the requested third edge have matching endpoints. Multiplying one by the inverse of the other gives a loop based at one. To repair the triangle it suffices to realize the discrepancy, with the appropriate order of factors, as the third edge of a triangle whose other edges are trivial. Multiplication then leaves the first two edges unchanged.
+
+In higher dimensions the discrepancy is a simplex all of whose faces are one. We need to dispose of such cycles only when they come from a sufficiently deep subgroup. A shallow cycle that has no deep representative is irrelevant to the argument. In particular, a zero map between the relevant groups of classes is enough even if neither group vanishes.
+
+There are two changes of viewpoint in the proof. First we count edges of words in a quotient graph, where a long product of augmentation differences forces high powers of the augmentation ideal in the coefficients. The chain estimates below turn this into the zero map in~\eqref{c1}. Second we return to multiplication. An abelianized filling alone would leave an uncontrolled commutator error. The cone construction at the end of the appendix explains why the remaining obstruction actually factors through the homology in~\eqref{c1}.
+
+\subsection{Chain estimates}
+Use integral simplicial chains with differential \(\partial=\sum(-1)^i d_i\) in positive degrees. Say that a complex has threshold \(a\) if its homology is zero below \(a\). We recall the elementary facts used below. In a first-quadrant double complex, exact augmented rows compute the homology of the augmentation. If each column has threshold \(a\), so does the total complex. Indeed remove the component of a cycle of largest horizontal degree using a vertical primitive and continue. For the augmented assertion apply the analogous row calculation to the augmented complex. Each diagonal is finite. A simplicial homotopy indexed by monotone \(\lambda:[n]\to[1]\) gives the chain homotopy \(\sum_i(-1)^i H_{0^{i+1}1^{n+1-i}}s_i\) by telescoping the two faces at the repeated vertex.
+
+For degreewise free simplicial abelian groups the degreewise tensor product adds thresholds. To see this, for \(X\) of threshold at least one take \(P_n\subset X_{n+1}\) with last vertex zero, using operators that preserve the appended vertex. The map \(P_n\to X_n\) dropping it is onto. Duplicate the last vertex and add an edge from zero to its negative pulled back along \(0^{n+1}1\). Such an edge exists by \(H_0X=0\). The path object \(P\) contracts by sending the final segment selected by \(\lambda\) to the appended vertex. Thus \(U=\ker(P\to X)\) has threshold at least \(a-1\) if \(X\) has threshold \(a>0\). Tensor with \(Y\). The short exact sequence remains exact degreewise and \(P\otimes Y\) still contracts. Induction on the sum of thresholds, interchanging factors as needed, proves the assertion.
+
+\begin{lem}\label{abel}
+For a degreewise free simplicial abelian group \(X\) with \(H_0X=0\), both \(I(X)^m\) and \(\Sym^m X\) have threshold \(m\), \(m\ge1\).
+\end{lem}
+\begin{proof}
+First take the bar object of a free abelian group \(A\), in degree \(t\) given by \(A^t\) with faces dropping an end or adding adjacent entries. For \(A=\Z\) put \(R=\Z[g,g^{-1}],\ z=g-1,\ J=zR\). Normalized chains of the \(m\)-th augmentation power in degree \(t>0\) are
+\[
+    \sum_{k_i\ge1,\ \sum k_i\ge m}J^{k_1}\otimes\cdots\otimes J^{k_t}
+    \ \subset J^{\otimes t}.
+\]
+Indeed \(R=\Z\cdot1\oplus J\), and terms with a unit slot are degeneracies at the same filtration. The degenerate subcomplex is acyclic by filtering by the largest degeneracy index \(p\), with contraction \((-1)^p s_p\) on each successive quotient. Degree zero vanishes. The differential is the alternating sum of adjacent multiplications starting with a minus sign. Set \(c(f)=(f/z)(1)\), \(D(f)=f/z-c(f)\) on \(J\). Then
+\[
+              h(f\otimes v)=-z\otimes D(f)\otimes v
+\]
+preserves filtration. Since \(D(fa)=D(f)a+c(f)a\) for \(a\in J\), the two leading contributions to \(\partial h+h\partial\) are \(zD(f)\otimes a\otimes v\) and \(z\otimes c(f)a\otimes v\), whose sum is the input. All later terms cancel. In degree one the output is \(f-zc(f)=f\) for \(m>1\), as required.
+
+For \(A=\Z\oplus A'\) write \(X',Y'\) for the group rings of the two bar objects and \(F\) for the augmentation filtration. Filter the power by \(\sum_{i=p}^m F^i X'\otimes F^{m-i}Y'\). For \(p<m\) its layers are \(\operatorname{gr}^p X'\otimes F^{m-p}Y'\), and the last term is \(F^mX'\otimes Y'\). This follows by degreewise splitting, since Laurent monomials in \(g_i-1\) of degree less than the cutoff give an integral basis of the truncated ring. Consecutive powers give threshold \(p\) for \(\operatorname{gr}^p X'\). Tensoring and induction on rank prove the result for bar objects. Infinite rank reduces to the finitely many letters in a cycle by retraction.
+
+For general \(X\) take \(P\to X\) as above. Resolve it horizontally by tuples of \(t+1\) points of \(P_n\) above the same element of \(X_n\), identified by first point and successive differences with \(P_n\oplus U_n^t\). Apply \(I(-)^m\). A degreewise additive section permits prefixing the chosen lift, contracting each augmented row. Forgetting the first point projects to the bar object of \(U_n\). In each fixed \(t\) the kernel is vertically contractible by contracting \(P\) while keeping the differences fixed. The resulting total homology is therefore that of \(I(X)^m\), and the bar calculation supplies threshold \(m\). Finally \(I^m/I^{m+1}\simeq\Sym^m X\) by the same Laurent monomials. The long exact sequence finishes the proof.
+\end{proof}
+
+\subsection{Central layers over the integers}
+Write \(Q_c=G/\Delta_{c+1}G\). We prove simultaneously by induction on \(c\) that the groups \(\Z[Q_c]/I(Q_c)^m\) are degreewise free abelian and
+\begin{equation}\label{van}
+                   H_i I(Q_c)^m=0\quad\text{if }m>ci .
+\end{equation}
+The case \(c=0\) is immediate. Write \(Q=Q_c,\ P=Q_{c-1}\), \(L=\Delta_cG/\Delta_{c+1}G\), central in \(Q\). In
+\(U=\Z[Q]/I(Q)^{c+1}=\Z[G]/I(G)^{c+1}\),
+the map \(j(l)=l-1\) embeds \(L\) additively in the top power, annihilated by augmentation on both sides. The equality of rings follows from the definition of \(\Delta\). Therefore \(L\) is degreewise free abelian as a subgroup of a free abelian group. Connectivity gives \(H_0L=0\).
+
+Put \(K=I(L)\Z[Q],\ I=I(Q),\ A=\lceil m/c\rceil\). Then \(K^A\subseteq I^m\). For \(0\le a<A\), \(r=m-ca\), multiplication gives natural isomorphisms
+\begin{align*}
+ \Sym^a L\otimes\Z[P]&\longrightarrow K^a/K^{a+1},\\
+ \Sym^a L\otimes(\Z[P]/I(P)^r)&\longrightarrow
+              (K^a+I^m)/(K^{a+1}+I^m).
+\end{align*}
+Send \(l_1\cdots l_a\otimes\bar q\) to \(\prod(l_i-1)q\). Centrality gives well-defined surjections, since \(ca+r=m\). For injectivity, take \(V=\Z[P]\) or its indicated truncation. Apply the diagonal map
+\[
+     \Z[Q]\to U^{\otimes a}\otimes V,\qquad q\mapsto q^{\otimes a}\otimes\bar q.
+\]
+In the truncated case \(I^m\) dies by the total degree budget \(ac+r-1\). Every \(l-1\) must occupy a nonempty collection of the first \(a\) slots by \(j(l)\), and a repeated slot gives zero. Thus \(K^{a+1}\) dies and our product maps to
+\(\sum_\sigma j(l_{\sigma(1)})\otimes\cdots\otimes j(l_{\sigma(a)})\otimes\bar q\).
+Symmetrizing without division is injective over \(\Z\) on a free basis. Distinct monomials have disjoint support and nonzero multiplicities. Tensoring the injections preserves them by freeness, including that of \(V\) by induction. This is the point where a rational computation could have missed torsion.
+
+The resulting finite filtration of \(\Z[Q]/I^m\) has free layers, proving freeness. Comparing the two isomorphisms gives
+\[
+       (K^a\cap I^m)/(K^{a+1}\cap I^m)
+          \simeq \Sym^a L\otimes I(P)^{m-ca}.
+\]
+If \(m>ci\) and \(a\le i\), then \(m-ca>(c-1)(i-a)\). If \(a>i\), the first factor alone suffices. Thus all these layers have zero \(H_i\) by Lemma~\ref{abel} and the tensor estimate.
+
+The remaining term \(K^A\) need not vanish. Put \(R=\Z[L]\), \(M=I(L)^A\). Resolve \(K^A=\Z[Q]\otimes_R M\) by the two-sided bar with horizontal terms \(\Z[Q]\otimes R^{\otimes p}\otimes M\) over \(\Z\). Each augmented row is exact since \(\Z[Q]\) is degreewise free over \(R\) by cosets. On each copy of \(R\) the contraction inserts a leading unit. Each column has threshold \(A>i\) by Lemma~\ref{abel}. The double complex argument and the successive short exact sequences prove \eqref{van}.
+
+\subsection{The map on abelianizations}
+Take \(c=h-1,\ Q=Q_c\). In each degree the graph of right multiplication on \(Q\) by the free letters of \(G\) gives the exact sequence
+\[
+  0\longrightarrow(\Delta_hG)_{\ab}\longrightarrow
+       \Z[Q]\otimes G_{\ab}\xrightarrow{\ \mu\ } I(Q)\longrightarrow0,
+       \qquad \mu(q\otimes x)=q(\bar x-1).
+\]
+Indeed based loops read the kernel, and the loops for edges outside a spanning tree give both a free basis of the kernel and a basis of cycles after abelianization. This identification by edge counts respects erasure of letters and hence the simplicial operators. In the free Cayley tree before projection, the same edge boundary identifies the free left module on letters with \(I(G)\). Thus a word in \(\Delta_sG\) has edge coefficients in \(I(G)^{s-1}\), since \(I^s=I^{s-1}I\).
+
+For \(s=a_n(h)\) the map in \eqref{c1} therefore factors on chains through the kernel of the surjection
+\(I(Q)^{s-1}\otimes G_{\ab}\to I(Q)^s\).
+The right side has zero \(H_{n+1}\) and the left side zero \(H_n\) by \eqref{van} and tensoring. The kernel has zero \(H_n\), giving \eqref{c1}.
+
+\subsection{From the chain estimate to exact filling}
+In a simplicial group \(B\) put \(Z_n=\bigcap_i\ker d_i\) and \(D_n=d_{n+1}(\bigcap_{i=0}^n\ker d_i)\), with \(Z_0=B_0\). Boundaries are normal by surjectivity of the last face. A horn missing its last face can be filled starting at one and successively replacing \(u\) by \(s_i(a_i(d_i u)^{-1})u\) for prescribed faces \(a_i\) in increasing order. Earlier faces stay fixed by compatibility. A sole nontrivial face \(x\) in position \(i\) can be moved one place to the right by \(u\mapsto u^{-1}s_i x\), hence belongs to \(D_n\).
+
+For connected \(B\) and \(n>0\), \(Z_n/D_n\) is central in \(B_n/D_n\). Indeed \(B_n\) is generated by face kernels. In degree one split off an edge with \(d_0=1\) and prescribed \(d_1\). Induct by writing \(g=(g(s_0d_0g)^{-1})s_0d_0g\). If \(y\in\ker d_i\) for \(i>0\), then \(s_0y\in\ker d_{i+1}\), and for \(i=0\) split \(s_0y=(s_0y(s_1y)^{-1})s_1y\) into the kernels of \(d_1,d_0\). For \(g\in\ker d_i,\ z\in Z_n\), the commutator \([s_{i+1}g,s_i z]\) has sole possible face \([g,z]\) at \(i+1\) if \(i<n\). At \(i=n\) use \([s_{n-1}g,s_nz]\). Furthermore if every face of a simplex is a cycle, their alternating sum in \(Z_n/D_n\) vanishes. Multiply on the right successively by \((s_i d_i u)^{-1}\) for the current simplex \(u\), clearing each face into the next until only the last remains.
+
+The cone is built one dimension at a time. Below dimension \(n\), the induction hypothesis lets us correct the last face as soon as its discrepancy appears. At dimension \(n\) that would use the very statement we are proving. Instead we keep the actual last face and compare it with the requested one. Going one dimension further provides the identity needed to make this comparison vanish on boundaries. This is the reason for the extra horn construction in dimension \(n+1\).
+
+Now induct on \(n\) to kill cycles from depth \(q_n(h)\) at depth \(h\). Degree zero is connectivity. Set \(b_n=h,\ b_j=q_j(b_{j+1})\) for \(j=n-1,\ldots,0\), and \(A=\Delta_{b_0}G\). Write \(f\) for the inclusion at the current depth. For \(0\le j<n\) construct homomorphisms
+\[
+ H_j:A_j\longrightarrow(\Delta_{b_{j+1}}G)_{j+1},\qquad
+ d_iH_j=H_{j-1}d_i\ (i\le j),\qquad d_{j+1}H_j=f_j,\quad H_{-1}=1.
+\]
+On each free generator fill the first \(j+1\) faces in \(\Delta_{b_j}G\). They agree by the previous identities. Its last face differs from \(f_j\) by a cycle since their faces agree. By induction the discrepancy becomes a boundary at depth \(b_{j+1}\). Correct this last face by left multiplication and extend freely. No requirement involving degeneracies of the generators enters.
+
+In \(B=\Delta_hG\) perform just the horn steps in degrees \(n,n+1\), extending freely to \(T_j\) with \(T_{n-1}=H_{n-1}\). Then \(p_j=d_{j+1}T_j\) satisfies \(d_i p_j=p_{j-1}d_i\) and \(p_{n-1}=f_{n-1}\). Consequently
+\[
+             x\longmapsto [f_n(x)p_n(x)^{-1}]\in Z_n(B)/D_n(B)
+\]
+is an additive obstruction on \(A_{n,\ab}\) by centrality. It kills boundaries by applying the alternating-face identity to \(f_{n+1}(y)p_{n+1}(y)^{-1}\). On cycles it equals \([f_n(x)]\), since \(T_n(x)\) has all earlier faces trivial. A cycle at depth \(a_n(b_0)=q_n(h)\) maps to zero in \(H_n(A_{\ab})\) by \eqref{c1}, hence is a boundary in \(B\). Finally fill the horn of any prescribed boundary at the input depth. The last-face discrepancy is just such a cycle. Correcting it at depth \(h\) proves Theorem~\ref{fillthm}.
+
+\Needspace{9\baselineskip}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{refute} A. Bene Watts, A. W. Harrow, G. Kanwar and A. Natarajan. Algorithms, bounds, and strategies for entangled XOR games. ITCS 2019. \arx{1801.00821v1}.
+\bibitem{BH} A. Bene Watts and J. W. Helton. 3XOR games with perfect commuting operator strategies have perfect tensor product strategies and are decidable in polynomial time. \arx{2010.16290v2}.
+\bibitem{BHK} A. Bene Watts, J. W. Helton and I. Klep. Noncommutative Nullstellens\"atze and perfect games. \arx{2111.14928v2}.
+\bibitem{four} F. Belhia (contributor). Deciding perfect four-player XOR games. \href{https://hexagonmath.org/abs/2612.06077v2}{Hexagon 2612.06077v2}, 2026.
+\bibitem{BHMS} M. R. Bridson, J. Howie, C. F. Miller III and H. Short. On the finite presentation of subdirect products and the nature of residually free groups. \arx{1205.6175}.
+\bibitem{Curtis} E. B. Curtis. Simplicial homotopy theory. \emph{Advances in Mathematics} 6 (1971), 107--209. \href{https://doi.org/10.1016/0001-8708(71)90015-6}{Section 7}.
+\bibitem{He} Z. He. Three-question robustness and the minimum Klein obstruction in four-player XOR games. \href{https://zenodo.org/records/24799282}{Zenodo 24799282}, 2026.
+\bibitem{KB} R. Kannan and A. Bachem. Polynomial algorithms for computing the Smith and Hermite normal forms of an integer matrix. \emph{SIAM Journal on Computing} 8 (1979), 499--507.
+\bibitem{MKS} W. Magnus, A. Karrass and D. Solitar. \emph{Combinatorial Group Theory}. Interscience, 1966.
+\bibitem{Mih} K. A. Mikhailova. The occurrence problem for direct products of groups. \emph{Matematicheskii Sbornik} 70 (112) (1966), 241--251.
+\bibitem{Tang} Z. Tang, C. Zhu, G. Bai, X. Wang and R. Chen. A sharp local-question threshold for GHZ-equatorial completeness in four-player XOR games. \arx{2608.11139v1}.
+\bibitem{HP} M. Hall and L. J. Paige. \href{https://doi.org/10.2140/pjm.1955.5.541}{Complete mappings of finite groups}. \emph{Pacific Journal of Mathematics} 5 (1955), 541--549.
+\bibitem{Bray} J. N. Bray, Q. Cai, P. J. Cameron, P. Spiga and H. Zhang. The Hall--Paige conjecture, and synchronization for affine and diagonal groups. \arx{1811.12671}.
+\end{thebibliography}
+\end{document}

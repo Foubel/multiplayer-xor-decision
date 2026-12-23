@@ -1,0 +1,140 @@
+XG.main_results  src/MainResults.lean:19 3469 local declarations in 178 modules
+XG.lifting  src/XorMain.lean:9 2673 local declarations in 121 modules
+XG.Aug.torsionFree_dim  src/AugIntegral.lean:48 321 local declarations in 22 modules
+XG.SimpOps.fill  src/Cone.lean:57 185 local declarations in 9 modules
+XG.Col.plan_exists  src/ColorPlan.lean:120 167 local declarations in 10 modules
+XG.Col.op_raise  src/ColorRaise.lean:38 225 local declarations in 22 modules
+XG.Grid.corrections  src/GridCorrection.lean:44 614 local declarations in 36 modules
+XG.Grid.transfer_depth  src/ConeSemi.lean:66 141 local declarations in 9 modules
+XG.Grid.primrec_bound  src/Bound.lean:89 66 local declarations in 9 modules
+XG.Pointed.lifting_at  src/Pointed.lean:72 2706 local declarations in 126 modules
+XG.Pointed.counts_iff  src/Pointed.lean:84 2884 local declarations in 139 modules
+XG.binary_results  src/BinaryResults.lean:11 3951 local declarations in 227 modules
+XG.BWH.criterion  src/BWHDecision.lean:54 3857 local declarations in 219 modules
+XG.BWH.gap_sharp  src/CycTwoGap.lean:12 463 local declarations in 39 modules
+XG.BWH.shortest  src/BWHDecision.lean:37 3072 local declarations in 155 modules
+XG.complete  src/Complete.lean:13 6039 local declarations in 291 modules
+XG.RatPoly.Compile.fixed_program  src/BareFixed.lean:20 5643 local declarations in 255 modules
+XG.MW.magnus_witt  src/MagnusWitt.lean:14 224 local declarations in 20 modules
+XG.MW.section10  src/MagnusWitt.lean:21 2879 local declarations in 140 modules
+XG.MW.Bad.counterexample  src/MagBad.lean:42 141 local declarations in 7 modules
+XG.Cayley.classification  src/CayClassification.lean:52 2838 local declarations in 139 modules
+XG.Cayley.quantum  src/CayGame.lean:65 3474 local declarations in 182 modules
+XG.Cyclic.main  src/CycMain.lean:40 5987 local declarations in 287 modules
+XG.Cyclic.POVM.dilation  src/CycDilation.lean:32 131 local declarations in 11 modules
+XG.Cyclic.Algebraic.criterion  src/CycGns.lean:50 6056 local declarations in 290 modules
+XG.Cyclic.Code.extract_factors  src/CycSearch.lean:50 3689 local declarations in 213 modules
+XG.Cyclic.Compile.fixed_program  src/CycBinary.lean:113 5266 local declarations in 233 modules
+XG.Lat.projection_eq  src/LatProjection.lean:88 2869 local declarations in 145 modules
+XG.Lat.exact_family  src/LatResult.lean:25 2934 local declarations in 153 modules
+XG.Lat.Query.characterization  src/LatRaceSpec.lean:49 3243 local declarations in 182 modules
+XG.Lat.Query.tape  src/LatRaceCode.lean:61 3362 local declarations in 195 modules
+XG.Lat.member_iff  src/LatInhomogeneous.lean:46 2940 local declarations in 153 modules
+XG.Lat.algorithms_agree  src/LatDecision.lean:10 3362 local declarations in 192 modules
+XG.Tape.binary  src/TapeXor.lean:12 3893 local declarations in 224 modules
+XG.Tape.Audit.binary_game  src/TapeAudit.lean:76 6165 local declarations in 304 modules
+XG.Tape.Audit.cyclic_game  src/TapeAudit.lean:50 6150 local declarations in 299 modules
+XG.Stream.binary_machine  src/TapeBitGames.lean:59 5105 local declarations in 236 modules
+XG.Stream.cyclic_machine  src/TapeBitGames.lean:69 5255 local declarations in 248 modules
+XG.FinalControl.dictionary  src/FinalControl.lean:9 148 local declarations in 13 modules
+XG.FinalControl.all_games  src/FinalControl.lean:19 7079 local declarations in 357 modules
+XG.FinalControl.obstruction  src/FinalControl.lean:59 542 local declarations in 45 modules
+XG.Cyclic.Algebraic.sigma  src/CycGns.lean:61 4120 local declarations in 240 modules
+XG.Lat.Query.code  src/LatRun.lean:48 3327 local declarations in 189 modules
+XG.Lat.exact_representative  src/LatDecision.lean:17 3379 local declarations in 192 modules
+XG.Lat.dual_certificate  src/LatDecision.lean:27 3344 local declarations in 191 modules
+XG.LiftRun.lifting  src/LiftRun.lean:10 2941 local declarations in 142 modules
+XG.LiftRun.effective  src/LiftRun.lean:30 3031 local declarations in 148 modules
+XG.LiftRun.checked_not_necessary  src/LiftRunScope.lean:98 2955 local declarations in 144 modules
+XG.FinDet.approximate  src/LiftDetect.lean:75 69 local declarations in 9 modules
+XG.LiftRun.closed  src/LiftClosure.lean:12 2713 local declarations in 126 modules
+XG.LiftRun.no_lift  src/LiftClosure.lean:30 2884 local declarations in 142 modules
+XG.LiftRun.depth_two  src/LiftOptimal.lean:46 3436 local declarations in 195 modules
+XG.LiftRun.Book.alternatives  src/LiftBook.lean:57 2981 local declarations in 154 modules
+XG.LiftRun.Book.testP  src/LiftBookPR.lean:111 61 local declarations in 8 modules
+XG.LiftRun.unpromised  src/LiftAny.lean:71 3989 local declarations in 240 modules
+XG.LiftRun.decode_domain  src/LiftAny.lean:50 3879 local declarations in 230 modules
+XG.Marked.unpromised  src/EraseCertificate.lean:31 4109 local declarations in 255 modules
+XG.Marked.code_domain  src/EraseResult.lean:51 3965 local declarations in 241 modules
+XG.Marked.Rep.network  src/EraseDecision.lean:59 4272 local declarations in 268 modules
+XG.Marked.Rep.succeeds_code  src/EraseDecision.lean:17 3973 local declarations in 242 modules
+XG.Marked.Filter.find_eq  src/EraseWalk.lean:62 43 local declarations in 12 modules
+XG.Marked.Example.attained  src/EraseTie.lean:36 3812 local declarations in 230 modules
+XG.Marked.Example.loss  src/EraseExample.lean:75 244 local declarations in 20 modules
+XG.RatPoly.Compile.three_width  src/NamedCost.lean:13 84 local declarations in 17 modules
+XG.Ref.born  src/ObsBorn.lean:78 33 local declarations in 7 modules
+XG.Ref.Obs.eq_one_iff  src/ObsScore.lean:37 18 local declarations in 5 modules
+XG.Ref.real_score  src/ObsBridge.lean:33 150 local declarations in 15 modules
+XG.Ref.scores_eq  src/ObsBridge.lean:44 62 local declarations in 11 modules
+XG.Ref.tensor_iff  src/ObsFinite.lean:104 140 local declarations in 11 modules
+XG.Ref.threshold  src/ObsBridge.lean:65 3165 local declarations in 154 modules
+XG.Ref.decision  src/ObsAnswer.lean:14 3935 local declarations in 226 modules
+XG.Ref.answer  src/ObsAnswer.lean:23 7159 local declarations in 364 modules
+Public roots and locations matched 72
+Proof route via XG.Aug.freeTr_dim
+XG.lifting  src/XorMain.lean:9
+XG.Grid.lifts_of_corrections  src/ConeComplete.lean:13
+XG.Grid.killTable  src/ConeComplete.lean:8
+XG.SimpOps.c1_of_free_basis  src/ChainC1.lean:17
+XG.SimpOps.c1  src/ChainC1.lean:13
+XG.Chain.hdim  src/ChainDim.lean:70
+XG.Aug.freeTr_dim  src/AugIntegral.lean:35
+Proof route via XG.Aug.n1
+XG.lifting  src/XorMain.lean:9
+XG.Grid.lifts_of_corrections  src/ConeComplete.lean:13
+XG.Grid.killTable  src/ConeComplete.lean:8
+XG.SimpOps.c1_of_free_basis  src/ChainC1.lean:17
+XG.SimpOps.c1  src/ChainC1.lean:13
+XG.Chain.hdim  src/ChainDim.lean:70
+XG.Chain.Ext.bound  src/ChainCenter.lean:137
+XG.Chain.Ext.layer_step  src/ChainCenter.lean:107
+XG.Chain.Ext.get  src/ChainCenter.lean:81
+XG.Chain.Ext.ratio  src/ChainCenter.lean:65
+XG.Aug.n2  src/AugN2.lean:111
+XG.Aug.n2_bijective  src/AugN2.lean:95
+XG.Aug.n1  src/AugN1.lean:79
+Proof route via XG.Aug.n2
+XG.lifting  src/XorMain.lean:9
+XG.Grid.lifts_of_corrections  src/ConeComplete.lean:13
+XG.Grid.killTable  src/ConeComplete.lean:8
+XG.SimpOps.c1_of_free_basis  src/ChainC1.lean:17
+XG.SimpOps.c1  src/ChainC1.lean:13
+XG.Chain.hdim  src/ChainDim.lean:70
+XG.Chain.Ext.bound  src/ChainCenter.lean:137
+XG.Chain.Ext.layer_step  src/ChainCenter.lean:107
+XG.Chain.Ext.get  src/ChainCenter.lean:81
+XG.Chain.Ext.ratio  src/ChainCenter.lean:65
+XG.Aug.n2  src/AugN2.lean:111
+Proof route via XG.Col.plan_exists
+XG.lifting  src/XorMain.lean:9
+XG.Grid.corrections  src/GridCorrection.lean:44
+XG.Grid.Multi.correction  src/GridCorrection.lean:32
+XG.Grid.Multi.operate_axes  src/GridOp.lean:38
+XG.Grid.Multi.plan  src/GridColors.lean:40
+XG.Col.uniform  src/ColorPlan.lean:131
+XG.Col.uniform._proof_1  src/ColorPlan.lean
+XG.Col.plan_exists  src/ColorPlan.lean:120
+Proof route via XG.Col.op_raise
+XG.lifting  src/XorMain.lean:9
+XG.Grid.corrections  src/GridCorrection.lean:44
+XG.Grid.Multi.correction  src/GridCorrection.lean:32
+XG.Grid.Multi.operate_raise  src/GridCorrection.lean:13
+XG.Col.op_raise  src/ColorRaise.lean:38
+Proof route via XG.Grid.corrections
+XG.lifting  src/XorMain.lean:9
+XG.Grid.corrections  src/GridCorrection.lean:44
+Proof route via XG.Grid.transfer_depth
+XG.lifting  src/XorMain.lean:9
+XG.Grid.corrections  src/GridCorrection.lean:44
+XG.Grid.Multi.correction  src/GridCorrection.lean:32
+XG.Grid.Multi.operate_raise  src/GridCorrection.lean:13
+XG.Grid.transfer_depth  src/ConeSemi.lean:66
+Proof route via XG.SimpOps.fill
+XG.lifting  src/XorMain.lean:9
+XG.Grid.lifts_of_corrections  src/ConeComplete.lean:13
+XG.Grid.lifts  src/ConeLift.lean:32
+XG.Grid.fillK  src/ConeNumbered.lean:30
+XG.Grid.numbered  src/ConeNumbered.lean:14
+XG.SimpOps.fill  src/Cone.lean:57
+XG.main_results independent of the five downstream namespaces
+XG.lifting independent of the five downstream namespaces

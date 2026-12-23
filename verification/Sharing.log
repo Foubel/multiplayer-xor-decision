@@ -1,0 +1,10 @@
+n=0, leaves=1, heap slots=15, events=13
+n=1, leaves=2, heap slots=24, events=22
+n=2, leaves=4, heap slots=33, events=31
+n=3, leaves=8, heap slots=42, events=40
+n=5, leaves=32, heap slots=60, events=58
+n=10, leaves=1024, heap slots=105, events=103
+n=16, leaves=65536, heap slots=159, events=157
+n=24, leaves=16777216, heap slots=231, events=229
+n=32, leaves=4294967296, heap slots=303, events=301
+n=64, leaves=18446744073709551616, heap slots=591, events=589

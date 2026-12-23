@@ -1,0 +1,8 @@
+[] -> ((some []), none)
+[(0, false)] -> (none, (some (2, [1])))
+[(0, true), (0, true)] -> (none, (some (3, [1])))
+[(0, false), (0, false), (0, false), (0, false), (0, false), (0, false)] -> (none, (some (4, [1])))
+[(0, true), (1, false)] -> ((some [(0, true), (1, false)]), none)
+[(0, true), (1, false)] -> (none, (some (2, [0, 1])))
+[(0, false)] -> ((some [(0, false)]), none)
+[] -> ((some []), none)

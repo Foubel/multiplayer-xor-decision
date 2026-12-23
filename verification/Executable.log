@@ -1,0 +1,19 @@
+Search/Wire checked 466 IR declarations
+Extract checked 237 IR declarations
+Bounded checked 92 IR declarations
+Modular checked 269 IR declarations
+BWH/support checked 487 IR declarations
+Cyclic checked 382 IR declarations
+Born checked 312 IR declarations
+Bit stream checked 479 IR declarations
+Lattice checked 305 IR declarations
+Lift checked 263 IR declarations
+LiftTwo checked 329 IR declarations
+LiftAll checked 619 IR declarations
+Marked checked 567 IR declarations
+Query checked 360 IR declarations
+CyclicMatrix checked 277 IR declarations
+CyclicBare checked 901 IR declarations
+Bare checked 868 IR declarations
+Checked 2562 distinct declarations, including 39 primitives
+Two decisions and two Bare replies passed

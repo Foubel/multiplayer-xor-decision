@@ -1,0 +1,5 @@
+YES
+local dimension 2
+permutations [[[0, 1], [0, 1]], [[0, 1], [1, 0]]]
+signed support [([1, 0], 1), ([1, 1], -1)]
+squared norm before normalization 2

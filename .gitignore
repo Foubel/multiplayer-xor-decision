@@ -1,0 +1,13 @@
+.lake/
+__pycache__/
+*.pyc
+.DS_Store
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.ir.sig
+article/*.aux
+article/*.log
+article/*.out
+article/*.toc

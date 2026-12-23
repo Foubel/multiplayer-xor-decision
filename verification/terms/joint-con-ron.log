@@ -1,0 +1,20 @@
+con-ron: parse done: 78242 fold records — the file's 78242, 0 built-in prelude records synthesised; store 10578591 expression, 3560 level, 475594 name nodes t=7.849s (parse 7.849s)
+con-ron: install 0/78242 inductive Eq t=7.889s
+con-ron: install 10000/78242 theorem Finsupp.mem_support_iff t=8.540s
+con-ron: install 20000/78242 theorem WithTop.instNonAssocSemiring._proof_4 t=9.216s
+con-ron: install 30000/78242 def Multiset.rec t=9.945s
+con-ron: install 40000/78242 theorem ENNReal.rpow_eq_top_iff t=10.528s
+con-ron: install 50000/78242 theorem mul_lt_mul_of_pos' t=11.122s
+con-ron: install 60000/78242 theorem MeasureTheory.Measure.instIsScalarTowerOfENNReal t=11.696s
+con-ron: install 70000/78242 theorem Commute.pow_pow t=12.438s
+con-ron: install done: 78242/78242 declarations installed, 76854 checks pending; store 11262409 expression (11262409 persistent), 5038 level, 478120 name nodes t=12.898s (install 5.049s)
+con-ron: check 10000/76854 definition MonoidWithZeroHom.toZeroHom t=14.697s
+con-ron: check 20000/76854 theorem Set.not_injOn_infinite_finite_image t=17.614s
+con-ron: check 30000/76854 theorem Array.toList_push t=20.287s
+con-ron: check 40000/76854 definition XG.Tensor.vec t=22.285s
+con-ron: check 50000/76854 theorem IsProperMap.toContinuous t=25.584s
+con-ron: check 60000/76854 theorem Filter.lift'_inf t=28.571s
+con-ron: check 70000/76854 theorem XG.MW.Reflection.tr_surj t=33.667s
+con-ron: check done: 76854/76854 t=36.512s (check 23.614s)
+con-ron: done: parse 7.849s, install 5.049s, check 23.614s, 3 workers t=36.513s
+con-ron: accepted 78242 declarations (--verified)

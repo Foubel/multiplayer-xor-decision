@@ -1,0 +1,48 @@
+CostRAMFiniteWires False
+CostRAMBinaryIO True
+CostRAMProbes True
+CostRAMSerial True
+CostFixed True
+CostCanonical True
+BareBound True
+NamedCost True
+BareFixed True
+CycBinary True
+StreamBinary True
+CycMain True
+StreamCyclic True
+TapeBitGames True
+BWHDecision True
+CycTwoGap True
+CycTwo True
+Complete True
+CycGns True
+BinaryResults True
+TapeAudit True
+TapeXor True
+FinalControl True
+ObsAnswer True
+FinalResults True
+All local modules imported: 522 named public theorems: 5586
+Standard axiom audit passed: 5586 roots
+Elaborated dependency graph and focus paths recorded
+Imported modules with binary object hashes: 5803
+Independent integer expansion check passed
+OK Correspondence.lean
+OK CyclicDecision.lean
+OK CyclicWitness.lean
+OK Decision.lean
+OK Erasure.lean
+OK Executable.lean
+OK Extract.lean
+OK Lat.lean
+OK LatBound.lean
+OK Lift.lean
+OK Oracle.lean
+OK Parity.lean
+OK Polynomial.lean
+OK Sharing.lean
+OK Smoke.lean
+OK Tape.lean
+OK Unpromised.lean
+Command-line tests passed
